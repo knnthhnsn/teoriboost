@@ -101,7 +101,9 @@ export function mountRoadCast(host) {
   resize.observe(panel); resize.observe(pose);
   /* The rig only moves the pupils 3-5 artboard px (a quarter of a screen px), so the eyes looked frozen.
      The look target now drives the pupil nodes directly, right before every draw, with a much longer travel. */
-  const EYE_TRAVEL = 36, EYE_REACH = 140, look = {tx:0, ty:0, x:0, y:0};
+  /* 28. nov. 2026: hvert øje sigter fra sit eget midtpunkt (øjnene sidder nederst til højre i figuren, ikke midt i den),
+     udslaget er rundt i stedet for firkantet, så pupillen ikke skyder ud i hjørnerne, og bevægelsen er blødere. */
+  const EYE_TRAVEL = 30, EYE_REACH = 260, EYES = [[.82, .655], [.894, .83]], looks = EYES.map(() => ({tx:0, ty:0, x:0, y:0}));
   function installEyes(rive) {
     const board = rive.artboard;
     if (!board || board.__eyesInstalled) return;
@@ -109,9 +111,11 @@ export function mountRoadCast(host) {
     const draw = board.draw.bind(board);
     const nodes = ['upperPupilX', 'lowerPupilX'].map(name => board.node(name)), nodesY = ['upperPupilY', 'lowerPupilY'].map(name => board.node(name));
     board.draw = renderer => {
-      look.x += (look.tx - look.x) * 0.28; look.y += (look.ty - look.y) * 0.28;
-      for (const node of nodes) if (node) node.x = look.x * EYE_TRAVEL;
-      for (const node of nodesY) if (node) node.y = look.y * EYE_TRAVEL;
+      looks.forEach((look, i) => {
+        look.x += (look.tx - look.x) * 0.16; look.y += (look.ty - look.y) * 0.16;
+        if (nodes[i]) nodes[i].x = look.x * EYE_TRAVEL;
+        if (nodesY[i]) nodesY[i].y = look.y * EYE_TRAVEL;
+      });
       return draw(renderer);
     };
   }
@@ -122,10 +126,12 @@ export function mountRoadCast(host) {
     const x = inputs.find(input => input.name === 'lookX'), y = inputs.find(input => input.name === 'lookY');
     if (x) x.value = Math.max(-1, Math.min(1, (event.clientX - r.left - r.width / 2) / 200)) * flip;
     if (y) y.value = Math.max(-1, Math.min(1, (event.clientY - r.top - r.height / 2) / 200));
-    // Eyes sit in the upper right of the figure, so aim from there rather than from the centre.
-    const ex = r.left + r.width * 0.78, ey = r.top + r.height * 0.45;
-    look.tx = Math.max(-1, Math.min(1, (event.clientX - ex) / EYE_REACH)) * flip;
-    look.ty = Math.max(-1, Math.min(1, (event.clientY - ey) / EYE_REACH));
+    EYES.forEach(([fx, fy], i) => {
+      const ex = flip < 0 ? r.right - r.width * fx : r.left + r.width * fx, ey = r.top + r.height * fy;
+      const dx = event.clientX - ex, dy = event.clientY - ey, dist = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(1, dist / EYE_REACH); // nær øjet kigger pupillen kun lidt; længere væk helt ud til kanten
+      looks[i].tx = dx / dist * reach * flip; looks[i].ty = dy / dist * reach;
+    });
   };
   const onLesson = event => {
     const link = event.target.closest('.pn-btn');
