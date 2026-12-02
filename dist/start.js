@@ -181,7 +181,7 @@ export function renderStart(step, ctx) {
     const done = ctx.loginState === 'user';
     return shell(5, `<div class="plan-hero">${renderCast('sneglen', { size: 'md', priority: true, mood: done ? 'correct' : undefined })}<h1 id="step-title" class="step-title plan-title">${done ? 'Din plan er gemt' : 'Gem din plan'}</h1></div>
       <p class="step-note step-save-lead">${done ? 'Dine svar, fejl og din bil er nu gemt i din konto.' : 'Log ind, så gemmer vi dine svar, fejl og din bil. Så kan du fortsætte på telefon og computer.'}</p>
-      ${done ? '' : `<div class="step-login" data-login-body>${ctx.accountActions || ''}</div><p class="step-note">Din fremgang gemmes på Googles servere i EU.</p>`}`,
+      ${done ? '' : `<div class="step-login" data-login-body>${ctx.accountActions || ''}</div><a class="login-gate__guest" href="${plan.firstHref}" data-login-guest>Fortsæt som gæst</a><p class="step-note">Som gæst gemmes din fremgang kun på denne enhed. Logger du ind, gemmes den på Googles servere i EU.</p>`}`,
     done ? 'Start første lektion' : '', { ctaAttr: 'data-start-finish', ctaHref: plan.firstHref, total });
   }
   if (step === 1) return shell(1, `<h1 id="step-title" class="sr-only">Hvornår skal du til teoriprøve?</h1>${talk('sneglen', 'Hej! Hvornår skal du til teoriprøve?')}${options('when', WHEN, intro.when || '1m')}`, 'Fortsæt', { total });
