@@ -449,7 +449,7 @@ var account=createAccount({config:FIREBASE_CONFIG,adapters:{
     if(['','#home','#practice','#profil','#minbil','#theory','#order'].includes(location.hash))route(); // never mid-lesson or mid-exam
   },
   beforeDelete:()=>team?.view().team?team.leave():null,
-  clear:()=>{state=blankState();for(const k of [STORE,PROTECTED_STORE,'teoriboost.intro.v1','teoriboost.mybil.v1','teoriboost.order.v1','teoriboost.chat.v1',SEEN_KEY])try{localStorage.removeItem(k);}catch{}},
+  clear:()=>{state=blankState();for(const k of [STORE,PROTECTED_STORE,'teoriboost.intro.v1','teoriboost.mybil.v1','teoriboost.order.v1','teoriboost.chat.v1','teoriboost.guest.v1',SEEN_KEY])try{localStorage.removeItem(k);}catch{}},
 }});
 // BILLING HOOK: reuse the existing Firebase account; never create a second login.
 var loginGate=createLoginGate({account,route:()=>route()});
