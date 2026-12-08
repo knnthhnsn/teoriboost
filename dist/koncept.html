@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeoriBoost · Iterationer fra Figma, samlet koncept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Black+Ops+One&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens fra Figma-filen (TeoriBoost farver / størrelser / web mørkt tema) ---------- */
+:root{
+  --gul-300:#ffe45c; --gul-500:#ffd60a; --gul-600:#e8bc00; --gul-700:#c9a200; --gul-kant:#b38f00; --gul-mork:#48401e;
+  --asfalt-900:#1f2328; --asfalt-800:#2b3138; --asfalt-700:#3a434c; --asfalt-600:#525c65; --asfalt-500:#5f656d; --asfalt-300:#c2ccd6;
+  --flade-side:#1d1d1d; --flade-kort:#242a30; --flade-kort-mork:#1e262d; --flade-hævet:#202932; --flade-dyb:#171b20;
+  --kant:#2a3138; --tekst:#e8ecef; --tekst-2:#a3adb6; --tekst-lys:#d5d9de; --paa-gul:#1a1605; --hvid:#feffed;
+  --gron-500:#58cc02; --gron-status:#6bd62a; --gron-tekst:#2f6f00; --rod-500:#ff4b4b; --rod-lys:#ed857e; --bla-link:#96c5f0;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:28px; --r-pille:999px;
+  --f-head:"Rubik",system-ui,sans-serif; --f-body:"Atkinson Hyperlegible Mono",ui-monospace,monospace; --f-tal:"Black Ops One","Rubik",sans-serif;
+  --korn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--flade-side) var(--korn);color:var(--tekst);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gul-500);outline-offset:3px;border-radius:var(--r-sm)}
+a{color:var(--bla-link)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--s6)}
+
+/* ---------- Sidehoved ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(29,29,29,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--kant)}
+.top .wrap{display:flex;align-items:center;gap:var(--s4);height:64px}
+.brand{display:flex;align-items:center;gap:var(--s3);font:800 22px/1 var(--f-head);color:var(--hvid);text-decoration:none}
+.brand .dot{color:var(--gul-500)}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--asfalt-900);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--asfalt-700)}
+.toc{display:flex;gap:var(--s2);margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.toc a{white-space:nowrap;font:600 14px/1 var(--f-head);color:var(--tekst-lys);text-decoration:none;padding:10px 14px;border-radius:var(--r-pille);background:var(--asfalt-900);border:1px solid var(--kant)}
+.toc a:hover{border-color:var(--gul-kant);color:var(--hvid)}
+.hero{padding:var(--s16) 0 var(--s8)}
+.eyebrow{font:700 12px/1.2 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--gul-500);display:flex;align-items:center;gap:var(--s2)}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;line-height:1.05;margin:var(--s3) 0 var(--s4);color:var(--hvid);max-width:16ch}
+.hero p{max-width:62ch;color:var(--tekst-lys);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
+.legend span{font-size:14px;padding:6px 12px;border-radius:var(--r-pille);background:var(--flade-kort);border:1px solid var(--kant);color:var(--tekst-lys)}
+.legend b{font-family:var(--f-tal);font-weight:400;color:var(--gul-500);margin-right:6px}
+
+/* ---------- Sektioner og kort ---------- */
+section.area{padding:var(--s12) 0 var(--s4);scroll-margin-top:72px}
+.area-head{display:flex;align-items:flex-end;gap:var(--s4);justify-content:space-between;flex-wrap:wrap;margin-bottom:var(--s6);border-bottom:1px solid var(--kant);padding-bottom:var(--s4)}
+.area-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:700;color:var(--hvid)}
+.area-head p{margin:0;color:var(--tekst-2);max-width:48ch;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--flade-kort) var(--korn);border:1px solid var(--kant);border-radius:var(--r-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.card-head{display:flex;gap:var(--s3);align-items:flex-start}
+.num{flex:none;width:36px;height:36px;border-radius:10px;background:var(--gul-500);color:var(--paa-gul);font:400 17px/36px var(--f-tal);text-align:center}
+.card h3{font-size:20px;font-weight:600;line-height:1.3;color:var(--hvid)}
+.refs{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ref{font-size:13px;line-height:1.45;color:var(--tekst-2);text-decoration:none;display:block;border-left:3px solid var(--asfalt-700);padding-left:var(--s3)}
+.ref:hover{border-color:var(--gul-500);color:var(--tekst-lys)}
+.ref i{font-style:normal;color:var(--tekst-lys)}
+.stage{background:var(--flade-side) var(--korn);border:1px solid var(--kant);border-radius:var(--r-lg);padding:var(--s6);display:flex;justify-content:center}
+.screen{width:100%;max-width:440px;display:flex;flex-direction:column;gap:var(--s4)}
+.note{font-size:14px;color:var(--tekst-lys);margin:0}
+.note b{color:var(--hvid);font-weight:700}
+.ant{font-size:13px;color:var(--gul-300);background:var(--gul-mork);border-radius:var(--r-md);padding:var(--s2) var(--s3);margin:0}
+
+/* ---------- Fælles komponenter (dem der kan kopieres ind i appen) ---------- */
+.btn{border:0;border-radius:var(--r-lg);min-height:56px;padding:0 var(--s6);font:700 18px/1.1 var(--f-head);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-align:center;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:none!important}
+.btn-pri{background:var(--gul-500) var(--korn);color:var(--paa-gul);box-shadow:0 4px 0 var(--gul-kant)}
+.btn-sek{background:var(--asfalt-800);color:var(--tekst);box-shadow:0 4px 0 var(--flade-dyb),inset 0 0 0 2px var(--asfalt-700)}
+.btn-ok{background:var(--gron-500);color:var(--paa-gul);box-shadow:0 4px 0 var(--gron-tekst)}
+.btn-blk{width:100%}
+.btn small{display:block;font:400 13px/1.2 var(--f-body);opacity:.8;margin-top:4px}
+.chip{border:0;border-radius:var(--r-pille);min-height:44px;padding:0 var(--s4);background:var(--asfalt-800);box-shadow:inset 0 0 0 1.5px var(--asfalt-700);font:600 15px/1 var(--f-head);color:var(--tekst);display:inline-flex;align-items:center;gap:var(--s2)}
+.chip svg{flex:none}
+.panel{background:var(--asfalt-800);border-radius:var(--r-lg);padding:var(--s4)}
+.box{background:var(--flade-kort-mork);border:1px solid var(--kant);border-radius:var(--r-lg);padding:var(--s4) var(--s4)}
+.label{font:700 12px/1.2 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--tekst-2)}
+.h-q{font:800 28px/1.12 var(--f-head);color:var(--hvid)}
+.body{font:400 16px/1.55 var(--f-body);color:var(--tekst)}
+.tal{font-family:var(--f-tal);font-weight:400;letter-spacing:.04em}
+.row{display:flex;gap:var(--s3)}
+.row > *{flex:1}
+.muted{color:var(--tekst-2);font-size:14px}
+.hl{background:linear-gradient(transparent 58%,rgba(255,214,10,.38) 58%);color:var(--hvid);font-weight:700;padding:0 2px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 1 lektionshoved */
+.lhead{display:flex;flex-direction:column;gap:var(--s2)}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);font:700 13px/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:var(--r-pille);background:var(--asfalt-800);color:var(--tekst-lys)}
+.tag.done{background:var(--gul-mork);color:var(--gul-300)}
+.lhead h4{font:600 20px/1.3 var(--f-head);color:var(--hvid)}
+/* 2 fremskridt */
+.prog{display:flex;align-items:center;gap:var(--s3)}
+.prog .x{width:40px;height:40px;border-radius:12px;border:0;background:var(--asfalt-800);display:grid;place-items:center}
+.bar{flex:1;height:14px;border-radius:var(--r-pille);background:var(--asfalt-800);overflow:hidden;box-shadow:inset 0 0 0 1px var(--kant)}
+.bar i{display:block;height:100%;width:60%;border-radius:inherit;background:linear-gradient(var(--gron-status),var(--gron-500));transition:width .45s cubic-bezier(.3,.7,.3,1)}
+.prog .count{font:400 16px/1 var(--f-tal);color:var(--tekst-lys);min-width:44px;text-align:right}
+/* 3 svarvalg */
+.write{display:flex;flex-direction:column;gap:var(--s2)}
+.write textarea{width:100%;min-height:92px;resize:vertical;border-radius:var(--r-lg);border:2px solid var(--asfalt-700);background:var(--flade-dyb);color:var(--tekst);font:400 16px/1.5 var(--f-body);padding:var(--s3) var(--s4)}
+.write textarea::placeholder{color:#8a939c}
+.write textarea:focus{outline:none;border-color:var(--gul-500)}
+.or{display:flex;align-items:center;gap:var(--s3);color:var(--tekst-2);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--kant)}
+.facit{display:none}
+.facit.show{display:flex;flex-direction:column;gap:var(--s3)}
+/* 5 svarpanel */
+.qcard{background:var(--flade-kort) var(--korn);border:1px solid var(--kant);border-radius:var(--r-xl);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.answerbar{background:var(--flade-dyb);border-radius:var(--r-lg);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+/* 6 oplæsning */
+.vo{display:flex;align-items:center;gap:var(--s3);background:var(--asfalt-800);border-radius:var(--r-lg);padding:var(--s3) var(--s4)}
+.vo .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--gul-500);color:var(--paa-gul);display:grid;place-items:center;flex:none;box-shadow:0 3px 0 var(--gul-kant)}
+.vo .st{font-size:14px;color:var(--tekst-lys)}
+.vo .st b{color:var(--hvid)}
+.wave{display:flex;gap:3px;align-items:center;height:20px;margin-left:auto}
+.wave i{width:3px;height:6px;border-radius:2px;background:var(--gul-500);opacity:.35}
+.wave.on i{opacity:1;animation:w 0.9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes w{50%{height:18px}}
+.stmt{border-radius:var(--r-lg);background:var(--asfalt-800);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);border:2px solid transparent;transition:border-color .2s,opacity .2s}
+.stmt.cur{border-color:var(--gul-500)}
+.stmt.wait{opacity:.45}
+.stmt p{margin:0}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.yn button{min-height:52px;border-radius:var(--r-md);border:0;font:800 18px/1 var(--f-head);background:var(--asfalt-700);color:var(--hvid);box-shadow:inset 0 0 0 2px var(--asfalt-500),0 3px 0 var(--flade-dyb)}
+.yn button[aria-pressed="true"]{background:var(--gul-500);color:var(--paa-gul);box-shadow:0 3px 0 var(--gul-kant)}
+.yn button:disabled{cursor:default}
+/* 8 navigation */
+.pager{display:flex;align-items:center;gap:var(--s3);background:var(--flade-dyb);border-radius:var(--r-lg);padding:var(--s3)}
+.pager .back{font:600 16px/1 var(--f-head);background:none;border:0;color:var(--tekst-lys);padding:var(--s2)}
+.dots{display:flex;gap:var(--s2)}
+.dots button{width:44px;height:44px;border-radius:50%;border:0;font:400 16px/1 var(--f-tal);background:var(--asfalt-800);color:var(--tekst-lys)}
+.dots button.done{background:var(--asfalt-700);color:var(--gron-status)}
+.dots button[aria-current="true"]{background:var(--gul-500);color:var(--paa-gul)}
+/* 9 handlinger */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.acts .chip{justify-content:center;min-height:48px;padding:0 var(--s2);font-size:14px;width:100%}
+@media (max-width:480px){.acts{grid-template-columns:1fr}.acts .chip{justify-content:flex-start;padding:0 var(--s4)}}
+.expl{display:none;font-size:15px}
+.expl.show{display:block}
+/* 11 fejring */
+.cele{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.scene{width:100%;max-width:300px;height:150px;position:relative}
+.light{position:absolute;left:18px;top:6px;width:42px;height:104px;border-radius:12px;background:var(--asfalt-800);box-shadow:inset 0 0 0 2px var(--asfalt-700);display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.light i{width:22px;height:22px;border-radius:50%;background:#4a2b2b}
+.light i:nth-child(2){background:#4b441f}.light i:nth-child(3){background:#1f3517}
+.pole{position:absolute;left:36px;top:110px;width:6px;height:36px;background:var(--asfalt-500);border-radius:3px}
+.road{position:absolute;left:84px;right:30px;top:96px;height:30px;border-radius:8px;background:var(--asfalt-800);display:flex;align-items:center;gap:12px;padding:0 12px;overflow:hidden}
+.road i{flex:1;height:5px;border-radius:3px;background:var(--hvid);transform:scaleX(0);transform-origin:left}
+.check{position:absolute;right:8px;top:82px;width:52px;height:52px;border-radius:50%;background:var(--gul-500);box-shadow:0 0 0 3px var(--asfalt-900);display:grid;place-items:center;transform:scale(0)}
+.glow{position:absolute;left:84px;right:30px;top:24px;height:14px;border-radius:9px;background:var(--gul-500);box-shadow:0 0 28px rgba(255,214,10,.45);transform:scaleX(0);transform-origin:left}
+.play-anim .light i:nth-child(1){animation:red 2.8s both}
+.play-anim .light i:nth-child(2){animation:amber 2.8s both}
+.play-anim .light i:nth-child(3){animation:green 2.8s both}
+.play-anim .road i{animation:dash .5s ease-out both}
+.play-anim .road i:nth-child(1){animation-delay:1.3s}.play-anim .road i:nth-child(2){animation-delay:1.45s}.play-anim .road i:nth-child(3){animation-delay:1.6s}.play-anim .road i:nth-child(4){animation-delay:1.75s}.play-anim .road i:nth-child(5){animation-delay:1.9s}
+.play-anim .glow{animation:dash .9s 1.1s ease-out both}
+.play-anim .check{animation:pop .55s 2.3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes red{0%,25%{background:var(--rod-500);box-shadow:0 0 18px var(--rod-500)}35%,100%{background:#4a2b2b;box-shadow:none}}
+@keyframes amber{0%,25%{background:#4b441f}30%,55%{background:var(--gul-500);box-shadow:0 0 18px var(--gul-500)}62%,100%{background:#4b441f;box-shadow:none}}
+@keyframes green{0%,55%{background:#1f3517}62%,100%{background:var(--gron-status);box-shadow:0 0 22px var(--gron-status)}}
+@keyframes dash{to{transform:scaleX(1)}}
+@keyframes pop{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.play-anim *{animation-duration:.01s!important;animation-delay:0s!important}}
+.cele h4{font:800 32px/1.1 var(--f-head);color:var(--hvid)}
+/* 13 tal */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.stat{background:var(--flade-kort-mork);border:1px solid var(--kant);border-radius:var(--r-lg);padding:var(--s4);text-align:left}
+.stat .v{font:400 28px/1.1 var(--f-tal);color:var(--hvid);margin-top:6px;display:flex;align-items:center;gap:6px}
+.stat .d{font-size:13px;color:var(--tekst-2);margin-top:4px}
+/* 14 venstrekant */
+.guide{position:relative}
+.guide.on::before,.guide.on::after{content:"";position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--rod-lys);z-index:2;pointer-events:none}
+.guide.on::before{left:0}.guide.on::after{right:0}
+.goal{display:flex;align-items:center;gap:var(--s3);background:var(--gul-mork);border-radius:var(--r-lg);padding:var(--s3) var(--s4);font:600 15px/1.3 var(--f-head);color:var(--gul-300)}
+/* 15 øv igen */
+.again{background:var(--flade-kort-mork);border:1px solid var(--kant);border-radius:var(--r-lg);overflow:hidden}
+.again header{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);background:var(--rod-500);background:#3b1818;color:#ffc9c6;font:700 15px/1.2 var(--f-head)}
+.again .in{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.again details{border-top:1px solid var(--kant);padding:var(--s3) var(--s4)}
+.again summary{font:600 15px/1.2 var(--f-head);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.again summary::-webkit-details-marker{display:none}
+/* 16 kørelærer */
+.drive{display:flex;gap:var(--s3);align-items:flex-start}
+.drive .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--asfalt-800);display:grid;place-items:center}
+/* 19 navne */
+.nav{display:flex;flex-direction:column;gap:var(--s2);background:var(--flade-dyb);border-radius:var(--r-lg);padding:var(--s3)}
+.nav a{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r-md);font:700 16px/1 var(--f-head);color:var(--tekst-lys);text-decoration:none}
+.nav a.on{background:var(--asfalt-800);box-shadow:inset 0 0 0 2px var(--gul-500);color:var(--hvid)}
+.nav img{width:32px;height:32px}
+.badge{margin-left:auto;min-width:28px;height:24px;padding:0 8px;border-radius:var(--r-pille);background:var(--gul-500);color:var(--paa-gul);font:400 14px/24px var(--f-tal);text-align:center}
+.bst{display:inline-flex;align-items:center;gap:6px;font:400 18px/1 var(--f-tal);color:var(--gul-500)}
+/* 18 lær vs øv */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);background:var(--flade-dyb);border-radius:var(--r-lg);padding:6px}
+.seg button{border:0;border-radius:var(--r-md);background:none;min-height:48px;font:700 16px/1 var(--f-head);color:var(--tekst-lys);display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.seg button[aria-selected="true"]{background:var(--gul-500);color:var(--paa-gul)}
+.seg img{width:24px;height:24px}
+/* 21 speedometer */
+.gauge{display:flex;align-items:center;gap:var(--s4)}
+.gauge svg{flex:none}
+.gauge input{width:100%;accent-color:var(--gul-500)}
+/* 22 sneglen */
+.chat{display:flex;flex-direction:column;gap:var(--s3)}
+.bub{max-width:85%;padding:var(--s3) var(--s4);border-radius:var(--r-lg);font-size:15px}
+.bub.me{align-self:flex-end;background:var(--asfalt-700);border-bottom-right-radius:6px}
+.bub.sn{align-self:flex-start;background:var(--flade-kort-mork);border:1px solid var(--kant);border-bottom-left-radius:6px}
+.bub.sn b{display:block;color:var(--gul-500);font:700 13px/1.2 var(--f-head);margin-bottom:4px}
+.quota{display:flex;align-items:center;gap:var(--s3);font-size:14px;color:var(--tekst-lys)}
+.pips{display:flex;gap:4px}
+.pips i{width:12px;height:12px;border-radius:4px;background:var(--gul-500)}
+.pips i.used{background:var(--asfalt-700)}
+.ask{display:flex;gap:var(--s2)}
+.ask input{flex:1;min-width:0;min-height:48px;border-radius:var(--r-pille);border:2px solid var(--asfalt-700);background:var(--flade-dyb);color:var(--tekst);padding:0 var(--s4);font:400 15px var(--f-body)}
+.ask input:focus{outline:none;border-color:var(--gul-500)}
+.ask button{width:48px;height:48px;border-radius:50%;border:0;background:var(--gul-500);color:var(--paa-gul);display:grid;place-items:center;box-shadow:0 3px 0 var(--gul-kant);flex:none}
+.ask button:disabled{background:var(--asfalt-700);color:var(--tekst-2);box-shadow:none;cursor:not-allowed}
+/* 23 fonte */
+.spec{display:grid;grid-template-columns:auto 1fr;gap:var(--s3) var(--s4);align-items:baseline}
+.spec dt{font:700 12px/1.2 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--tekst-2)}
+.spec dd{margin:0}
+/* 24 spacing */
+.spaced.show-gaps{outline:2px dashed rgba(237,133,126,.6);outline-offset:-2px}
+.spaced.show-gaps > *{box-shadow:0 0 0 var(--s6) rgba(28,176,246,.10)}
+.toggle{align-self:flex-start;border:0;background:none;color:var(--bla-link);font:600 14px var(--f-head);text-decoration:underline;padding:0}
+footer{padding:var(--s16) 0 var(--s12);color:var(--tekst-2);font-size:14px}
+footer .wrap{border-top:1px solid var(--kant);padding-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s4);justify-content:space-between}
+@media (max-width:600px){.wrap{padding:0 var(--s4)}.card{padding:var(--s4);border-radius:var(--r-lg)}.stage{padding:var(--s4)}.h-q{font-size:24px}.toc{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16"><path d="M5 1h3L4 15H1zM10.5 1h3l-4 14h-3zM16 1h3l-4 14h-3z" fill="#ffd60a"/></svg></span><span>TeoriBoost<span class="dot">.</span></span></a>
+  <nav class="toc" aria-label="Afsnit">
+    <a href="#lektion">Lektionen</a><a href="#faerdig">Lektion færdig</a><a href="#ovelser">Øvelser</a><a href="#sneglen">Spørg Sneglen</a><a href="#overalt">Overalt i appen</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><svg width="18" height="12" viewBox="0 0 20 16" aria-hidden="true"><path d="M5 1h3L4 15H1zM10.5 1h3l-4 14h-3zM16 1h3l-4 14h-3z" fill="#ffd60a"/></svg>Iterationer · runde 3</div>
+    <h1>Alle kommentarer fra Figma, samlet i ét koncept</h1>
+    <p>Hvert kort viser én ændring med ét eksempel. Kommentaren fra siden "Iterationer" i Figma står øverst og linker direkte til tråden. Når det samme problem er kommenteret flere steder, er kommentarerne samlet på ét kort.</p>
+    <div class="legend"><span><b>24</b>ændringer</span><span><b>39</b>kommentarer</span><span><b>5</b>områder</span></div>
+  </div>
+
+<!-- =================== LEKTIONEN =================== -->
+<section class="area" id="lektion">
+  <div class="area-head"><h2>Lektionen</h2><p>Fra spørgsmål til svar: overskrift, fremskridt, svarvalg, JA/NEJ og knapperne efter et svar.</p></div>
+  <div class="grid">
+
+    <article class="card" id="k1">
+      <div class="card-head"><div class="num">1</div><div><h3>Lektionshoved: status og titel står hver for sig</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038787244" target="_blank" rel="noopener">#2038787244 · <i>"Kan vi ikke få noget fed skrift på: 'Lektion færdig' - så de her to tekster ikke flyder sammen"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001660961" target="_blank" rel="noopener">#2001660961 · <i>"Vores logo kan ikke stå sådan her... jeg troede det var lektion 3"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="lhead"><span class="tag">Lektion · Trin 3 af 5</span><h4>Parker forlæns ved vejkanten</h4></div>
+        <div class="lhead"><span class="tag done"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lektion færdig</span><h4>Parker forlæns ved vejkanten</h4></div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Status står i en fed chip over titlen, og de tre skrå streger fra logoet er ikke længere skilletegn. Titlen står alene i H4.</p>
+    </article>
+
+    <article class="card" id="k2">
+      <div class="card-head"><div class="num">2</div><div><h3>Ét fremskridt, samme bjælke overalt</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038725501" target="_blank" rel="noopener">#2038725501 · <i>"Den her scooter på baren, kører ikke særlig smooth, er det ikke lidt overkill??"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004385682" target="_blank" rel="noopener">#2004385682 · <i>"Hvad er det her pludselig for en tidslinje?? hvorfor bruger vi en anden i Lær opgaverne?"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="prog"><button class="x" aria-label="Luk lektionen"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#d5d9de" stroke-width="3" stroke-linecap="round"/></svg></button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" id="bar2"><i></i></div><span class="count" id="cnt2">3 / 5</span></div>
+        <div class="row"><button class="btn btn-sek" data-step="-1">Forrige trin</button><button class="btn btn-pri" data-step="1">Næste trin</button></div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Scooteren på bjælken er fjernet. Lektioner og øvelser bruger samme grønne bjælke med tal, så der kun er én måde at vise fremskridt på.</p>
+    </article>
+
+    <article class="card" id="k3">
+      <div class="card-head"><div class="num">3</div><div><h3>"Hvad ville du gøre?": to valg, der ikke ligner hinanden</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038724037" target="_blank" rel="noopener">#2038724037 · <i>"'Jeg har mit svar' gir ingen mening.... skal ændres"</i> + svar: <i>"Virkelig dårlig UX-writing"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2021029526" target="_blank" rel="noopener">#2021029526 · <i>"'Jeg ved det' og 'skriv med egne ord' er det samme"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001621635" target="_blank" rel="noopener">#2001621635 · <i>"Skriv mit bud og Jeg har et bud. De to er alt for ens"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="label">Brug reglen i en ny situation</div>
+        <div class="h-q">Hvad ville du gøre?</div>
+        <div class="panel body">Du er i gang med at parkere, men kan ikke længere se den lave pullert ved bilens højre forhjørne.</div>
+        <div class="write"><label class="label" for="t3">Skriv dit svar</label><textarea id="t3" placeholder="Fx: Jeg stopper og …"></textarea></div>
+        <button class="btn btn-pri btn-blk" id="send3">Sammenlign med facit</button>
+        <div class="or">eller</div>
+        <button class="btn btn-sek btn-blk" id="skip3"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Spring over og se facit</button>
+        <div class="facit box" id="facit3" aria-live="polite"><span class="label">Facit</span><span class="body">Stop. Når du ikke kan se pulleren, kan du ikke bekræfte afstanden. Stig ud og se efter, eller bak og prøv igen.</span></div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Det ene valg er et skrivefelt, det andet en knap med et øje. Teksten siger, hvad der sker, når man trykker, i stedet for at eleven skal melde, at de "har et svar".</p>
+    </article>
+
+    <article class="card" id="k4">
+      <div class="card-head"><div class="num">4</div><div><h3>Selvvurdering, der siger præcis, hvad knappen gør</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038730572" target="_blank" rel="noopener">#2038730572 · <i>"Jeg forstår ikke den her knap, blir nødtil at blive mere præcist, så brugeren ved hvad de trykker videre på"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="box"><div class="label" style="margin-bottom:6px">Facit</div><div class="body">Når udsyn, siddestilling eller bil ikke længere passer til forudsætningen. Så kan referencepunktet ikke bekræftes.</div></div>
+        <div class="label">Passede dit svar med facit?</div>
+        <div class="row" style="flex-wrap:wrap">
+          <button class="btn btn-pri" data-pick4="ok">Ja, gå videre</button>
+          <button class="btn btn-sek" data-pick4="again">Nej, øv den igen</button>
+        </div>
+        <p class="muted" id="out4" aria-live="polite">Appen retter ikke din tekst. Du vurderer selv.</p>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Spørgsmålet står over knapperne, og hver knap siger både svaret og konsekvensen: "Ja, gå videre" og "Nej, øv den igen".</p>
+    </article>
+
+    <article class="card" id="k5">
+      <div class="card-head"><div class="num">5</div><div><h3>Svarfeltet får margin og runde hjørner</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038726794" target="_blank" rel="noopener">#2038726794 · <i>"Der blir nødtil at være en margin her.. på det sorte, vi kan ikke have en skarp kant her"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001623525" target="_blank" rel="noopener">#2001623525 · <i>"Skal der ikk være en margin eller noget her?"</i> + svar: <i>"Blir det ikke lidt for skarpt"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="qcard">
+          <div class="h-q" style="font-size:22px">Hvad ville du gøre?</div>
+          <div class="answerbar">
+            <span class="muted">Vælg, hvordan du vil svare</span>
+            <div class="row"><button class="btn btn-sek">Skriv dit svar</button><button class="btn btn-pri">Se facit</button></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Den mørke svarflade ligger nu inde i kortet med 16 px luft og radius 18, i stedet for at gå helt ud til kanten med skarpe hjørner.</p>
+    </article>
+
+    <article class="card" id="k6">
+      <div class="card-head"><div class="num">6</div><div><h3>Oplæsning: ét udsagn ad gangen</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001637514" target="_blank" rel="noopener">#2001637514 · <i>"Voiceoveren forsætter med at læse alle udsagn op, den burde stoppe ved 1/4 udsagn"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen" id="vo6">
+        <div class="vo"><button class="play" id="play6" aria-label="Læs udsagnet op"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><span class="st" id="st6">Tryk for at høre <b>udsagn 1 af 4</b></span><span class="wave" id="wave6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div id="list6"></div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Oplæsningen stopper efter det udsagn, der er i fokus, og fortsætter først, når eleven har svaret JA eller NEJ. Prøv det: svar på udsagnene ovenfor.</p>
+    </article>
+
+    <article class="card" id="k7">
+      <div class="card-head"><div class="num">7</div><div><h3>JA og NEJ står tydeligt, før man har valgt</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000917886" target="_blank" rel="noopener">#2000917886 · <i>"Hvad synes du om den her farve?? Lidt tydeligere CTA, også iforhold til tilgængelighed"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="stmt"><p class="body">Pumper pedalen og erklærer bilen rask uden kontrol.</p>
+          <div class="yn" role="group" aria-label="Svar"><button aria-pressed="false" data-yn>JA</button><button aria-pressed="false" data-yn>NEJ</button></div></div>
+        <p class="muted">Uvalgt: Asfalt 700 med 2 px kant i Asfalt 500 og lys tekst (8,5:1). Valgt: Signalgul med mørk tekst.</p>
+      </div></div>
+      <p class="note"><b>Ændret:</b> De uvalgte knapper får en lysere flade og en tydelig kant, så de ligner knapper, før man har trykket. Det gule er stadig kun til det valgte svar.</p>
+      <p class="ant">[ANTAGELSE: Kommentaren er et spørgsmål om farven på den uvalgte JA-knap. Jeg har tolket det som et ønske om mere kontrast, uden at bruge en ny accentfarve.]</p>
+    </article>
+
+    <article class="card" id="k8">
+      <div class="card-head"><div class="num">8</div><div><h3>Navigation mellem udsagn: rigtig font og blød markering</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000929985" target="_blank" rel="noopener">#2000929985 · <i>"Ikke rigtige font. Den der stroke, burd man ikke ændrer lidt på den?"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="pager"><button class="back">Tilbage</button><div class="dots" id="dots8"></div></div>
+        <button class="btn btn-pri btn-blk">Tjek alle fire</button>
+      </div></div>
+      <p class="note"><b>Ændret:</b> "Tilbage" står i Rubik, og tallene i Black Ops One. Det aktive udsagn er en gul flade i stedet for en tynd gul ring, og besvarede udsagn får et grønt tal. Klik på tallene.</p>
+      <p class="ant">[ANTAGELSE: "stroke" henviser til den tynde gule ring om det aktive tal i bunden af skærmen.]</p>
+    </article>
+
+    <article class="card" id="k9">
+      <div class="card-head"><div class="num">9</div><div><h3>Handlinger efter svaret: ens og på én linje</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038737526" target="_blank" rel="noopener">#2038737526 · <i>"Hvorfor er 2 af de her tekst bokse markeret?? og den sidste er ikke. Gestaltloven... hvor er de her ikke på samme linje??"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001604319" target="_blank" rel="noopener">#2001604319 · <i>"Hieraki, gestaloven - Ryk dem på samme linje"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="h-q" style="font-size:24px;color:var(--gron-status)">Godt set!</div>
+        <p class="body" style="margin:0">Alle fire udsagn er vurderet korrekt.</p>
+        <div class="acts">
+          <button class="chip" data-x9="why"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Hvorfor?</button>
+          <button class="chip" data-x9="all"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Alle fire svar</button>
+          <button class="chip" data-x9="ask"><img src="https://teoriboost-team.web.app/assets/nav/snail.webp" width="20" height="20" alt="">Spørg Sneglen</button>
+        </div>
+        <div class="box expl" id="x9" aria-live="polite"></div>
+        <button class="btn btn-ok btn-blk">Videre</button>
+      </div></div>
+      <p class="note"><b>Ændret:</b> De tre handlinger er samme komponent: samme højde, ikon, ingen understregning og på én række. Gestaltloven om lighed: ens ting skal se ens ud.</p>
+    </article>
+
+    <article class="card" id="k10">
+      <div class="card-head"><div class="num">10</div><div><h3>"Videre" får samme dybde som de andre knapper</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001604962" target="_blank" rel="noopener">#2001604962 · <i>"Burde man tilføje en dropshadow på den her?"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <button class="btn btn-ok btn-blk">Videre</button>
+        <button class="btn btn-pri btn-blk">Tjek alle fire</button>
+        <p class="muted">Tryk og hold: knappen rykker 4 px ned, og skyggen forsvinder.</p>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Den grønne knap får en hård skygge på 4 px i Grøn tekst (#2f6f00), ligesom den gule har i Gul kant. Teksten er mørk for kontrastens skyld.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- =================== LEKTION FÆRDIG =================== -->
+<section class="area" id="faerdig">
+  <div class="area-head"><h2>Lektion færdig</h2><p>Fejringen, tallene, det man skal øve igen, og knapperne videre.</p></div>
+  <div class="grid">
+
+    <article class="card" id="k11">
+      <div class="card-head"><div class="num">11</div><div><h3>Fejringen: en animation man når at se, og en titel der passer</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001656627" target="_blank" rel="noopener">#2001656627 · <i>"Den er mini animation, kunne man ændre den til noget andet, eller gøre den lidt langsomere, man når ikke at se den"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000888287" target="_blank" rel="noopener">#2000888287 · <i>"Repareret, kan man nok ikke skrive her. Rettet op og Gennemført, Klaret og rettet op …"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen cele">
+        <div class="scene" id="scene11" aria-hidden="true">
+          <div class="light"><i></i><i></i><i></i></div><div class="pole"></div><div class="glow"></div>
+          <div class="road"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="check"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1a1605" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <h4>Rettet og klaret</h4>
+        <button class="chip" id="replay11"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Afspil igen</button>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Animationen tager 2,8 sekunder i tre tydelige trin: rød, gul, grøn, så vejstriber og til sidst fluebenet. Før gik det så hurtigt, at man ikke nåede at se den. Titlen er "Rettet og klaret", som står i appen nu.</p>
+    </article>
+
+    <article class="card" id="k12">
+      <div class="card-head"><div class="num">12</div><div><h3>Emnet, der nu sidder, er fremhævet</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000891824" target="_blank" rel="noopener">#2000891824 · <i>"Skriv: Førerassisten afsnittet. highlight eller streg, Førerassistent"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <p class="body" style="margin:0;text-align:center">Afsnittet om <span class="hl">Førerassistenter</span> sidder nu. Du fandt fejlen og rettede den. Sådan bliver en regel siddende.</p>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Emnet står som "afsnittet om …" og er fremhævet med en gul markeringsstreg under teksten. Så er det tydeligt, hvad det er, der sidder nu.</p>
+    </article>
+
+    <article class="card" id="k13">
+      <div class="card-head"><div class="num">13</div><div><h3>Tallene forklarer sig selv</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000892251" target="_blank" rel="noopener">#2000892251 · <i>"Har man kun forsøg? hvad sker der hvis man bruger sidste??"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="stats">
+          <div class="stat"><div class="label">Boosters</div><div class="v"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#ffd60a"/></svg>+1.000</div><div class="d">Lagt til din bil</div></div>
+          <div class="stat"><div class="label">Rigtigt i første forsøg</div><div class="v">1 af 2</div><div class="d">Du har ubegrænsede forsøg</div></div>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> "Første forsøg 1/2" lød som et antal forsøg, der var ved at slippe op. Nu står der, hvad tallet tæller, og en linje under fjerner tvivlen.</p>
+      <p class="ant">[ANTAGELSE: Der er ingen grænse for antal forsøg i en lektion. Tjek det i koden, før teksten bruges.]</p>
+    </article>
+
+    <article class="card" id="k14">
+      <div class="card-head"><div class="num">14</div><div><h3>Én fælles venstrekant</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001640223" target="_blank" rel="noopener">#2001640223 · <i>"Gestaltloven, venstre ligmargin"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen guide" id="guide14">
+        <div class="stats">
+          <div class="stat"><div class="label">Boosters</div><div class="v">+1.000</div></div>
+          <div class="stat"><div class="label">Rigtigt i første forsøg</div><div class="v">1 af 2</div></div>
+        </div>
+        <div class="goal"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#ff4b4b" stroke-width="2.5"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#ff4b4b" stroke-width="2.5"/><circle cx="12" cy="12" r="1.5" fill="#ff4b4b"/></svg>Dagens mål er nået · 2 dage i træk</div>
+        <div class="box body">Prøv det i bilen med din kørelærer</div>
+        <div class="row"><button class="btn btn-pri">Næste lektion</button><button class="btn btn-sek">Alle lektioner</button></div>
+      </div></div>
+      <button class="toggle" id="tg14" aria-pressed="false">Vis hjælpelinjer</button>
+      <p class="note"><b>Ændret:</b> Tal, dagens mål, kørelærer-boksen og knapperne har samme bredde og starter ved samme lodrette linje. Før var boksene forskudt fra hinanden.</p>
+    </article>
+
+    <article class="card" id="k15">
+      <div class="card-head"><div class="num">15</div><div><h3>"Det skal du øve igen" står inde i boksen</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038785378" target="_blank" rel="noopener">#2038785378 · <i>"'det skal du øve igen' - skal være inde i boksen... det er ikke intuitivt hvor teksterne hænger sammen"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="again">
+          <header><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Det skal du øve igen</header>
+          <div class="in"><span class="body">Accepterer <b class="tal">30</b> cm, fordi bilen allerede står parallelt.</span><span class="muted">Du svarede JA. Det rigtige svar er NEJ.</span></div>
+          <details><summary>Hvorfor? <span aria-hidden="true">▾</span></summary><p class="body" style="margin:var(--s2) 0 0">Ved parkering langs kantstenen må afstanden højst være 30 cm. At bilen står parallelt gør det ikke i orden, hvis afstanden er større.</p></details>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Overskriften er boksens hoved med ikon og egen farve. Udsagn, dit svar og "Hvorfor?" hører tydeligt sammen, fordi de står i samme ramme (gestaltloven om fælles område).</p>
+      <p class="ant">[ANTAGELSE: Forklaringen under "Hvorfor?" er pladsholdertekst. Brug den rigtige regeltekst fra appen.]</p>
+    </article>
+
+    <article class="card" id="k16">
+      <div class="card-head"><div class="num">16</div><div><h3>Kørelærer-opgaven siger, hvad man skal gøre</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000892849" target="_blank" rel="noopener">#2000892849 · <i>"Hvad betyder det her?? TAg hvad med til kørerlæreren"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="box drive">
+          <div class="ic"><img src="https://teoriboost-team.web.app/assets/nav/wheel.webp" width="30" height="30" alt=""></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><span class="label">Til din næste køretime</span><span class="body">Bed din kørelærer om at øve <b>forlæns parkering ved vejkanten</b> med dig.</span>
+            <button class="chip" id="save16" style="align-self:flex-start;margin-top:6px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Gem til køretimen</span></button></div>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> "Tag det med til kørelæreren" bliver til en konkret opgave med emnet i fed og en knap til at gemme den. Eleven ved nu, hvad "det" er.</p>
+      <p class="ant">[ANTAGELSE: Funktionen gemmer emnet på en liste til næste køretime. Hvis den i stedet åbner noget andet, skal knapteksten følge med.]</p>
+    </article>
+
+    <article class="card" id="k17">
+      <div class="card-head"><div class="num">17</div><div><h3>Knapperne videre: tydelige mål og luft til kanten</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2038781627" target="_blank" rel="noopener">#2038781627 · <i>"er det her ikke også bare mega utydelig UX-writing? til min rute... det forstår brugeren vel ikke??"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2000894076" target="_blank" rel="noopener">#2000894076 · <i>"Mangler noget til den her box, dårlig spacing."</i> + svar om desktop</a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="qcard">
+          <button class="btn btn-pri btn-blk" style="flex-direction:column;min-height:68px">Næste lektion<small>4 · Last og påhæng</small></button>
+          <button class="btn btn-sek btn-blk">Se alle lektioner</button>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> "Til min rute" bliver "Se alle lektioner", og næste lektion er den gule hovedhandling med navnet under. Knapperne ligger inde i kortet med 16 px luft og stables på mobil.</p>
+      <p class="ant">[ANTAGELSE: "Min rute" er oversigten over lektioner under Lær.]</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- =================== ØVELSER =================== -->
+<section class="area" id="ovelser">
+  <div class="area-head"><h2>Øvelser</h2><p>Navnet, belønningen, forskellen på Lær og Øvelser, ikonet og speedometeret.</p></div>
+  <div class="grid">
+
+    <article class="card" id="k18">
+      <div class="card-head"><div class="num">18</div><div><h3>Forskellen på Lær og Øvelser står øverst</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001674686" target="_blank" rel="noopener">#2001674686 · <i>"Jeg tror vi bliver nødtil at have en forklaring, på hvad forskellen på Lær og øv er"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="seg" role="tablist" aria-label="Lær eller Øvelser">
+          <button role="tab" aria-selected="true" data-tab18="laer"><img src="https://teoriboost-team.web.app/assets/nav/wheel.webp" alt="">Lær</button>
+          <button role="tab" aria-selected="false" data-tab18="ov"><img src="https://teoriboost-team.web.app/assets/nav/light.webp" alt="">Øvelser</button>
+        </div>
+        <div class="box" role="tabpanel" id="p18"></div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Én linje under fanerne forklarer, hvad fanen er til. Prøve forklarer sig selv, så den er ikke med.</p>
+    </article>
+
+    <article class="card" id="k19">
+      <div class="card-head"><div class="num">19</div><div><h3>Ét navn og én belønning: Øvelser og Boosters</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2003672771" target="_blank" rel="noopener">#2003672771 · <i>"Skal man have point for bruge øv sektionen?? Navn: Øvelse"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004383945" target="_blank" rel="noopener">#2004383945 · <i>"Hvorfor er der pludselig XP?? Der er der ikke under lær"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004399222" target="_blank" rel="noopener">#2004399222 · <i>"Vælg nu mission??? … så enten kald det for: Øvelser eller missioner"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)">
+          <div><div class="label">Øvelse · 1 af 3</div><div style="font:700 20px/1.2 var(--f-head);color:var(--hvid);margin-top:4px">Lastbiler og busser</div></div>
+          <span class="bst"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>+45</span>
+        </div>
+        <button class="btn btn-pri btn-blk">Tag øvelsen igen</button>
+        <button class="btn btn-sek btn-blk">Vælg en ny øvelse</button>
+      </div></div>
+      <p class="note"><b>Ændret:</b> "Mission" og "Øv" hedder nu "Øvelse" og "Øvelser" overalt. XP er skiftet ud med Boosters og lynikonet, som i Lær.</p>
+      <p class="ant">[ANTAGELSE: Øvelser giver Boosters ligesom lektionerne. Hvis I ikke vil give point for øvelser, så fjern tallet i stedet for at bruge XP.]</p>
+    </article>
+
+    <article class="card" id="k20">
+      <div class="card-head"><div class="num">20</div><div><h3>Samme ikon i menuen og på siden</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004379334" target="_blank" rel="noopener">#2004379334 · <i>"De her 23 regler der skal gentages, kan de ikke have samme ikon, inde på siden som på menuen"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="nav" aria-label="Menu (udsnit)"><a class="on" href="#k20"><img src="https://teoriboost-team.web.app/assets/nav/light.webp" alt="">Øvelser<span class="badge">23</span></a></div>
+        <div class="box" style="display:flex;flex-direction:column;gap:var(--s3)">
+          <div style="display:flex;align-items:center;gap:var(--s3)"><img src="https://teoriboost-team.web.app/assets/nav/light.webp" width="40" height="40" alt=""><div style="font:700 22px/1.2 var(--f-head);color:var(--hvid)"><span class="tal" style="color:var(--gul-500)">23</span> regler skal gentages</div></div>
+          <span class="muted">Start med dem, der har brug for lidt mere tid.</span>
+          <button class="btn btn-pri" style="align-self:flex-start">Gentag de 23 regler</button>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Trafiklyset fra menuen står ved overskriften, og tallet har samme gule farve som badget. Så kan man genkende, at det er det samme.</p>
+    </article>
+
+    <article class="card" id="k21">
+      <div class="card-head"><div class="num">21</div><div><h3>Speedometeret viser procent</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2003757648" target="_blank" rel="noopener">#2003757648 · <i>"eventuelt tilføj, noget procent på den her"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="gauge">
+          <svg width="132" height="96" viewBox="0 0 132 96" aria-hidden="true">
+            <path d="M14 84a52 52 0 0 1 104 0" fill="none" stroke="#3a434c" stroke-width="12" stroke-linecap="round"/>
+            <path id="arc21" d="M14 84a52 52 0 0 1 104 0" fill="none" stroke="#ffd60a" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="12 100"/>
+            <text x="66" y="74" text-anchor="middle" font-family="Black Ops One, sans-serif" font-size="26" fill="#feffed" id="pct21">12 %</text>
+          </svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="label">Klar til prøven</span><span id="lbl21" style="font:700 18px/1.2 var(--f-head);color:var(--hvid)">Lige startet</span>
+            <label class="visually-hidden" for="r21">Procent</label><input type="range" id="r21" min="0" max="100" value="12"></div>
+        </div>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Tallet i midten viser procent i Black Ops One, og teksten ved siden af følger med: Lige startet, På vej, Næsten klar, Klar. Træk i skyderen.</p>
+      <p class="ant">[ANTAGELSE: Procenten er andelen af regler, der sidder. Brug samme tal som "Hvor klar er du?".]</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- =================== SPØRG SNEGLEN =================== -->
+<section class="area" id="sneglen">
+  <div class="area-head"><h2>Spørg Sneglen</h2><p>Et dagligt loft, der er synligt, før det bliver et problem.</p></div>
+  <div class="grid">
+    <article class="card" id="k22">
+      <div class="card-head"><div class="num">22</div><div><h3>Højst 10 spørgsmål om dagen, og man kan se det</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001649144" target="_blank" rel="noopener">#2001649144 · <i>"Rigtig godt CTA at man kan spørge sneglen … der skal være et limit … jeg tænker max 10X dagligt"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="quota"><div class="pips" id="pips22" aria-hidden="true"></div><span id="q22">10 af 10 spørgsmål tilbage i dag</span></div>
+        <div class="chat" id="chat22">
+          <div class="bub sn"><b>Sneglen</b>Hej! Spørg mig om en regel, du ikke forstår.</div>
+        </div>
+        <form class="ask" id="f22"><label class="visually-hidden" for="in22">Dit spørgsmål</label><input id="in22" placeholder="Skriv dit spørgsmål …" value="Hvornår har jeg vigepligt?" autocomplete="off"><button id="b22" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Ti felter over chatten viser, hvor mange spørgsmål der er tilbage. Når de er brugt, er send-knappen grå, og Sneglen siger, hvornår man kan spørge igen. Send et par spørgsmål for at se det.</p>
+      <p class="ant">[ANTAGELSE: Loftet nulstilles ved midnat og gælder både gæster og brugere med login. Svarene i demoen er pladsholdere, ikke AI-svar.]</p>
+    </article>
+  </div>
+</section>
+
+<!-- =================== OVERALT =================== -->
+<section class="area" id="overalt">
+  <div class="area-head"><h2>Overalt i appen</h2><p>To regler, der gælder alle skærme: de rigtige fonte og nok luft.</p></div>
+  <div class="grid">
+
+    <article class="card" id="k23">
+      <div class="card-head"><div class="num">23</div><div><h3>Tre fonte, hver med sin opgave</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004401547" target="_blank" rel="noopener">#2004401547 · <i>"Forkerte fonte næsten overalt... bliver den sekundærer og tertiære, fonte ikke anvendt"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001768561" target="_blank" rel="noopener">#2001768561 · <i>"Forkerte fonte.... til brødtekst, det hele er Rubik"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2001666254" target="_blank" rel="noopener">#2001666254 · <i>"Forkert font"</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="box" style="display:flex;flex-direction:column;gap:var(--s3)">
+          <div class="label">Øvelse · Situation</div>
+          <div style="font:700 22px/1.2 var(--f-head);color:var(--hvid)">STOP betyder stop</div>
+          <div class="body">Fuldt stop ved stoptavlen, også når vejen ser fri ud.</div>
+          <div style="display:flex;gap:var(--s6)"><div><div class="tal" style="font-size:28px;color:var(--gul-500)">3/4</div><div class="muted">rigtige</div></div><div><div class="tal" style="font-size:28px;color:var(--gul-500)">+45</div><div class="muted">Boosters</div></div></div>
+        </div>
+        <dl class="spec">
+          <dt>Primær</dt><dd style="font:700 16px var(--f-head)">Rubik · overskrifter, labels, knapper</dd>
+          <dt>Sekundær</dt><dd class="body" style="font-size:15px">Atkinson Hyperlegible Mono · al brødtekst</dd>
+          <dt>Tertiær</dt><dd class="tal" style="font-size:16px">Black Ops One · tal og scorer</dd>
+        </dl>
+      </div></div>
+      <p class="note"><b>Ændret:</b> Brødtekst, beskrivelser og faneteksterne skifter fra Rubik og systemfont til Atkinson Hyperlegible Mono, og tal og scorer bruger Black Ops One. Fordelingen følger tekststilene i Figma.</p>
+    </article>
+
+    <article class="card" id="k24">
+      <div class="card-head"><div class="num">24</div><div><h3>Luft: intet tekst må røre en kant</h3>
+        <div class="refs">
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004392708" target="_blank" rel="noopener">#2004392708 · <i>"Generelt mange steder hvor der er dårlig margen, med flex-boxe, knapper og tekster"</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004388270" target="_blank" rel="noopener">#2004388270 · <i>"Dårlig spacing, UI-design... ryk teksten og skab noget luft, margen."</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004386449" target="_blank" rel="noopener">#2004386449 · <i>"Dårlig spacing, UI-design... ryk teksten og skab noget luft, margen."</i></a>
+          <a class="ref" href="https://www.figma.com/file/AyIumW1HZb3qqjLSffACQr#2004383017" target="_blank" rel="noopener">#2004383017 · <i>"Ryk teksten... dårlig spacing, dårlig UI-design."</i></a>
+        </div></div></div>
+      <div class="stage"><div class="screen">
+        <div class="qcard spaced" id="sp24" style="padding:var(--s6)">
+          <div class="label" style="color:var(--gul-500)">Se situationen · tag stilling</div>
+          <div class="h-q" style="font-size:24px">Hvad forudser du?</div>
+          <div class="panel body">En lang lastbil foran dig blinker til højre ved et snævert hjørne og ligger lidt mod venstre.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s4)"><span class="label">0 af 4 vurderet</span><button class="btn btn-pri" style="min-height:48px">Videre</button></div>
+        </div>
+      </div></div>
+      <button class="toggle" id="tg24" aria-pressed="false">Vis afstande</button>
+      <p class="note"><b>Ændret:</b> Alle kort har mindst 24 px indvendig luft og 16 px mellem elementer. Labels som "0 af 4 vurderet" står inde i kortet ud for knappen i stedet for at hænge ved kanten.</p>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>TeoriBoost · koncept for iterationsrunde 3 · bygget ud fra kommentarerne på Figma-siden "Iterationer"</span><span>Tokens: TeoriBoost farver, TeoriBoost størrelser, TeoriBoost web (mørkt tema)</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+// 2 fremskridt
+let step=3; const bar=$('#bar2 i'), cnt=$('#cnt2');
+function setStep(n){step=Math.max(1,Math.min(5,n));bar.style.width=(step/5*100)+'%';cnt.textContent=step+' / 5';$('#bar2').setAttribute('aria-valuenow',step);}
+$$('[data-step]').forEach(b=>b.onclick=()=>setStep(step+ +b.dataset.step)); setStep(3);
+
+// 3 svarvalg
+$('#send3').onclick=()=>{const t=$('#t3');if(!t.value.trim()){t.focus();t.placeholder='Skriv først et kort svar …';return;}$('#facit3').classList.add('show');};
+$('#skip3').onclick=()=>$('#facit3').classList.add('show');
+
+// 4 selvvurdering
+$$('[data-pick4]').forEach(b=>b.onclick=()=>{$('#out4').textContent=b.dataset.pick4==='ok'?'Godt. Du går videre til næste trin.':'Den kommer igen senere, så du kan øve den.';});
+
+// 6 oplæsning, ét udsagn ad gangen
+const S6=['Du holder startstillingen, indtil omdrejningstælleren er helt stabil.','Du slipper nøglen, så snart motoren starter.','Du venter, til advarselslamperne er slukket.','Du giver gas, mens du drejer nøglen.'];
+let cur6=0,reading=false,timer6; const list6=$('#list6');
+function render6(){list6.innerHTML='';S6.forEach((t,i)=>{const d=document.createElement('div');d.className='stmt'+(i===cur6?' cur':'')+(i>cur6?' wait':'');d.style.marginBottom='12px';d.innerHTML=`<div class="label">Udsagn ${i+1} af 4</div><p class="body">${t}</p><div class="yn"><button aria-pressed="false" ${i!==cur6?'disabled':''}>JA</button><button aria-pressed="false" ${i!==cur6?'disabled':''}>NEJ</button></div>`;d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stopRead();if(cur6<3){cur6++;setTimeout(()=>{render6();read6();},350);}else{cur6=4;$('#st6').innerHTML='Alle fire er besvaret. <b>Oplæsningen er stoppet.</b>';}});list6.appendChild(d);});}
+function stopRead(){reading=false;clearTimeout(timer6);$('#wave6').classList.remove('on');if('speechSynthesis'in window)speechSynthesis.cancel();}
+function read6(){if(cur6>3)return;reading=true;$('#wave6').classList.add('on');$('#st6').innerHTML=`Læser <b>udsagn ${cur6+1} af 4</b> …`;
+  let spoke=false;try{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(S6[cur6]);u.lang='da-DK';u.rate=1;u.onend=done;speechSynthesis.speak(u);spoke=true;}}catch(e){}
+  timer6=setTimeout(done,spoke?9000:2600);
+  function done(){if(!reading)return;stopRead();$('#st6').innerHTML=`Venter på dit svar til <b>udsagn ${cur6+1}</b>`;}}
+$('#play6').onclick=()=>{reading?stopRead():read6();}; render6();
+
+// 7 JA/NEJ
+$$('[data-yn]').forEach(b=>b.onclick=()=>$$('[data-yn]').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+
+// 8 navigation
+let cur8=3; const done8=new Set([1,2]);
+function render8(){const d=$('#dots8');d.innerHTML='';[1,2,3,4].forEach(n=>{const b=document.createElement('button');b.textContent=n;if(done8.has(n))b.className='done';if(n===cur8)b.setAttribute('aria-current','true');b.setAttribute('aria-label','Udsagn '+n+(done8.has(n)?', besvaret':''));b.onclick=()=>{done8.add(cur8);cur8=n;render8();};d.appendChild(b);});}
+render8();
+
+// 9 handlinger
+const X9={why:'Her folder forklaringen til udsagnene sig ud, under knapperne.',all:'Alle fire svar: 1 NEJ · 2 JA · 3 NEJ · 4 JA',ask:'Sneglen åbner med dette udsagn som udgangspunkt.'};
+$$('[data-x9]').forEach(b=>b.onclick=()=>{const e=$('#x9');e.textContent=X9[b.dataset.x9];e.classList.add('show');});
+
+// 11 fejring
+function play11(){const s=$('#scene11');s.classList.remove('play-anim');void s.offsetWidth;s.classList.add('play-anim');}
+$('#replay11').onclick=play11;
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){play11();o.disconnect();}})},{threshold:.5}).observe($('#scene11'));
+
+// 14 hjælpelinjer
+$('#tg14').onclick=e=>{const on=$('#guide14').classList.toggle('on');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Skjul hjælpelinjer':'Vis hjælpelinjer';};
+
+// 16 gem
+$('#save16').onclick=e=>{const s=e.currentTarget.querySelector('span');s.textContent=s.textContent==='Gemt til køretimen'?'Gem til køretimen':'Gemt til køretimen';};
+
+// 18 lær vs øvelser
+const T18={laer:'<b style="font-family:var(--f-head);color:var(--hvid)">Lær</b><br><span class="body">Nye regler, trin for trin. Hver lektion tager ca. 5 minutter.</span>',ov:'<b style="font-family:var(--f-head);color:var(--hvid)">Øvelser</b><br><span class="body">Gentag de regler, du har lært, så de sidder til prøven.</span>'};
+function tab18(k){$$('[data-tab18]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab18===k));$('#p18').innerHTML=T18[k];}
+$$('[data-tab18]').forEach(b=>b.onclick=()=>tab18(b.dataset.tab18)); tab18('laer');
+
+// 21 speedometer
+function g21(v){$('#arc21').setAttribute('stroke-dasharray',Math.max(.5,v)+' 100');$('#pct21').textContent=v+' %';$('#lbl21').textContent=v<25?'Lige startet':v<60?'På vej':v<90?'Næsten klar':'Klar til prøven';}
+$('#r21').oninput=e=>g21(+e.target.value); g21(12);
+
+// 22 sneglen
+let left22=10;
+function pips22(){const p=$('#pips22');p.innerHTML='';for(let i=0;i<10;i++){const s=document.createElement('i');if(i>=left22)s.className='used';p.appendChild(s);}$('#q22').textContent=left22+' af 10 spørgsmål tilbage i dag';$('#b22').disabled=left22===0;$('#in22').disabled=left22===0;}
+$('#f22').onsubmit=e=>{e.preventDefault();const v=$('#in22').value.trim();if(!v||left22===0)return;const c=$('#chat22');
+  c.insertAdjacentHTML('beforeend',`<div class="bub me"></div>`);c.lastElementChild.textContent=v;left22--;
+  const a=left22===0?'Det var dagens sidste spørgsmål. Du kan spørge mig igen i morgen fra kl. 00.00.':'(Pladsholder) Her svarer jeg ud fra regelkortene og linker til kilden.';
+  setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="bub sn"><b>Sneglen</b>${a}</div>`);while(c.children.length>5)c.children[1].remove();},300);
+  $('#in22').value=['Hvad betyder hajtænder?','Hvor langt er bremselængden?','Hvornår må jeg overhale?'][left22%3];pips22();};
+pips22();
+
+// 24 afstande
+$('#tg24').onclick=e=>{const on=$('#sp24').classList.toggle('show-gaps');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Skjul afstande':'Vis afstande';};
+</script>
+</body>
+</html>
