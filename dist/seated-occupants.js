@@ -1,7 +1,7 @@
 import { attachCylindricalBillboard } from './cylindrical-billboard.js';
 
-// Review prototype: the atlas remains byte-identical to the supplied sheet.
-// Car local +X is the provisional forward axis; the caller owns seat placement.
+// Gennemgangsprototype: atlasset forbliver byte-identisk med det leverede ark.
+// Bilens lokale +X er den foreløbige fremadakse; kalderen styrer, hvor sæderne placeres.
 export async function createSeatedOccupants(THREE, { atlasUrl = new URL('./assets/people-cse/seated-four-views-v3-wheelless.png', import.meta.url).href, passengerAtlasUrl = new URL('./assets/people-cse/passenger-lap-v1.png', import.meta.url).href } = {}) {
   const load=url=>new Promise((resolve,reject)=>new THREE.TextureLoader().load(url,resolve,undefined,reject));
   const texture=await load(atlasUrl); let passengerTexture;
@@ -28,13 +28,14 @@ export async function createSeatedOccupants(THREE, { atlasUrl = new URL('./asset
   const handAnchors=[[[.238,.132],[.744,.133]],[[.226,.109],[.764,.111]],[[.259,.162],[.736,.146]],[[.24,.13],[.75,.13]]];
   const quarterAnchors=[[[.378,.124],[.858,.142]],[[.398,.093],[.871,.134]],[[.348,.128],[.792,.150]],[[.38,.13],[.84,.14]]];
   const yEdges=[0,324,630,922,1254];
-  function create({identity=0, role='driver', width=.9, height=.9}={}) {
+  // hands: false slår hænder-på-rattet fra; gribepunkterne passer kun til køreskolebilens rat
+  function create({identity=0, role='driver', width=.9, height=.9, hands=true}={}) {
     if(role!=='driver'&&role!=='passenger')throw new RangeError('role must be driver or passenger');
     if (!Number.isInteger(identity) || identity<0 || identity>3) throw new RangeError('identity must be 0–3');
     const {material,frameUniform,flipUniform,handA,handB,handUvA,handUvB}=makeMaterial(role);
     const geometry = new THREE.PlaneGeometry(width,height,role==='driver'?64:1,role==='driver'?28:1);
     if(role==='driver'){
-      // Rows 0..27 preserve the original 1/64 UV grid; the remaining top is flat.
+      // Rækkerne 0..27 bevarer det oprindelige 1/64 UV-gitter; resten af toppen er flad.
       const uv=geometry.attributes.uv,pos=geometry.attributes.position;
       for(let row=0;row<=28;row++){
         const v=row===0?1:(28-row)/64;
@@ -58,7 +59,7 @@ export async function createSeatedOccupants(THREE, { atlasUrl = new URL('./asset
       frameUniform.value.set(u0,v0,u1-u0,v1-v0); flipUniform.value=flip?1:0;
       const frame=this.userData.frame||(this.userData.frame={identity,column,flip});frame.identity=identity;frame.column=column;frame.flip=flip;
       handA.value.set(0,0,0);handB.value.set(0,0,0);
-      if(role==='driver' && column<=1 && this.parent){
+      if(role==='driver' && hands && column<=1 && this.parent){
         this.updateMatrixWorld(true);
         const data=(column===0?handAnchors:quarterAnchors)[identity];
         anchorA.set(Math.round((flip?1-data[0][0]:data[0][0])*64)/64,Math.round(data[0][1]*64)/64);

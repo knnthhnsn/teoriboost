@@ -1,4 +1,4 @@
-// Wheel artwork from the reviewed landscape cockpit prototype.
+// Hjulgrafik fra den gennemgåede prototype i liggende cockpit.
 export function cockpitWheel(id){
 const ring=(color,trim,spokes)=>`<defs><linearGradient id="rim" x2=".7" y2="1"><stop stop-color="${trim}"/><stop offset=".23" stop-color="${color}"/><stop offset=".67" stop-color="#202527"/><stop offset="1" stop-color="${color}"/></linearGradient><linearGradient id="spoke" x2="0" y2="1"><stop stop-color="${trim}"/><stop offset=".5" stop-color="#7e8989"/><stop offset="1" stop-color="#303b40"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" stroke="#171c1d" stroke-width="19"/><circle cx="75" cy="75" r="64" fill="none" stroke="url(#rim)" stroke-width="14"/><circle cx="75" cy="75" r="55" fill="none" stroke="#afb4a8" stroke-opacity=".4" stroke-width="1"/><path d="${spokes}" fill="url(#spoke)" stroke="#182124" stroke-width="2"/><path d="M28 36Q75-1 122 36" fill="none" stroke="${trim}" stroke-opacity=".7" stroke-width="2"/><path class="wheel-centre-mark" d="M75 4v14" stroke="#d7b27c" stroke-width="4"/>`;
 const wheels={
@@ -9,7 +9,7 @@ nordic:'<defs><linearGradient id="leather" x2="0" y2="1"><stop stop-color="#e2d4
 return wheels[id] || wheels.hatch;
 }
 
-// Instrument art from the same reviewed landscape prototype.
+// Instrumentgrafik fra samme gennemgåede prototype i liggende format.
 export function cockpitInstrument(id){
 const ticks=(cx,cy,r)=>Array.from({length:13},(_,i)=>{const a=(150+i*20)*Math.PI/180;return `<path d="M${cx+Math.cos(a)*r} ${cy+Math.sin(a)*r}l${Math.cos(a)*-5} ${Math.sin(a)*-5}"/>`;}).join('');
 const art={

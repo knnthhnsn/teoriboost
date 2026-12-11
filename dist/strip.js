@@ -1,5 +1,5 @@
-// Horizontal chip rows (Min bil tuning tabs) that scroll: show fading edges and arrow buttons where there is more, scroll the chosen chip into view,
-// and replace the native scrollbar, which looked like a stray yellow line and told nobody anything.
+// Vandrette chip-rækker (fanerne for tuning på Min bil), der kan scrolles. Vis tonede kanter og pilknapper, hvor der er mere at se, og scroll det valgte chip ind i synsfeltet,
+// og erstat den almindelige scrollbar, der så ud som en løs gul streg og ikke fortalte nogen noget.
 const SELECTOR = '.mybil-tabs';
 
 function enhance(strip) {

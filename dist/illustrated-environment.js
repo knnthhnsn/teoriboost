@@ -1,5 +1,5 @@
-// Reusable decorative layer. The host owns traffic geometry, actors, sky and lights.
-// Positions are in metres: +x east, -z north. No global state or renderer is owned here.
+// Genbrugeligt dekorativt lag. Værten ejer trafikgeometri, aktører, himmel og lys.
+// Positioner er i meter: +x øst, -z nord. Der ejes ingen global tilstand eller renderer her.
 const DEFAULT_GAPS = { junction: [-15.4, -4.6], driveway: [-9.4, -4.6], review: [-18.1, -11.9] };
 const PREFABS = ['RedTown', 'ShopTown', 'VillaYellow', 'VillaWood', 'TreeA', 'TreeB', 'Hedge', 'Lamp'];
 const clamp = x => Math.min(1, Math.max(0, x));
@@ -14,8 +14,8 @@ function placementsFor(variant, lane) {
       if (clear(z, 5.25)) result.push({ key: houses[(i + (side > 0 ? 1 : 0)) % houses.length], x: side * 14.4, z, yaw: side > 0 ? -Math.PI/2 : Math.PI/2 });
     });
     [-43, -31, 12, 24, 36].forEach((z, i) => {
-      // Trunks stand beyond the footway; only foliage above head height
-      // overhangs it. Trees sit between buildings instead of inside them.
+      // Stammerne står bag fortovet; kun løvet over hovedhøjde
+      // hænger ud over det. Træer står mellem bygninger i stedet for inde i dem.
       if (clear(z, 2.4)) result.push({ key: i % 2 ? 'TreeA' : 'TreeB', x: side * 10.6, z, yaw: i * .53 });
     });
     [-38, -25, 2, 15, 28].forEach(z => {
@@ -41,7 +41,7 @@ function disposeResources(root) {
 }
 
 // Lightweight, fully procedural painted substitute while loading or offline.
-// It uses real roofs and trunks; drawings are local canvases rather than a panorama.
+// Den bruger rigtige tage og stammer; tegningerne er lokale lærreder i stedet for et panorama.
 function makeFallback(T, placement) {
   const root = new T.Group(); root.name = 'illustrated-environment-fallback';
   const colors = { RedTown: '#9e6856', ShopTown: '#b9a278', VillaYellow: '#b9a278', VillaWood: '#60564c' };
@@ -168,7 +168,7 @@ export function createIllustratedEnvironment(T, scene, { variant = 'junction', l
         resolve({status:disposed?'disposed':'fallback',error:metrics.error});
       }
     };
-    // Yield once so the host can show the scene before requesting the optional kit.
+    // Giv slip én gang, så værten kan vise scenen, før den valgfri pakke hentes.
     setTimeout(load,0);
   });
   return {

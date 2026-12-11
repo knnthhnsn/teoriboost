@@ -1,18 +1,18 @@
-// TeoriBoost sound set. Every cue is designed and mastered in docs/redesign/sound/synth.py
-// and shipped as a small mono MP3. Nothing is fetched or played before a trusted user gesture.
+// TeoriBoosts lydsæt. Hver lyd er designet og masteret i docs/redesign/sound/synth.py
+// og leveret som en lille mono-MP3. Intet hentes eller afspilles, før brugeren har interageret med siden.
 
-/** cue -> priority. A new cue fades out voices of the same or lower priority, so a tap never
- *  cuts off a celebration, but two celebrations never pile up. */
+/** lydsignal -> prioritet. Et nyt lydsignal dæmper stemmer med samme eller lavere prioritet, så et tryk aldrig
+ *  afbryder en fejring, men to fejringer hober sig aldrig op. */
 export const CUES = Object.freeze({
   select: 1, spin: 1, nav: 1, node: 1, 'card-advance': 1, 'toggle-on': 1, 'toggle-off': 1, color: 1,
   step: 2, correct: 2, repair: 2, 'exam-fail': 2,
-  paint: 2, part: 2, wheels: 2, neon: 2, lower: 2, plate: 2,
+  paint: 2, part: 2, wheels: 2, neon: 2, lower: 2, plate: 2, 'glass-squeak': 2, 'glass-crack': 2,
   'rev-scooter': 2, 'rev-smallcar': 2, 'rev-bigcar': 2, 'rev-racecar': 2,
   booster: 3, buy: 3, complete: 3, milestone: 3, 'exam-pass': 3
 });
-/** Taps get a hair of random pitch so repeated presses sound played, not machine-gunned. */
+/** Tryk får en hårfin tilfældig tonehøjde, så gentagne tryk lyder spillet og ikke som et maskingevær. */
 const HUMANIZE = new Set(['select', 'spin', 'nav', 'node', 'card-advance', 'toggle-on', 'toggle-off', 'part', 'paint', 'plate']);
-/** Fetched right after the first gesture; everything else loads on first use. */
+/** Hentes lige efter det første klik; alt andet indlæses ved første brug. */
 const WARM = ['select', 'spin', 'nav', 'correct', 'repair', 'step', 'node', 'card-advance', 'complete'];
 export const cueUrl = cue => `assets/sfx/${cue}.mp3`;
 
@@ -32,7 +32,7 @@ export function createExperienceAudio({
     if (!buffers.has(cue)) {
       buffers.set(cue, Promise.resolve().then(() => fetchCue(cue))
         .then(data => new Promise((resolve, reject) => {
-          const p = context.decodeAudioData(data, resolve, reject); // callback form for older Safari
+          const p = context.decodeAudioData(data, resolve, reject); // callback-form til ældre Safari
           if (p?.then) p.then(resolve, reject);
         }))
         .catch(() => { buffers.delete(cue); return null; }));
@@ -58,7 +58,7 @@ export function createExperienceAudio({
     try {
       if (!context) {
         context = createContext();
-        // master bus: a gentle glue compressor that also catches overlapping cues before they clip
+        // hovedbus: en blød samlekompressor, der også fanger overlappende lydsignaler, før de klipper
         out = context.createGain(); out.gain.value = .9;
         const limiter = context.createDynamicsCompressor?.();
         if (limiter) {
@@ -78,7 +78,7 @@ export function createExperienceAudio({
     if (cue === lastCue && stamp - lastAt < 85) return false;
     lastAt = stamp; lastCue = cue;
     for (const voice of [...voices]) if (voice.priority <= priority) release(voice, .04);
-    const ticket = generation; // only stop() (mute, navigation, voice-over) cancels a pending cue
+    const ticket = generation; // kun stop() (lyd fra, navigation, stemmeoplæsning) annullerer et ventende lydsignal
     try {
       if (context.state !== 'running') await context.resume();
       const buffer = await load(cue);

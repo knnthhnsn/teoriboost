@@ -1,11 +1,11 @@
-// Motion helpers. The look lives in motion.css; this only decides when things arrive.
+// Bevægelseshjælpere. Udseendet ligger i motion.css; her styres kun, hvornår ting kommer ind.
 const still = () => document.body.classList.contains('no-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Content arrives in a short cascade, top to bottom. Only what is on screen takes part. */
+/** Indhold kommer ind i en kort kaskade, fra top til bund. Kun det der er på skærmen, er med. */
 const REVEAL = ['.page-head', '.home-hello', '.road-loop', '.journey-unit', '.mission-card', '.chapter-card', '.progress-card', '.route-strip',
   '.learning-note', '.result-hero', '.badge', '.mybil-head', '.mybil-tabs', '.mybil-base', '.exam-cast', '.home-cta', '.card-grid > *'].join(',');
-const REPLAY = new Set(['start', 'exam-result']); // rare moments replay their cascade every time
-const revealed = new Set();                        // routes that already cascaded in this session
+const REPLAY = new Set(['start', 'exam-result']); // sjældne øjeblikke afspiller deres kaskade igen hver gang
+const revealed = new Set();                        // ruter der allerede har kaskaderet i denne session
 export function revealView(root, route = '') {
   if (still() || !root) return;
   if (route && !REPLAY.has(route)) {
@@ -19,7 +19,7 @@ export function revealView(root, route = '') {
     el.style.setProperty('--i', String(Math.min(i++, 3)));
     el.classList.add('reveal');
     const done = e => {
-      if (e.target !== el) return; // a child's animation (e.g. the title) bubbles here; wait for our own
+      if (e.target !== el) return; // et barns animation (fx titlen) bobler op hertil; vent på vores egen
       el.classList.remove('reveal');
       el.removeEventListener('animationend', done);
     };
@@ -27,7 +27,7 @@ export function revealView(root, route = '') {
   }
 }
 
-/** Page swaps glide where the browser supports view transitions; elsewhere they just swap. */
+/** Sideskift glider, hvor browseren understøtter view transitions; ellers skiftes siderne bare. */
 export function withTransition(update) {
   if (still() || !document.startViewTransition) return update();
   try {
@@ -36,25 +36,25 @@ export function withTransition(update) {
   } catch { update(); }
 }
 
-/** No loops while nobody is looking. */
+/** Ingen løkker, mens ingen kigger. */
 export function initMotion() {
   const sync = () => document.documentElement.classList.toggle('is-hidden', document.hidden);
   document.addEventListener('visibilitychange', sync); sync();
 }
 
-/** Home road loop: the further you scroll, the later it gets. The sun sinks and warms to red, the sky
- *  goes through dusk to night, the moon rises with a softer glow, and the vehicle switches its lamps on.
- *  Everything is driven by CSS variables on the loop, so it follows the finger exactly, both ways. */
+/** Forsidens vejloop: jo længere man scroller, jo senere kommer det. Solen synker og bliver rød, himlen
+ *  går gennem skumring til nat, månen stiger med et blødere skær, og køretøjet tænder sine lygter.
+ *  Alt styres af CSS-variabler på loopet, så det følger fingeren præcist, begge veje. */
 const ramp = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export function mountDayNight(el) {
   if (!el) return () => {};
   let range = 1, raf = 0;
   const slot = el.closest('.road-top'), bar = document.querySelector('.topbar');
   const measure = () => {
-    if (slot) slot.style.setProperty('--stick', (bar?.offsetHeight || 0) + 'px'); // pin right under the top bar
+    if (slot) slot.style.setProperty('--stick', (bar?.offsetHeight || 0) + 'px'); // fastgør lige under topbaren
     const top = slot ? slot.offsetTop : el.getBoundingClientRect().top + scrollY, max = document.documentElement.scrollHeight - innerHeight;
     const h = el.offsetHeight || 190;
-    range = Math.max(1, Math.min(Math.max(top + h * .75, 220), max)); // full night as the loop scrolls out of view
+    range = Math.max(1, Math.min(Math.max(top + h * .75, 220), max)); // fuld nat når vejloopet er scrollet ud af billedet
   };
   const apply = () => {
     raf = 0; const n = Math.min(1, Math.max(0, scrollY / range));

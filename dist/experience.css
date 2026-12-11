@@ -1,4 +1,4 @@
-/* The lesson owns the screen; global chrome becomes a small, quiet control bar. */
+/* Lektionen ejer skærmen; den fælles ramme er blevet en lille, rolig kontrollinje. */
 .journey-surface{--bg:#F4F5F7;--panel:#F4F5F7;--panel2:#F4F5F7;--line:#C2CCD6;--muted:#2B3138;background:var(--bg)}
 .journey-surface .topbar{height:66px;background:rgba(244,245,247,0.961);border-color:#E3E5E8}
 .journey-surface .sidebar{top:66px;height:calc(100vh - 66px);width:190px;padding:23px 14px}
@@ -87,7 +87,7 @@
 @media(max-width:360px){.journey-surface #main{padding-left:12px;padding-right:12px}.journey-surface .topbar{padding:0 12px}.journey-surface .brand{font-size:21px}.journey-surface .top-actions{gap:5px}.journey-surface .mode-toggle{padding:8px 6px}.journey-assessment-dock{gap:8px;grid-template-columns:56px minmax(0,1fr)}.journey-back-statement{font-size:12px;padding:0 6px;min-width:56px;max-width:none}.journey-back-statement:before{content:none}}
 @media(prefers-reduced-motion:reduce){.journey-surface *,.journey-surface *:before,.journey-surface *:after{animation:none!important;transition:none!important}}
 
-/* The optional approved-cast decoration follows the calm preference. */
+/* Den valgfri, godkendte figurdekoration følger præferencen for ro. */
 .calm [data-humor-only='true']{display:none!important}
 .turn-done-art [data-approved-cast] .art-asset{transform:none}
 

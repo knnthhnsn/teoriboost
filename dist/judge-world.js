@@ -3,8 +3,8 @@ import {loadApprovedFleet} from './approved-fleet.js';
 import {createSeatedOccupants} from './seated-occupants.js';
 import {loadApprovedCyclist} from './approved-cyclist-card.js';
 import {attachCylindricalBillboard} from './cylindrical-billboard.js';
-// Three.js scene and motion controller for the playable driving-instructor mode.
-// UI flow and case copy remain in judge.js.
+// Three.js-scene og bevægelsescontroller til den spilbare køreinstruktør-tilstand.
+// UI-flowet og sagstekst ligger stadig i judge.js.
 import {getDaylight} from './daylight-cycle.js';
 
 export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCase) {
@@ -54,8 +54,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
   const cylinder = (rt,rb,h,color,x,y,z,parent=scene,segments=18) => { const g=new T.CylinderGeometry(rt,rb,h,segments); geos.add(g); return add(new T.Mesh(g,mat(color)),x,y,z,parent); };
   const makeCanvasTexture = draw => { const c=document.createElement('canvas'); c.width=256;c.height=256; const g=c.getContext('2d');draw(g,c);const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;textures.add(tx);return tx; };
 
-  // The street and vehicles are deliberately modelled in code: dimensions and paint can be
-  // changed without a binary asset, and all road-user positions remain the case's own coordinates.
+  // Vejen og trafikanterne er bevidst modelleret i kode: mål og maling kan
+  // ændres uden en binær fil, og alle trafikanters positioner forbliver sagens egne koordinater.
   const paint = {
     ground: 0x344940, road: 0x59616c, pavement: 0xa8a79c,
     curb: 0xd1cec0, line: 0xf5f2df, cycle: 0x5d7780,
@@ -105,7 +105,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
   plane(40,40,paint.ground,0,0,0);
   plane(8,40,road,0,0,.02);
   const crossRoad=plane(40,8,road,0,0,.021);crossRoad.name='judge-crossroad';
-  // Footpaths stop at the junction; no decorative object occupies the cycle path.
+  // Fortovene stopper ved krydset; intet dekorativt objekt optager cykelstien.
   for(const side of [-1,1]){
     plane(2.15,14,pavement,-5.15,side*11.2,.023);
     plane(2.15,14,pavement,7.55,side*11.2,.023);
@@ -125,7 +125,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
   for(let z=-18;z<=18;z+=4){if(Math.abs(z)>4.5)plane(.12,2.1,marking,0,z,.035);}
   const crossRoadMarks=[];
   for(let x=-18;x<=18;x+=4){if(Math.abs(x)>4.5)crossRoadMarks.push(plane(2.1,.12,marking,x,0,.036));}
-  // A visually distinct cycle crossing continues the right-hand path across the junction.
+  // Et visuelt tydeligt cykelfelt fortsætter højresidestien hen over krydset.
   const cycleSurface=mat(0x8a9692,{map:roadTexture,roughness:1,metalness:0});
   plane(2.3,40,cycleSurface,5.2,0,.025);
   const cycleCrossing=plane(2.3,8,paint.cycle,5.2,0,.027);cycleCrossing.name='judge-cycle-crossing';
@@ -134,8 +134,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     plane(.08,15.9,marking,x,-12.05,.04);plane(.08,15.9,marking,x,12.05,.04);
     for(let z=-3.5;z<4;z+=1.35)crossingDashes.push(plane(.08,.7,marking,x,z,.041));
   }
-  // The pedestrian exercise takes place on a straight street, with a real
-  // pavement beyond the cycle track, rather than in the middle of a side road.
+  // Fodgængerøvelsen foregår på en lige gade med et rigtigt
+  // fortov ud over cykelstien, og ikke midt i en sidevej.
   const pedestrianStreet=new T.Group();pedestrianStreet.name='judge-pedestrian-street';scene.add(pedestrianStreet);pedestrianStreet.visible=false;
   plane(2.15,8.2,pavement,-5.15,0,.025,pedestrianStreet);
   const crossingPavement=plane(2.15,8.2,pavement,7.55,0,.025,pedestrianStreet);crossingPavement.name='judge-crossing-pavement';
@@ -158,8 +158,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     const tx=makeCanvasTexture(g=>{g.fillStyle='#354b47';g.fillRect(0,0,256,256);g.fillStyle=color;g.font='800 34px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,128,230);});
     const material=new T.MeshBasicMaterial({map:tx,side:T.DoubleSide,toneMapped:false});mats.add(material);const geo=new T.PlaneGeometry(2.5,.62);geos.add(geo);return new T.Mesh(geo,material);
   }
-  // Buildings remain behind the pavements. Shared instances retain crisp
-  // windows and trim without a draw call for every pane.
+  // Bygningerne står bag fortovene. Delte instanser beholder skarpe
+  // vinduer og lister uden et tegnekald for hver rude.
   function instanceBoxes(material,items,cast=false){
     if(!items.length)return null;const geometry=new T.BoxGeometry(1,1,1);geos.add(geometry);
     const mesh=new T.InstancedMesh(geometry,material,items.length),placement=new T.Object3D();
@@ -175,7 +175,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
   const doorMat=mat(0x364c50,{roughness:.75}),railMat=mat(0x536367,{metalness:.25,roughness:.58});
   const frames=[],warmPanes=[],darkPanes=[],sills=[],mullions=[],doors=[],balconies=[];
   for(const side of [-1,1]) for(let i=0;i<4;i++){
-    // Keep the building footprints beyond both crossing streets and pavements.
+    // Hold bygningernes fodaftryk ud over begge krydsende gader og fortove.
     const z=[-16,-9,9,16][i]+(side>0?.25:0), h=[4.35,5.45,4.65,5.0][i], width=4.1, centerX=side*11.7, innerX=centerX-side*(width/2+.03);
     const facade=box(width,h,5.0,facades[i],centerX,h/2,z);facade.castShadow=true;facade.receiveShadow=true;
     const eave=h+.06,ridge=h+.72,edge=width/2+.08;
@@ -193,7 +193,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
       mullions.push([innerX-side*.078,wy,wz,.042,.64,.035]);
       mullions.push([innerX-side*.078,wy,wz,.042,.035,.76]);
     }
-    // Windows on the gable-facing side keep close views from becoming blank walls.
+    // Vinduer på gavlsiden holder nærbilleder fra at blive til blanke vægge.
     for(let row=0;row<rows;row++)for(let col=0;col<2;col++){
       const wy=.82+row*1.03,wx=centerX-.96+col*1.92,front=z+2.535;
       frames.push([wx,wy,front,.91,.76,.065]);
@@ -235,7 +235,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     const planting=box(.85,.62,4.3,hedge,side*9.6,.31,z);planting.castShadow=true;
     box(.88,.08,4.35,hedgeTop,side*9.6,.64,z);
   }
-  // Small planted beds and kerb grates add scale without entering either lane.
+  // Små plantebede og riste i kantstenen tilføjer skala uden at gå ind i nogen af vognbanerne.
   const planter=mat(0x8b8b7f,{roughness:1}),soil=mat(0x424d40,{roughness:1}),metal=mat(0x4e5d5c,{roughness:.84,metalness:.18});
   for(const side of [-1,1])for(const z of [-6.4,6.7]){
     box(.72,.28,1.32,planter,side*9.45,.14,z);box(.58,.05,1.18,soil,side*9.45,.30,z);
@@ -263,7 +263,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
       const kit=await createStreetKit(T,scene,{family:'town',length:70,roadHalfWidth:3.5,zStart:24,people:false,exclusions:[[-6,6]]});
       streetKit=kit; await kit.ready; if(disposed){kit.dispose();return;}
       for(const object of legacyBackdrop)object.visible=false;
-      // Foreground frontage would cover the teaching road from this elevated camera.
+      // Forgrundsfacader ville dække den undervisende vej set fra dette højtliggende kamera.
       for(const object of kit.group.children)if(object.position.x>0)object.visible=false;
       const backdrop=kit.group.children.find(object=>object.position.x<0);
       if(backdrop){backdrop.position.set(-8,0,-7);backdrop.scale.setScalar(.55);}
@@ -298,7 +298,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     box(1.58,.40,3.04,body,0,.49,0,g);
     box(1.46,.09,.78,body,0,.735,-1.08,g);
     box(1.46,.09,.48,body,0,.735,1.26,g);
-    // Sloping windows give a recognizable car silhouette without changing its footprint.
+    // Skrå vinduer giver en genkendelig bilsilhuet uden at ændre fodaftrykket.
     quad([[-.62,.72,-.73],[.62,.72,-.73],[.56,1.12,-.26],[-.56,1.12,-.26]],glass,g);
     quad([[-.56,1.12,.55],[.56,1.12,.55],[.62,.72,1.02],[-.62,.72,1.02]],glass,g);
     quad([[-.56,1.12,-.26],[.56,1.12,-.26],[.56,1.12,.55],[-.56,1.12,.55]],roof,g);
@@ -316,7 +316,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     box(.8,.09,.035,trim,0,.41,-1.535,g);box(.7,.07,.035,trim,0,.41,1.535,g);
     return g;
   }
-  // Approved still cut-outs stay on the pavements, or on the cycle track for cyclists.
+  // Godkendte udklip uden baggrund bliver på fortovene, eller på cykelstien for cyklister.
   function addApprovedBystanders(){
     let loaded=0;canvas.dataset.judgeBystanders='0';
     const zValues=[-8,-10,-12];
@@ -345,7 +345,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
   }
   function makeSign(kind){
     const g=new T.Group(),stop=kind==='stop';
-    // 50 km/h urban examples: a 0.70 m sign and approximately 2.20 m to its lower edge.
+    // 50 km/t bytrafik-eksempler: et 0.70 m skilt og ca. 2.20 m til dets nederste kant.
     box(.09,2.9,.09,0x7d8d92,0,1.45,0,g);
     const face=signFace(stop?drawStop:drawYield,stop ? .815 : .741);face.name='judge-sign-face';add(face,0,stop?2.55:2.521,0,g);return g;
   }
@@ -377,14 +377,14 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
       g.globalAlpha=.18;g.drawImage(image,0,0,surface.width,surface.height);
     });
     load(brickTexture,'./assets/textures/brick-study-v1.webp',(g,image,surface)=>{
-      // One photographically detailed brick course replaces the procedural
-      // courses; a light base prevents darkening the building at night.
+      // En fotografisk detaljeret murstensrække erstatter den procedurale
+      // en lys sokkel forhindrer, at bygningen mørkner om natten.
       g.fillStyle='#d5ccc2';g.fillRect(0,0,surface.width,surface.height);
       g.globalAlpha=.35;g.drawImage(image,0,0,surface.width,surface.height);brickTexture.repeat.set(1,2);
     });
   }
-  // Optional local Blender assets. The procedural actors are already on screen before
-  // these load and stay available for offline operation or any loader/model failure.
+  // Valgfrie lokale Blender-aktiver. De procedurale aktører er allerede på skærmen, før
+  // disse indlæses, og de forbliver tilgængelige til offline-brug eller ved fejl i loader/model.
   const details={car:null,traffic:null,cyclist:null,pedestrian:null};
   let trafficOccupants=null;
   let pedestrianRequested=false, cyclistStatus='idle', walkerStatus='idle';
@@ -413,9 +413,9 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     const rotation=new T.Group();rotation.rotation.y=(kind==='car'||kind==='traffic')?Math.PI/2:kind==='pedestrian'?Math.PI:0;rotation.add(source);
     const bounds=exactBounds(rotation),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
     if(![size.x,size.y,size.z,center.x,center.z,bounds.min.y].every(Number.isFinite)||Math.min(size.x,size.y,size.z)<.01)throw new Error('Invalid model bounds');
-    // The pedestrian's inner half-turn keeps its existing outer actor rotation
-    // and makes the model face the direction of the unchanged crossing path.
-    // All assets fit within their established actor and hotspot envelopes.
+    // Fodgængerens indre halvvending beholder sin eksisterende ydre aktørrotation
+    // og får modellen til at vende i retning af den uændrede overgangssti.
+    // Alle aktiver passer inden for de etablerede rammer for aktør og hotspot.
     const limits=(kind==='car'||kind==='traffic')?{width:1.72,height:1.18,length:3.05}:kind==='cyclist'?{width:.46,height:1.70,length:1.64}:{width:.56,height:1.68,length:.44};
     rotation.position.set(-center.x,-bounds.min.y,-center.z);
     const pivot=new T.Group();if(kind==='traffic')pivot.scale.setScalar(limits.length/size.z);else pivot.scale.set(limits.width/size.x,limits.height/size.y,limits.length/size.z);pivot.add(rotation);
@@ -457,13 +457,13 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
       if(kind==='traffic' && trafficOccupants){const raw=clone.children[0]?.children[0];if(!raw)throw Error('Missing traffic vehicle root');const driver=trafficOccupants.create({identity:0,width:.55,height:.66});driver.userData.occupantRole='driver';driver.position.set(2.5,.83,-.43);raw.add(driver);}
       setOpacity(clone,actor.userData.visualOpacity);
       actor.add(clone);actor.userData.detailed=clone;
-      // Keep the contact shadow while replacing the rest of the procedural mesh.
+      // Behold kontaktskyggen, mens resten af det procedurale mesh udskiftes.
       actor.userData.procedural.children.forEach((child,index)=>{child.visible=index===0;});
     }catch{
       if(clone?.parent)clone.parent.remove(clone);
       for(const geometry of copiedGeometry.values()){geometry.dispose();geos.delete(geometry);}
       for(const material of copiedMaterials.values()){material.dispose();mats.delete(material);pedestrianNightFill.delete(material);}
-      // A failed clone never hides the already usable fallback.
+      // En mislykket klon skjuler aldrig den reserve, der allerede virker.
     }
   }
   function makeVisual(kind,procedural,color,opacity){
@@ -502,8 +502,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
       if(disposed){disposeAsset(loaded);loaded=null;return;}
       if(kind==='traffic'){trafficOccupants=await createSeatedOccupants(T);if(disposed){trafficOccupants.dispose();trafficOccupants=null;disposeAsset(loaded);loaded=null;return;}}
       const fitted=fittedModel(loaded,kind);loaded=null;details[kind]=fitted;if(kind==='traffic'){canvas.dataset.judgeTrafficFleet='approved-sedan-053';applySceneAvailability();}else detailStatus(kind,'ready');
-      // A case may have changed while the request was in flight: only attach to
-      // the current actors, never to groups removed by a previous case.
+      // En sag kan have ændret sig, mens anmodningen var i gang: tilknyt kun til
+      // de aktuelle aktører, aldrig til grupper, der er fjernet af en tidligere sag.
       for(const actor of dynamic.children)if((actor.userData.visualKind||actor.userData.visualAssetKind)===kind)installDetailed(actor);
     }catch{
       if(loaded)disposeAsset(loaded);
@@ -650,7 +650,7 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     envelope(own,.86,1.525,1.18);envelope(other,.86,1.525,1.18);
     envelope(cyclist,.23,.82,1.70);envelope(walker,.28,.22,1.72);envelope(sign,.41,.08,2.90);
     envelope(ghost,.86,1.525,1.18);
-    // Keep the relevant markings in view even when the actor starts moving away.
+    // Hold de relevante markeringer i synsfeltet, også når aktøren begynder at køre væk.
     if(current.scene==='stop'||current.scene==='yield')points.push(new T.Vector3(.45,.05,4.15),new T.Vector3(3.55,.05,4.15));
     else if(current.scene==='bike')points.push(new T.Vector3(5.2,.05,-1.5),new T.Vector3(5.2,.05,2));
     else points.push(new T.Vector3(-3.5,.05,.45),new T.Vector3(3.5,.05,.45));
@@ -673,8 +673,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     }
     return Array.isArray(item.world)?new T.Vector3(item.world[0],item.world[1],item.world[2]):null;
   }
-  // Keep touch targets clear of moving road users and each other without using
-  // any correctness metadata. Connectors continue to the actual world positions.
+  // Hold berøringsmål fri af bevægelige trafikanter og hinanden uden at bruge
+  // metadata om rigtighed. Forbindere fortsætter hen til de faktiske verdenspositioner.
   function compactObstacles(width,height){
     const result=[],point=new T.Vector3();
     function envelope(object,halfWidth,halfLength,upper){
@@ -722,9 +722,9 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     for(const [index,binding] of hotspotBindings.entries()){
       const point=hotspotPoint(binding.item);if(!point)continue;
       point.project(camera);
-      // Keep every answer available while the camera follows moving traffic.
-      // An anchored point can briefly leave the frame during a resize or
-      // replay; its connector ends at the edge instead of hiding its button.
+      // Hold alle svar tilgængelige, mens kameraet følger bevægelig trafik.
+      // Et forankret punkt kan kort forlade billedet under en ændring af størrelsen eller
+      // genafspilning; dets forbindelse ender ved kanten i stedet for at skjule dets knap.
       const visible=Number.isFinite(point.x)&&Number.isFinite(point.y)&&Number.isFinite(point.z);
       binding.button.hidden=!visible;
       const originX=Math.max(0,Math.min(stageWidth,(point.x+1)*stageWidth/2));
@@ -777,8 +777,8 @@ export function createJudgeWorld(canvas, fallback, initialMotion=true, initialCa
     updateHotspots();
   }
   function clearHotspots(){hotspotBindings=[];connectorLayer?.remove();connectorLayer=null;}
-  // Copenhagen's approximate local sun changes slowly, with no location request or network.
-  // Smooth transitions keep the exercise and its markings readable at every time of day.
+  // Københavns omtrentlige lokale solstand ændrer sig langsomt, uden lokationsforespørgsel eller netværk.
+  // Glatte overgange holder øvelsen og dens markeringer læsbare på alle tidspunkter af døgnet.
   const colorNightSky=new T.Color(0x203442),colorDaySky=new T.Color(0x9cb3bb);
   const colorNightAmbient=new T.Color(0x9ab6ca),colorDayAmbient=new T.Color(0xe1e9e2),colorTwilight=new T.Color(0xf2be8e);
   const colorNightGround=new T.Color(0x4b5c60),colorDayGround=new T.Color(0x89938b);

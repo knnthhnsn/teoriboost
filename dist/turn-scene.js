@@ -4,12 +4,12 @@ import { createJunctionEnvironment, junctionCyclePose, transferCyclePose, transf
 import { createDriverRightView } from './driver-right-view.js';
 
 /**
- * Original, local Three.js scene for the Natkørsel right-turn lesson.
+ * Original, lokal Three.js-scene til højresvingslektionen i Natkørsel.
  *
- * World convention: +x is east/right, -z is north/forward.  The learner's
- * car travels north in the right-hand lane, then turns east across the cycle
- * track.  Keeping this data outside the renderer makes the traffic geometry
- * deterministic and directly testable.
+ * Verdenskonvention: +x er øst/højre, -z er nord/frem.  Elevens
+ * bil kører mod nord i højre vognbane og drejer så mod øst over cykelstien.
+ * Ved at holde data uden for renderen bliver trafikgeometrien
+ * deterministisk og direkte testbar.
  */
 
 const freezePoints = points => Object.freeze(points.map(point => Object.freeze([...point])));
@@ -82,7 +82,7 @@ const CLEARED_CYCLIST_PROGRESS = 0.73;
 const FALLBACK_VIEW_BOXES = Object.freeze({
   overhead: Object.freeze([-13, -34, 49, 67]),
   driver: Object.freeze([-5, -30, 25, 49]),
-  // Includes both the approaching and cleared cyclist in the risk-stage view.
+  // Inkluderer både den cyklist, der nærmer sig, og den, der er passeret, i visningen af risikotrinnet.
   shoulder: Object.freeze([-1, -22, 19, 46])
 });
 const clamp01 = value => Math.max(0, Math.min(1, Number(value) || 0));
@@ -150,9 +150,9 @@ function replayProgress(kind, time, variant) {
   return { car: variant.holdCar + (1 - variant.holdCar) * step, cyclist: variant.passCyclist + (1 - variant.passCyclist) * step, phase: t < 1 ? 'turning' : 'complete' };
 }
 
-// Pure sampler for deterministic geometry checks and non-rendering consumers.
-// It deliberately delegates to the same replay and arc-length path functions
-// used by both the WebGL and SVG renderers.
+// Ren sampler til deterministiske geometritjek og forbrugere, der ikke tegner noget.
+// Den uddelegerer bevidst til de samme afspilnings- og buelængdefunktioner
+// som både WebGL- og SVG-renderen bruger.
 export function sampleTurnReplay(variantName = 'junction', kind = 'wait', time = 0) {
   const selectedVariant = VALID_VARIANTS.has(variantName) ? variantName : 'junction';
   const selectedKind = kind === 'turn' ? 'turn' : 'wait';
@@ -191,7 +191,7 @@ function createFallback(canvas, options) {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Trafiksituation: bilen drejer til højre over en cykelsti');
     svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;background:#101b2b;pointer-events:none';
-    // Keep controls and the status badge above the fallback artwork.
+    // Hold knapper og statusmærket over reservegrafikken.
     parent.insertBefore(svg, canvas.nextSibling);
     canvas.style.visibility = 'hidden';
     if (typeof ResizeObserver !== 'undefined') { observer = new ResizeObserver(() => draw()); observer.observe(parent); }
@@ -217,8 +217,8 @@ function createFallback(canvas, options) {
         ? '<rect x="7.1" y="-9.4" width="29" height="4.8" fill="#333b42"/><path d="M7.1 -9.4H36M7.1 -4.6H36" stroke="#b6ada0" stroke-width=".22"/>'
         : '<rect x="7.4" y="-18.1" width="29" height="6.2" fill="#27323c"/>';
     const answer = explanation ? `<g opacity=".95"><polyline points="${pointsAttr(paths.car)}" fill="none" stroke="#ffb24a" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pointsAttr(paths.cyclist)}" fill="none" stroke="#42d9e8" stroke-width=".42" stroke-linecap="round"/><circle cx="${data.conflict[0]}" cy="${data.conflict[1]}" r="1.35" fill="none" stroke="#ff6f91" stroke-width=".35" stroke-dasharray=".7 .45"/></g>` : '';
-    // SVG's positive rotation direction is the inverse of Three.js yaw in our
-    // x/z ground plane (the model's nose points toward negative local z/y).
+    // SVG's positive rotationsretning er den modsatte af Three.js-yaw i vores
+    // x/z-jordplan (modellens næse peger mod negativ lokal z/y).
     const carAngle = -pose.car.heading * 180 / Math.PI;
     const bikeAngle = -pose.cyclist.heading * 180 / Math.PI;
     const roadSurface = variantName === 'junction'
@@ -295,8 +295,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
   renderer.shadowMap.type = T.PCFSoftShadowMap;
 
   const scene = new T.Scene();
-  // The generated sky and physical surfaces remain editable and offline.
-  // Its palette is refreshed from the local Copenhagen daylight cycle.
+  // Den genererede himmel og de fysiske flader kan stadig redigeres og virker offline.
+  // Paletten opdateres ud fra den lokale dagslyscyklus i København.
   const skyCanvas = document.createElement('canvas');
   skyCanvas.width = 512; skyCanvas.height = 256;
   const skyContext = skyCanvas.getContext('2d');
@@ -458,8 +458,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     let seed = 431 + kind.length * 97;
     const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
     if (kind === 'asphalt') {
-      // Fine aggregate and a few larger stones, inspired by the Figma
-      // asphalt board.  Avoid painted road markings in the texture itself.
+      // Fint tilslag og nogle større sten, inspireret af Figma
+      // asfaltplade. Undgå malede vejmarkeringer i selve teksturen.
       for (let index = 0; index < 4500; index += 1) {
         const light = random() > .54;
         context.fillStyle = light ? 'rgba(225,230,226,.18)' : 'rgba(37,45,48,.18)';
@@ -505,7 +505,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
         context.fillRect(random() * 256, random() * 256, .5 + random(), .7 + random() * 2);
       }
     } else if (kind === 'facade') {
-      // Individual, subtly varied bricks rather than a flat repeated tint.
+      // Individuelle, let varierede mursten i stedet for en flad, gentaget farve.
       for (let y = 0; y < 256; y += 16) {
         const offset = (Math.floor(y / 16) % 2) * 22;
         for (let x = -44 + offset; x < 256; x += 44) {
@@ -569,7 +569,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     image.onload = () => {
       pendingAsphaltImage = null;
       if (disposed) return;
-      // Keep only a small working tile after decoding the optional image.
+      // Behold kun en lille arbejdsflise, efter den valgfrie billedfil er afkodet.
       asphaltStudy = document.createElement('canvas');
       asphaltStudy.width = asphaltStudy.height = 256;
       asphaltStudy.getContext('2d').drawImage(image, 0, 0, 256, 256);
@@ -579,8 +579,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     image.src = new URL('./assets/figma-road/aerial.webp', import.meta.url).href;
   }
 
-  // The photograph adds material variation, while the procedural tile retains
-  // the continuous mortar grid if the optional image fails or is unavailable.
+  // Fotografiet giver variation i materialet, mens den proceduralt genererede flise bevarer
+  // det sammenhængende fugegitter, hvis den valgfrie billedfil fejler eller mangler.
   function applyBrickStudy() {
     const texture = surfaceMaps?.facade;
     const target = texture?.image;
@@ -611,8 +611,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       pendingTreeImage = null;
       if (disposed) return;
       streetTreeImage = image;
-      // Rebuild only the environment. Existing traffic models and paths are
-      // retained by buildWorld, and remain the same interactive objects.
+      // Genbyg kun omgivelserne. Eksisterende trafikmodeller og stier
+      // bevares af buildWorld og forbliver de samme interaktive objekter.
       buildWorld(); render();
     };
     image.onerror = () => { pendingTreeImage = null; };
@@ -690,8 +690,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
 
   function plane(parent, width, depth, meshMaterial, x, y, z) {
     const mesh = addMesh(parent, new T.PlaneGeometry(width, depth), meshMaterial, x, y, z, false, true);
-    // Match texture scale in metres on both axes. Without this, a long road
-    // stretches each stone into a streak and paving joints become stripes.
+    // Tilpas teksturskalaen i meter på begge akser. Uden det bliver en lang vej
+    // strakt, så hver sten bliver til en stribe, og fugerne i belægningen bliver til striber.
     const map = meshMaterial.map;
     const tile = map === surfaceMaps?.asphalt ? 5 : map === surfaceMaps?.cycle ? 4
       : map === surfaceMaps?.paving ? 2.4 : map === surfaceMaps?.lawn ? 5 : 0;
@@ -721,7 +721,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     const glass = material(0x102a42, { metalness: 0.38, roughness: 0.12, opacity: 0.88 });
     const rubber = material(0x0d1218, { roughness: 0.93 });
     const chrome = material(0x9ca7aa, { metalness: 0.84, roughness: 0.2 });
-    // Bevelled editable body, within the same tested vehicle footprint.
+    // Skråkantet, redigerbart karrosseri inden for samme testede køretøjsfodaftryk.
     const profile = new T.Shape();
     profile.moveTo(-2.02, .47); profile.lineTo(-2.02, .76);
     profile.lineTo(-1.83, .93); profile.lineTo(-1.22, 1.01);
@@ -799,7 +799,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     cylinderBetween(parent, [x, 1.5 * scale, z], [x - .43 * scale, 2.25 * scale, z], .065 * scale, bark);
     cylinderBetween(parent, [x, 1.6 * scale, z], [x + .38 * scale, 2.32 * scale, z - .14 * scale], .055 * scale, bark);
     // Asymmetric clusters catch light separately; instance them together below
-    // so richer foliage does not cost a draw call for every cluster.
+    // så rigere løvværk ikke koster et tegnekald for hver klynge.
     const variation = (Math.abs(Math.round(z)) % 3 - 1) * .09;
     for (const [i, dx, dy, dz, size] of [[0,-.17,3.13,.03,.53],[1,.36,2.94,-.12,.52],
       [2,-.48,2.73,-.18,.52],[1,.57,2.63,.12,.49],[0,-.12,2.61,.43,.49],
@@ -810,12 +810,12 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
   }
 
   function makeHedge(parent, x, z, length = 3.5) {
-    // Planting stays outside the pavements and never occupies the cycle path.
+    // Beplantningen holder sig uden for fortovene og optager aldrig cykelstien.
     const stone = material(0x797f73, { roughness: 1 });
     const hedge = surfaceMaterial('hedge', 0xc1c9b7, surfaceMaps.hedge, { roughness: 1 });
     box(parent, .74, .18, length, stone, x, .09, z, false, true);
     const greenery = box(parent, .62, .66, length - .12, hedge, x, .48, z, true, true);
-    // Preserve the leaf scale along the longer sides of each hedge.
+    // Bevar bladstørrelsen langs de længere sider af hver hæk.
     const uv = greenery.geometry.attributes.uv;
     for (let face = 0; face < 6; face += 1) {
       const horizontal = face < 2 ? (length - .12) / .8 : .62 / .8;
@@ -848,8 +848,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       });
       mesh.instanceMatrix.needsUpdate = true;
       mesh.castShadow = items[0].cast; mesh.receiveShadow = items[0].receive;
-      // Instance positions span the street, so do not cull using the single
-      // untransformed unit cube's bounds in the bundled Three.js release.
+      // Instanspositioner spænder over hele gaden, så lad være med at culle ud fra den enkelte
+      // den ikke-transformerede enhedskubs grænser i den medfølgende Three.js-version.
       mesh.frustumCulled = false; parent.add(mesh);
     }
     buildingBoxes.length = 0;
@@ -884,14 +884,14 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     const rows = Math.max(2, Math.floor((height - 1.8) / 2.05));
     const columns = Math.max(2, Math.floor((depth - 1.2) / 1.75));
     for (let row = 0; row < rows; row += 1) for (let column = 0; column < columns; column += 1) {
-      if (row === 0 && column === 0) continue; // Space for a street-level entrance.
+      if (row === 0 && column === 0) continue; // Plads til en indgang i gadeplan.
       const lightChoice = (index * 7 + row * 3 + column) % 5;
       const windowMaterial = lightChoice === 0 ? darkWindow : lightChoice % 2 ? litA : litB;
       const windowZ = z - depth / 2 + 1.02 + column * 1.58;
       buildingBox(parent, 0.12, 1.24, 1.12, frame, x - side * (width / 2 + 0.04), 1.65 + row * 2.03, windowZ, true);
       buildingBox(parent, 0.08, 1.02, 0.89, windowMaterial, x - side * (width / 2 + 0.11), 1.65 + row * 2.03, windowZ);
-      // Layered masonry sills and lintels make the windows read as openings
-      // in a wall, not flat squares painted on a block.
+      // Lagdelte murede vindueskarme og overliggere får vinduerne til at virke som åbninger
+      // i en væg, ikke som flade firkanter malet på en blok.
       buildingBox(parent, .23, .09, 1.22, trim, x - side * (width / 2 + .14), 1.02 + row * 2.03, windowZ, true);
       buildingBox(parent, .16, .10, 1.18, trim, x - side * (width / 2 + .08), 2.31 + row * 2.03, windowZ, true);
       if (row > 0 && column % 2 === 0) buildingBox(parent, 0.65, 0.09, 1.18, material(0x303d45, { metalness: 0.3 }), x - side * (width / 2 + 0.34), 1.1 + row * 2.03, windowZ, true);
@@ -911,8 +911,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     buildingBox(parent, .035, .08, .08, chromeForStreet(), faceX - side * .17, .94, entranceZ + .30);
     buildingBox(parent, .68, .10, 1.42, trim, faceX - side * .29, 2.30, entranceZ, true);
     buildingBox(parent, .40, .11, 1.28, curbMaterialForBuilding(), faceX - side * .24, .055, entranceZ, false, true);
-    // Some entrances have a simple canopy and house number plate. Details use
-    // the same instanced material groups as the building, keeping draw calls low.
+    // Nogle indgange har et simpelt tag og en husnummerplade. Detaljerne bruger
+    // de samme instansierede materialegrupper som bygningen, så tegnekaldene holdes nede.
     if (index % 3 === 0) {
       buildingBox(parent, 1.12, .12, 1.65, material(0x35433f, { metalness: .25 }), faceX - side * .52, 2.45, entranceZ, true);
       buildingBox(parent, .05, .23, .30, material(0xd9d1bd), faceX - side * .13, 1.76, entranceZ + .79);
@@ -968,8 +968,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
   }
 
   function segmentedCurb(parent, x, gap, materialForCurb) {
-    // The curb is lowered where the car crosses into the side street or
-    // driveway; a continuous 15 cm wall would misrepresent the manoeuvre.
+    // Kantstenen er sænket, hvor bilen kører ind i sidegaden eller
+    // indkørslen; en sammenhængende 15 cm mur ville give et forkert billede af manøvren.
     for (const [from, to] of [[-56, gap[0]], [gap[1], 44]]) {
       const profile = new T.Shape();
       profile.moveTo(-.09, 0); profile.lineTo(.09, 0); profile.lineTo(.09, .12);
@@ -1006,8 +1006,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
   }
 
   function buildWorld() {
-    // The optional models belong to the scene, not a particular road variant.
-    // Keep them out of the old world's disposal traversal while rebuilding.
+    // De valgfrie modeller hører til scenen, ikke til en bestemt vejvariant.
+    // Hold dem ude af den gamle verdens oprydningsgennemgang, mens der genbygges.
     if (detailedCar?.parent) detailedCar.parent.remove(detailedCar);
     if (detailedCyclist?.parent) detailedCyclist.parent.remove(detailedCyclist);
     if(sourceCycleCard?.object.parent)sourceCycleCard.object.parent.remove(sourceCycleCard.object);
@@ -1031,14 +1031,14 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     if (variantName === 'junction' && environmentStatus === 'ready') { finishWorld(data, paths, true); return; }
     const asphalt = surfaceMaterial('asphalt', 0x646f72, surfaceMaps.asphalt, { roughness: .96 });
     const paving = surfaceMaterial('paving', 0xb6b8ac, surfaceMaps.paving, { roughness: .98 });
-    // Danish raised cycle track: grey asphalt behind a kerb, not a continuous red lane.
+    // Dansk hævet cykelsti: grå asfalt bag en kantsten, ikke en sammenhængende rød bane.
     const cycleSurface = surfaceMaterial('cycle', 0x9ca4a2, surfaceMaps.cycle, { roughness: .96 });
     const cycleCrossing = material(0x2876a8, { roughness: .94 });
     const roadEdge = variantName === 'junction' ? 4.05 : Math.max(4.2, lane.northbound.bounds[1]);
     const cycleWest = lane.cycleTrack.bounds[0]; const cycleEast = lane.cycleTrack.bounds[1];
     const curbGap = data.kind === 'crossroad' ? lane.crossStreet.bounds : data.kind === 'driveway' ? lane.access.bounds : lane.sideStreet.bounds;
-    // Carry the ground beneath the quiet background silhouettes in either
-    // direction; the traffic surfaces and paths remain where they were.
+    // Lad jorden under de stille baggrundssilhuetter fortsætte i begge
+    // retninger; trafikfladerne og stierne bliver, hvor de var.
     plane(world, 120, 164, surfaceMaterial('lawn', 0x6c8072, surfaceMaps.lawn, { roughness: 1 }), 5, -0.04, -6);
     plane(world, roadEdge * 2, 100, asphalt, 0, 0, -6);
     segmentedSidewalk(world, -roadEdge - 1.2, 2.4, curbGap, paving);
@@ -1070,7 +1070,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     if (data.kind === 'crossroad') {
       const crossWidth = lane.crossStreet.bounds[1] - lane.crossStreet.bounds[0];
       plane(world, 70, crossWidth, asphalt, 5, 0.018, lane.crossStreet.centreZ);
-      // S 21: blue only through the junction, with the required cycle symbol.
+      // S 21: blå kun gennem krydset, med det påkrævede cykelsymbol.
       plane(world, cycleEast - cycleWest, crossWidth, cycleCrossing, lane.cycleTrack.centreX, 0.058, lane.crossStreet.centreZ);
       addCycleSymbol(world, lane.cycleTrack.centreX, lane.crossStreet.centreZ);
       for (let x = -27; x < 34; x += 7) if (x < -roadEdge - 2 || x > cycleEast + 4) addRoadMark(world, x, lane.crossStreet.centreZ, 2.9, 0.11);
@@ -1080,7 +1080,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       }
     } else if (data.kind === 'driveway') {
       plane(world, 31, 4.8, surfaceMaterial('access-paving', 0x858684, surfaceMaps.paving, { roughness: .95 }), 21.5, 0.027, lane.access.centreZ);
-      // Raised grey track continues across the driveway.
+      // Hævet grå bane fortsætter hen over indkørslen.
       box(world, 29, 0.14, 0.17, material(0xb8b0a2), 21.5, 0.07, lane.access.bounds[0]);
       box(world, 29, 0.14, 0.17, material(0xb8b0a2), 21.5, 0.07, lane.access.bounds[1]);
       for (let x = 8.2; x < 34; x += 3.2) plane(world, 1.5, 0.08, material(0xd8d2c2), x, 0.06, lane.access.centreZ);
@@ -1096,8 +1096,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       for (let x = 9; x < 34; x += 6.5) addRoadMark(world, x, lane.sideStreet.centreZ, 3.0, 0.11);
     }
 
-    // Loading shows only the functional road and actors, avoiding a flash of
-    // the old decorative world before the approved study replaces it.
+    // Indlæsningen viser kun den funktionelle vej og aktørerne, så man undgår et glimt af
+    // den gamle dekorative verden, før den godkendte studie erstatter den.
     if (environmentStatus === 'loading' || (variantName !== 'junction' && environmentStatus === 'ready')) { finishWorld(data, paths); return; }
 
     const exclusion = data.kind === 'crossroad' ? 12 : data.kind === 'driveway' ? 7 : 10;
@@ -1118,8 +1118,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       [10.6, 24, .92], [10.65, 36, .78], [-7.45, 36, .84], [10.7, -39, .8], [-7.5, 11, .78]];
     if (!streetTreeImage) for (const [x, z, scale] of trees) makeTree(world, x, z, scale, foliage);
     if (streetTreeImage) {
-      // Two crossed, alpha-cut planes give the street trees volume from both
-      // views. A single instanced mesh keeps this decorative layer inexpensive.
+      // To krydsede planer med alfa-udskæring giver gadetræerne volumen fra begge
+      // synsvinkler. Ét instansieret mesh holder dette dekorative lag billigt.
       const treeTexture = new T.Texture(streetTreeImage);
       treeTexture.encoding = T.sRGBEncoding; treeTexture.needsUpdate = true;
       treeTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy?.() || 1);
@@ -1163,8 +1163,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     const distantWindows = { warm: [], dark: [] }; const distantBuildings = [];
     for (const direction of [-1, 1]) for (let index = 0; index < 8; index += 1) {
       const towerX = -30 + index * 9;
-      // Leave the road's vanishing point open instead of placing a wall of
-      // background blocks across the driving direction.
+      // Hold vejens forsvindingspunkt frit i stedet for at sætte en væg af
+      // baggrundsblokke på tværs af kørselsretningen.
       if (Math.abs(towerX) < 13) continue;
       const height = (direction < 0 ? 8 : 6) + (index % 4) * 1.35;
       const towerZ = direction * (61 + (index % 2) * 5);
@@ -1186,8 +1186,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     });
     distantWalls.instanceMatrix.needsUpdate = true; distantRooflines.instanceMatrix.needsUpdate = true;
     distantWalls.receiveShadow = true; world.add(distantWalls, distantRooflines);
-    // Low, soft-coloured tree crowns fill the distant horizon without adding
-    // traffic or putting foliage on the road and cycle track.
+    // Lave, blødt farvede trækroner fylder den fjerne horisont uden at tilføje
+    // trafik eller løvværk på vejen og cykelstien.
     const treePositions = [-35, -28, -21, -14, 14, 21, 28, 35];
     const farCrowns = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), material(0x546e61, { roughness: 1 }), treePositions.length * 2);
     const crownPlacement = new T.Object3D();
@@ -1200,8 +1200,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     farCrowns.instanceMatrix.needsUpdate = true;
     if (!streetTreeImage) world.add(farCrowns);
     else { farCrowns.geometry.dispose(); }
-    // The distant windows share two draw calls instead of creating a separate
-    // mesh for every pane. Their materials still follow the same day cycle.
+    // De fjerne vinduer deler to tegnekald i stedet for at lave en separat
+    // mesh for hver rude. Deres materialer følger stadig den samme dagscyklus.
     for (const [kind, positions] of Object.entries(distantWindows)) {
       const instances = new T.InstancedMesh(new T.BoxGeometry(.65, .85, .06), windowMaterial(kind), positions.length);
       const placement = new T.Object3D();
@@ -1251,8 +1251,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       if (![size.x, size.y, size.z, centre.x, centre.z, bounds.min.y].every(Number.isFinite) || Math.min(size.x, size.y, size.z) <= .01) {
         disposeChildren(model); pendingModel = null; return;
       }
-      // The source car points along +x. Align its centre and nose with the
-      // existing car, and retain the conservative, tested 2.31 x 4.24 m body.
+      // Kildebilen peger langs +x. Tilpas dens midte og forende til den
+      // eksisterende bil, og behold den konservative, testede karrosseri på 2,31 x 4,24 m.
       model.position.sub(new T.Vector3(centre.x, bounds.min.y, centre.z));
       const pivot = new T.Group();
       pivot.rotation.y = Math.PI / 2;
@@ -1264,14 +1264,14 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       render();
     } catch {
       if (pendingModel) disposeChildren(pendingModel);
-      // WebGL and the locally generated procedural car remain fully usable
-      // if the optional loader or model is unavailable, including offline.
+      // WebGL og den lokalt genererede proceduralle bil forbliver fuldt brugbare
+      // hvis den valgfrie indlæser eller model mangler, også offline.
     }
   }
 
   function exactModelBounds(model) {
-    // Rotated parts have broad axis-aligned boxes; use the actual static
-    // vertices to retain the traffic geometry's tested envelope.
+    // Roterede dele har brede, akseparallelle bokse; brug den faktiske statiske
+    // vertices, så trafikgeometriens testede rammer bevares.
     model.updateMatrixWorld(true);
     const bounds = new T.Box3().makeEmpty();
     const point = new T.Vector3();
@@ -1313,8 +1313,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     if(sourceCycleCard&&sourceCycleCard.object.parent!==cyclist)cyclist.add(sourceCycleCard.object);
     const position=cyclist.getWorldPosition(new T.Vector3()),observer=renderCamera.getWorldPosition(new T.Vector3());
     const heading=new T.Vector3(0,0,-1).applyQuaternion(cyclist.getWorldQuaternion(new T.Quaternion()));
-    // The registered art is a front-quarter view. Use it only for the driver
-    // observing a rider behind the car, never as a face on the back of a head.
+    // Det registrerede billede er et forkvart-billede. Brug det kun til føreren
+    // der kigger på en rytter bag bilen, aldrig som et ansigt på bagsiden af et hoved.
     usingSourceCycleCard=!!sourceCycleCard&&variantName==='junction'&&view==='shoulder'&&observer.sub(position).dot(heading)>0;
     for(const child of cyclist.children){
       if(child===cyclist.userData.groundShadow)continue;
@@ -1323,8 +1323,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       else child.visible=!usingSourceCycleCard&&!detailedCyclist;
     }
     if(usingSourceCycleCard){
-      // A cached mirror needs new puppet pixels only when its own camera is
-      // rendered. Do not repaint hidden limbs during the main windscreen pass.
+      // Et cachet spejl får kun brug for nye dukkepixels, når dets eget kamera
+      // tegnes. Mal ikke skjulte lemmer om under hovedpasset for forruden.
       if(observer.dot(renderCamera.getWorldDirection(new T.Vector3()))<0)
         sourceCycleCard.updateByDistance(PATH_METRICS.junction.cyclist.total*progress.cyclist,motionEnabled&&!!animationId);
       sourceCycleCard.faceCamera(renderCamera);
@@ -1348,7 +1348,7 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
 
   function applyDaylight(state) {
     if (variantName === 'junction' && environment.snapshot().status === 'ready') {
-      // The approved environment is a fixed dusk bake, not a live day cycle.
+      // Det godkendte miljø er en fast skumringsbagning, ikke en live dagscyklus.
       renderer.shadowMap.enabled=false;
       scene.background = environment.skyTexture() || studyBackground; scene.fog = null;
       renderer.toneMapping = T.NoToneMapping; renderer.toneMappingExposure = 1;
@@ -1370,8 +1370,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     skyContext.fillStyle = gradient; skyContext.fillRect(0, 0, 512, 256);
     if (skyStudy) {
       skyContext.save(); skyContext.globalAlpha = .08 + day * .42;
-      // The scene background fills the viewport. Crop to that viewport's
-      // aspect before drawing, otherwise clouds stretch on portrait phones.
+      // Scenebaggrunden fylder hele visningsfeltet. Beskær til det visningsfelts
+      // format, før der tegnes, ellers strækkes skyerne på telefoner i stående format.
       const sourceWidth = skyStudy.naturalWidth, sourceHeight = skyStudy.naturalHeight;
       const targetAspect = Math.max(.2, camera.aspect || 1);
       let sx = 0, sy = 0, sw = sourceWidth, sh = sourceHeight;
@@ -1382,8 +1382,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       }
       skyContext.drawImage(skyStudy, sx, sy, sw, sh, 0, 0, 512, 256); skyContext.restore();
     }
-    // Layered translucent cloud banks, kept deliberately quiet behind the
-    // road. The fixed seed avoids a visible jump when daylight refreshes.
+    // Lagdelte gennemsigtige skybanker, bevidst holdt stille bag
+    // vejen. Det faste seed undgår et synligt hop, når dagslyset opdateres.
     let cloudSeed = 24719;
     const cloudRandom = () => { cloudSeed = (Math.imul(cloudSeed, 1664525) + 1013904223) >>> 0; return cloudSeed / 4294967296; };
     for (let i = 0; i < 65; i += 1) {
@@ -1472,16 +1472,16 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
       }
     } else {
       const conflict = TURN_VARIANTS[variantName].conflict;
-      // Frame the two actors as well as their conflict point.  A fixed target
-      // at the junction put the initial car behind the oblique phone camera.
+      // Indrammer begge aktører og deres konfliktpunkt.  Et fast mål
+      // i krydset placerer startbilen bag det skrå telefonkamera.
       const minX = Math.min(pose.car.x, pose.cyclist.x, conflict[0]);
       const maxX = Math.max(pose.car.x, pose.cyclist.x, conflict[0]);
       const minZ = Math.min(pose.car.z, pose.cyclist.z, conflict[1]);
       const maxZ = Math.max(pose.car.z, pose.cyclist.z, conflict[1]);
       const centre = [(minX + maxX) / 2, (minZ + maxZ) / 2];
       camera.fov = camera.aspect < 0.82 ? 57 : 48;
-      // As the two vehicles converge, bring the camera closer while keeping a
-      // conservative margin around their full footprints and the crossing.
+      // Når de to køretøjer nærmer sig hinanden, rykker kameraet tættere på, mens der holdes en
+      // konservativ margin omkring deres fulde fodaftryk og krydset.
       const radius = Math.hypot((maxX - minX) / 2 + 3, (maxZ - minZ) / 2 + 3);
       const height = Math.max(24, radius / (Math.tan(camera.fov * Math.PI / 360) * Math.min(1, camera.aspect)) + 5);
       camera.position.set(centre[0] + (camera.aspect < 0.82 ? 4 : 5), height, centre[1] + (camera.aspect < 0.82 ? 6 : 7));
@@ -1494,8 +1494,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     if (disposed) return;
     environment.setView?.(view);
     applyPose();rightView.setActive(view==='shoulder'&&variantName==='junction');updateCamera();
-    // Occupant cameras stay inside the car; its complete body is reserved for
-    // the external overview so the roof cannot obscure an observation.
+    // Kameraer til passagererne bliver inde i bilen. Hele karrosseriet er forbeholdt
+    // det ydre overblik, så taget ikke kan skjule en observation.
     if (car) car.visible = view === 'overhead';
     cockpit.visible = view === 'driver';
     const mirrorRendered=rightView.renderMirror();
@@ -1511,8 +1511,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
     scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
     const centre=object.getWorldPosition(new T.Vector3());centre.y+=1;
     if(centre.sub(camera.position).dot(camera.getWorldDirection(new T.Vector3()))<=0)return null;
-    // Keep the clickable area tied to the teaching footprint. Broad boxes of
-    // the imported model's rotated parts would inflate the risk target.
+    // Hold det klikbare område knyttet til undervisningsfodaftrykket. Brede bokse af
+    // den importerede models roterede dele ville blæse risikomålet op.
     const bounds = new T.Box3(new T.Vector3(-.305, 0, -.995), new T.Vector3(.305, 1.96, .995));
     const projected = [];
     for (const x of [bounds.min.x, bounds.max.x]) for (const y of [bounds.min.y, bounds.max.y]) for (const z of [bounds.min.z, bounds.max.z]) {
@@ -1593,8 +1593,8 @@ export function createTurnScene(canvas, { motion = true, variant = 'junction', o
   if (typeof ResizeObserver !== 'undefined') { observer = new ResizeObserver(resize); observer.observe(canvas); }
   else if (typeof window !== 'undefined') window.addEventListener('resize', resize);
   resize();
-  // Static WebGL buffers can be discarded after composition. Redraw once per
-  // scroll frame so scrolling the lesson cannot reveal a cleared black canvas.
+  // Statiske WebGL-buffere kan kasseres efter komposition. Tegn én gang pr.
+  // scroll-billede, så scrolling i lektionen ikke afslører et tomt sort canvas.
   let scrollFrame = 0;
   const repaintOnScroll = () => {
     if (!scrollFrame && !disposed) scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; render(); });

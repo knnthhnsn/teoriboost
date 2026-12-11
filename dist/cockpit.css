@@ -1,4 +1,4 @@
-/* Landscape control layout adapted from the reviewed cockpit prototype. */
+/* Layout for kontroller i liggende format, tilpasset den gennemgåede cockpit-prototype. */
 @media (orientation:landscape) {
  body{margin:0!important;overflow:hidden!important;background:#1F2328!important}
  .frame{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
@@ -37,8 +37,8 @@
  .card--start h1{font-size:27px!important;line-height:1!important}.card--start .start-hero img{width:54px!important;height:54px!important}.card--start .lede,.card--start .keys{font-size:12px!important;line-height:1.25}.card--start .keys{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}.card--start .keys kbd{font-size:12px!important}.card--start .label,.card--incident .label,.card .rule small{font-size:12px!important}
  .where .label,.tally .label,.guide-copy .label,.unit,.pedal-copy,.pedal-copy b,.penalty{font-size:12px!important}
 }
-/* Start sheet uses the approved interface palette. Keyboard instructions are
-   useful only on devices with a precise hovering pointer. */
+/* Startarket bruger den godkendte grænseflade-palette. Tastaturvejledningen er kun
+   nyttig på enheder med en præcis markør der svæver. */
 #start .card--start{background:#FFFFFF!important;color:#1F2328!important}
 #start .card--start h1,#start .card--start .lede{color:#1F2328!important}
 #start .card--start h1 em{color:#4A4127!important}
@@ -53,7 +53,7 @@
  .pedal-copy,.pedal-copy b{font-size:12px!important;color:#FEFFED!important}
  .where,.tally,#radio,#drive-settings{background:#1F2328!important;color:#FEFFED!important;border-color:#525C65!important}
 }
-/* All instructional surfaces use the shared brand palette. */
+/* Alle instruktionsflader bruger den fælles brandpalet. */
 
 html,body{background:#1F2328!important}
 .card{background:#FFFFFF!important;color:#1F2328!important;border-color:#C2CCD6!important}

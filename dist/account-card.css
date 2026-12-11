@@ -1,4 +1,4 @@
-/* Logged-in account card: fixed asphalt surface, existing app actions and theme-aware footer. */
+/* Kontokort for brugere der er logget ind: fast asfaltflade, de eksisterende handlinger i appen og en footer, der følger temaet. */
 .acc-card.acc-card.account-panel {
   --acc-quiet:#525C65;
   display:grid;
@@ -192,7 +192,7 @@
 }
 .acc-card.acc-card :is(button,a):disabled { opacity:.62; cursor:wait; }
 
-/* The selected cast portrait rises out of a quiet asphalt card. */
+/* Det valgte rollebillede løfter sig op fra et roligt asfaltkort. */
 .acc-card.acc-card .acc-card-surface {
   margin-top:67px;
   padding:85px 27px 28px;

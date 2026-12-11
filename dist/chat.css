@@ -1,4 +1,4 @@
-/* "Spørg Sneglen" — a calm, chunky chat in the app's own kit. */
+/* "Spørg Sneglen" — en rolig, kompakt chat i appens eget design. */
 body.chat-mode .topbar,body.chat-mode #mobile-nav,body.chat-mode .sidebar,body.chat-mode .experience-status{display:none!important}
 body.chat-mode #main{padding:0!important;max-width:none}
 body.chat-mode{background:#FFFFFF}
@@ -97,7 +97,7 @@ html body.chat-mode .chat .chat-send:disabled{background:#E3E5E8!important;color
 html body.chat-mode .chat .chat-quota button{border:2px solid #1F2328;color:#1F2328}
 .chat-note{margin:8px 4px 0;text-align:center;font-size:12px;color:var(--muted)}
 
-/* the way in: a floating "Spørg Sneglen" button above the tab bar */
+/* indgangen: en flydende "Spørg Sneglen"-knap over tabbaren */
 .ask-fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;
   background:#1F2328;color:#FEFFED;text-decoration:none;font:800 15px var(--font-display);box-shadow:0 6px 0 #0F1215,0 14px 30px -10px rgba(15,18,21,0.45);animation:fab-in .5s .4s var(--spring,ease) both}
 .ask-fab .chat-ava{width:40px;height:40px;border-color:#FFD60A}
@@ -108,19 +108,19 @@ html body.chat-mode .chat .chat-quota button{border:2px solid #1F2328;color:#1F2
 .chat-suggest{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chat-chip{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:340px){.chat-suggest{grid-template-columns:1fr}}
-/* the app's legacy strong/li colours must not tint the chat */
+/* appens gamle strong/li-farver må ikke farve chatten */
 .chat strong,.chat-who strong,.chat-rule h3,.chat-rule li,.chat-rule li span{color:var(--ink)}
 .chat-msg--me .chat-bubble strong{color:#FEFFED}
 
-/* Sneglen's face as the avatar (assets/cast/sneglen-face.webp), not the whole snail */
+/* Sneglens ansigt som avatar (assets/cast/sneglen-face.webp), ikke hele sneglen */
 .chat-ava img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-/* phones have the Spørg tab now: the floating button shrinks to a round avatar so it never covers cards */
+/* telefoner har nu Spørg-fanen: den flydende knap skrumper til en rund avatar, så den aldrig dækker kort */
 @media (max-width:700px){
   .ask-fab{padding:5px;gap:0}
   .ask-fab .chat-ava{width:48px;height:48px}
   .ask-fab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-/* Keep the composer legible and free of decorative glows in the dark theme too. */
+/* Hold composeren læselig og fri for dekorative glød i mørkt tema også. */
 html[data-theme="dark"] body.chat-mode .chat{background:#1F2328}
 html[data-theme="dark"] body.chat-mode .chat-dock{background:#1F2328}
 html[data-theme="dark"] body.chat-mode .chat-form{box-shadow:0 4px 0 var(--line)}
@@ -129,7 +129,7 @@ html[data-theme="dark"] body.chat-mode .chat-status b{background:none;color:#C2C
 html[data-theme="dark"] body.chat-mode .chat-send.is-stop{color:#FEFFED!important}
 html[data-theme="dark"] body.chat-mode .chat .chat-send:disabled{background:#3A434C!important;color:#C2CCD6!important;box-shadow:none}
 html[data-theme="dark"] body.chat-mode .chat .chat-quota button{border-color:#FEFFED;color:#FEFFED}
-/* desktop and tablet: the chat is a tab like the others, so the menu stays */
+/* desktop og tablet: chatten er en fane som de andre, så menuen bliver */
 @media (min-width:701px){
   body.chat-mode .topbar{display:flex!important}
   body.chat-mode .sidebar{display:flex!important}
@@ -139,10 +139,10 @@ html[data-theme="dark"] body.chat-mode .chat .chat-quota button{border-color:#FE
   body.chat-mode .chat-x{display:none}
 }
 
-/* A visible surface for the learner's own messages in dark mode. */
+/* En synlig flade til elevens egne beskeder i mørkt tema. */
 html[data-theme="dark"] .chat .chat-msg--me .chat-bubble{background:#3A434C;color:#FEFFED}
-/* Sneglen in X-ray (18 Nov): its camper van is see-through and a person inside types the answer on a laptop. Two frames,
-   identical except the typing hands and a new chat bubble, swap in short bursts; the snail breathes. Static with reduced motion. */
+/* Sneglen i røntgen (18. nov.): dens campingbil er gennemsigtig, og en person indeni skriver svaret på en bærbar. To billeder,
+   ens undtagen skrivehænderne og en ny chatboble, skiftes i korte skud; sneglen ånder. Statisk ved reduceret bevægelse. */
 .chat-xray{position:relative;width:min(220px,58vw);aspect-ratio:427/520;margin:0 auto;animation:xr-breathe 4.8s ease-in-out infinite;transform-origin:50% 100%}
 .chat-xray img{position:absolute;inset:0;width:100%;height:100%}
 .chat-xray .xr-b{opacity:0;animation:xr-type 2.6s steps(1,end) infinite}

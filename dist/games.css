@@ -1,7 +1,7 @@
-/* ---------- "Du er kørelæreren", in the app's own look ----------
-   Full-screen like a lesson: a top bar (close, one bar per case, count), the scene, then the step.
-   Colours come from the app's tokens, so the dark theme follows on its own; overlays on the
-   night scene keep fixed light-on-dark colours. */
+/* "Du er kørelæreren", i appens egen stil
+   Fuld skærm ligesom en lektion: en topbjælke (luk, én bjælke pr. sag, antal), scenen og derefter trinnet.
+   Farverne kommer fra appens tokens, så det mørke tema følger af sig selv; overlays på natscenen beholder faste
+   lyse farver på mørk baggrund. */
 .judge.judge{
   --judge-bg:transparent;--judge-panel:var(--panel);--judge-line:var(--line);--judge-white:var(--ink);
   --judge-muted:var(--muted);--judge-mint:var(--good-ink,#2F6F00);--judge-coral:var(--bad-ink,#D42F2F);--judge-yellow:var(--accent);
@@ -32,14 +32,14 @@
 .judge.judge .judge__intro p{background:rgba(254,255,237,0.95)!important;color:#1F2328!important;border:0!important;box-shadow:0 6px 20px rgba(15,18,21,0.25)!important;border-radius:16px;font-size:17px;padding:14px 18px}
 .judge.judge .judge__start{min-height:54px;padding:0 26px;border-radius:16px;font:800 17px var(--font-display)!important}
 .judge.judge .judge__intro .judge__voice{background:rgba(254,255,237,0.14);color:#FEFFED;border:2px solid rgba(254,255,237,0.35);box-shadow:none}
-/* overlays on the night scene */
+/* overlays på natscenen */
 .judge.judge .judge__clip-label,.judge.judge .judge__replay,.judge.judge .judge__legend{color:#FEFFED;background:rgba(15,18,21,0.72);border:1.5px solid rgba(254,255,237,0.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .judge.judge .judge__clip-label{border-radius:999px;padding:7px 13px;font:700 13px var(--font-display)}
 .judge.judge .judge__replay{border-radius:999px;min-height:40px;padding:0 15px;font:700 14px var(--font-display)}
 .judge.judge .judge__replay:hover{background:rgba(15,18,21,0.86)}
 .judge.judge .judge__legend{border-radius:12px;font-size:13px}
 
-/* markers: lime with the number; the name shows on hover/focus, or when its row is pointed at */
+/* markører: lime med tallet; navnet vises ved hover/fokus, eller når dens række peges på */
 .judge.judge .judge__hotspot{width:40px;height:40px;min-width:40px;min-height:40px;border:3px solid #FEFFED;background:var(--accent,#FFD60A);color:#1F2328;
   box-shadow:0 0 0 5px rgba(255,214,10,.25),0 6px 16px rgba(15,18,21,0.35);transition:scale .18s var(--out,ease),box-shadow .18s}
 .judge.judge .judge__hotspot::before{font:800 16px var(--font-display)}
@@ -66,7 +66,7 @@
 .judge.judge .judge__voice{display:inline-flex;align-items:center;min-height:40px;margin:0 0 12px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:700 14px var(--font-display);box-shadow:0 2px 0 var(--line);cursor:pointer}
 .judge.judge .judge__voice[aria-pressed="true"]{border-color:var(--blue-ink,#0A7BBF);color:var(--blue-ink,#0A7BBF)}
 
-/* answers: chunky cards; right turns green, wrong turns red and shakes */
+/* svar: kraftige kort; rigtige svar bliver grønne, forkerte bliver røde og ryster */
 .judge.judge .judge__answers{display:grid;grid-template-columns:1fr;gap:10px}
 .judge.judge .judge__answer{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);
   box-shadow:0 4px 0 var(--line);font:600 16px/1.35 var(--font-body,inherit);text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,translate .12s}
@@ -86,7 +86,7 @@
 .judge.judge .judge__status[data-tone="retry"]{padding:10px 12px;border-radius:12px;background:var(--bad-bg,#FFE5E5);color:var(--ink)}
 .judge.judge .judge__status[data-tone="ok"]{padding:10px 12px;border-radius:12px;background:var(--good-bg,#E8FBD5);color:var(--ink)}
 
-/* the driver's excuse: a speech bubble, not a striped block */
+/* førerens undskyldning: en taleboble, ikke en stribet blok */
 .judge.judge .judge__excuse{margin:14px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--ink)}
 .judge.judge .judge__driver{margin:0 0 8px}
 .judge.judge .judge__driver svg{width:46px;height:46px;border-radius:12px}
@@ -102,7 +102,7 @@
 .judge__done strong{display:block;font:800 18px var(--font-display);color:var(--ink)}
 .judge__done small{display:block;color:var(--muted);font-size:14px}
 @keyframes judge-pop{from{scale:.94;opacity:0}}
-/* the scene above already shows the corrected placement */
+/* scenen ovenfor viser allerede den rettede placering */
 .judge.judge .judge__correct-thumb{display:none}
 .judge.judge .judge__correct-thumb figcaption{color:var(--ink);font:700 14px var(--font-display);background:var(--panel2)}
 .judge.judge .judge__rule{margin:0;padding:14px;border-radius:16px;background:var(--panel2);color:var(--ink)}
@@ -115,7 +115,7 @@
 .judge__actions .big-btn{flex:1 1 200px;width:auto;margin:0;min-height:54px}
 .judge.judge .judge__confirm,.judge.judge .judge__compare{border-radius:16px;font:800 16px var(--font-display);text-align:center}
 
-/* wide screens: scene and step side by side */
+/* brede skærme: scene og trin side om side */
 @media (min-width:1050px){
   .judge--started.judge--started{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:0 18px;align-items:start}
   .judge--started .game-top,.judge--started .judge__header{grid-column:1/-1}
@@ -133,7 +133,7 @@
 body.no-motion .judge.judge *,body.no-motion .judge__done{animation:none!important}
 @media (prefers-reduced-motion:reduce){.judge.judge *,.judge__done{animation:none!important}}
 
-/* the prompt and a compact listen control share a row; every control is at least 44 px */
+/* spørgsmålet og en kompakt lytteknap deler en række; alle knapper er mindst 44 px */
 .judge.judge .judge__ask{display:flex;align-items:flex-start;gap:10px;margin:14px 0 10px}
 .judge.judge .judge__ask .judge__prompt{flex:1;min-width:0;margin:0;align-self:center}
 .judge.judge .judge__voice--icon{flex:none;gap:6px;min-height:44px;margin:0;padding:0 14px}
@@ -142,7 +142,7 @@ body.no-motion .judge.judge *,body.no-motion .judge__done{animation:none!importa
 .judge.judge .judge__description summary{display:flex;align-items:center;min-height:44px;padding:0}
 .judge.judge .judge__source{min-height:44px}
 .judge.judge .judge__workspace>.judge__description{margin:12px 0 0}
-/* the deer reacts beside the hint, not inside the answer row */
+/* hjorten reagerer ved hintet, ikke inde i svarrækken */
 .judge.judge .judge__status [data-wildlife]{float:right;width:52px!important;height:44px!important;margin:-8px -4px -8px 8px}
 @media (max-width:640px){
   .judge.judge .judge__header{padding:0 2px 8px}
@@ -155,7 +155,7 @@ body.no-motion .judge.judge *,body.no-motion .judge__done{animation:none!importa
   .judge.judge .judge__status{margin-top:8px}
 }
 
-/* ---------- Trafiklab, in the app's own look ---------- */
+/* Trafiklab, i appens eget look */
 .turn-shell.turn-shell{max-width:1180px;margin:0 auto;padding:0;color:var(--ink);background:none}
 .turn-shell .game-top{margin:0 0 6px;padding:0;border:0;background:none}
 .turn-shell .turn-meter{flex:1;position:relative;height:14px;margin:0;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden}
@@ -167,7 +167,7 @@ body.no-motion .judge.judge *,body.no-motion .judge__done{animation:none!importa
 .turn-shell .turn-layout--recall{grid-template-columns:minmax(0,720px);justify-content:center}
 @media (max-width:900px){.turn-shell .turn-layout{grid-template-columns:1fr}.turn-title{margin-left:0}}
 
-/* the scene: a segmented view switch above it, a dark pill on it */
+/* scenen: en segmenteret visningsvælger ovenfor og en mørk pille oven på den */
 .turn-shell .turn-stage{margin:0;position:sticky;top:12px}
 .turn-shell .turn-viewbar{display:flex;gap:4px;margin:0 0 10px;padding:4px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line);border:0}
 .turn-shell .turn-viewbar button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:var(--muted);font:700 14px var(--font-display);box-shadow:none;cursor:pointer}
@@ -222,8 +222,8 @@ html[data-theme="dark"] .turn-shell .turn-viewbar button[aria-pressed="false"],h
 .turn-shell .turn-done-art{display:flex;justify-content:center;margin:0 0 10px}
 @media (max-width:900px){.turn-shell .turn-stage{position:static}}
 
-/* Shared visual finish for the lesson scenes: lighter framing, more room for
-   the actual road, and a quieter hierarchy around the learner's choices. */
+/* Fælles visuel finish til lektionsscenerne: lettere rammer, mere plads til selve vejen
+   og et roligere hierarki omkring elevens valg. */
 .judge.judge .judge__stage{
   border:1px solid rgba(43,49,56,0.28);
   border-radius:20px;
@@ -245,8 +245,8 @@ html[data-theme="dark"] .turn-shell .turn-viewbar button[aria-pressed="false"],h
 }
 .judge.judge .judge__track li.is-now{box-shadow:0 2px 6px rgba(15,18,21,0.14)}
 .judge.judge .judge__voice{border-width:1px;box-shadow:0 3px 8px rgba(31,35,40,0.05)}
-/* The full 44 px button remains easy to touch, while its visible marker is
-   smaller so the person, vehicle and road markings remain the focus. */
+/* Den fulde 44 px knap er stadig let at trykke på, mens den synlige markør er
+   mindre, så personen, køretøjet og vejmarkeringerne forbliver i fokus. */
 .judge.judge.judge .judge__hotspot,
 .judge.judge.judge .judge__hotspot--place,
 .judge.judge.judge .judge__hotspot.is-right,
@@ -278,7 +278,7 @@ html[data-theme="dark"] .turn-shell .turn-viewbar button[aria-pressed="false"],h
 .turn-instruction--guide strong{font:800 12px var(--font-display);letter-spacing:.03em}
 .turn-shell.turn-shell .turn-feedback>.turn-feedback__cast{position:relative;width:48px;height:48px;background:none;border-radius:0}
 .turn-feedback__cast img{display:block;width:100%;height:100%;object-fit:contain}
-/* old Trafiklab rules that reach into the new top bar and cards */
+/* gamle Trafiklab-regler, der rækker ind i den nye topbjælke og kortene */
 .turn-shell .game-top>a.game-close{width:44px;height:44px;border:0;border-radius:12px;font-size:0;color:var(--muted)}
 .turn-shell .game-top>span.game-count{flex:none}
 .turn-shell .game-top .turn-meter{margin:0;height:14px}
@@ -288,7 +288,7 @@ html[data-theme="dark"] .turn-shell .turn-viewbar button[aria-pressed="false"],h
 .turn-shell .turn-rule>b{color:var(--ink)}
 .turn-shell .turn-rule p{margin:6px 0 0;color:var(--ink);font-size:15px;line-height:1.5}
 
-/* Trafiklab: quieter framing around the living street scene. */
+/* Trafiklab: roligere ramme om den levende gadescene. */
 .turn-shell.turn-shell .turn-layout{gap:22px}
 .turn-shell.turn-shell .turn-viewbar,
 html[data-theme="dark"] .turn-shell.turn-shell .turn-viewbar{gap:5px;padding:5px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);box-shadow:none}
@@ -317,8 +317,8 @@ html[data-theme="dark"] .turn-shell.turn-shell .turn-primary{min-height:54px;bor
   .turn-shell.turn-shell .turn-body{padding:18px;border-radius:17px}
 }
 
-/* Trafiklab on a phone: progress stays on top, the step's main button stays in thumb reach,
-   and the scene gives way on answer steps so the choices fit without scrolling. */
+/* Trafiklab på telefon: fremskridtet bliver øverst, trinnets hovedknap forbliver inden for tommelfingerens rækkevidde,
+   og scenen giver plads på svartrin, så valgmulighederne passer uden at scrolle. */
 .turn-shell .turn-listen{min-height:44px}
 .turn-shell .turn-source summary,.turn-shell .turn-text-alternative summary{display:flex;align-items:center;min-height:44px}
 .turn-shell .turn-done-art{position:relative;flex-direction:column;align-items:center;height:auto;margin:0 0 6px}
@@ -339,7 +339,7 @@ html[data-theme="dark"] .turn-shell.turn-shell .turn-primary{min-height:54px;bor
   .turn-shell.turn-shell .turn-choice{min-height:56px;padding:10px 14px}
   .turn-shell .turn-choice span{font-size:15px}
   .turn-shell .turn-choice small{font-size:13px}
-  /* the repair card already says what to do; its intro line gives the choices room */
+  /* reparationskortet siger allerede, hvad man skal gøre; dets introlinje giver valgmulighederne plads */
   .turn-shell .turn-body[data-stage=repair] .turn-lead{display:none}
 }
 @media (max-width:700px) and (max-height:760px){
@@ -353,7 +353,7 @@ html[data-theme="dark"] .turn-shell.turn-shell .turn-primary{min-height:54px;bor
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.turn-shell .turn-done-check{animation:none}}
 body.no-motion .turn-shell .turn-done-check{animation:none}
 
-/* Driving owns the viewport; app navigation returns on leaving #drive. */
+/* Kørslen ejer viewporten; appens navigation vender tilbage, når man forlader #drive. */
 body.drive-active { overflow:hidden; }
 body.drive-active > header,body.drive-active nav,body.drive-active .drive-head,
 body.drive-active #view > .fine-print { display:none !important; }

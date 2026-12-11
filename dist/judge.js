@@ -250,14 +250,14 @@ export function mountJudge(container, options={}) {
       'judge-bike':'CYKLIST: SET IGEN',
       'judge-pedestrian':'FELT: GJORT FRIT',
     }[c.id];
-    return `<aside class="judge__receipt" aria-label="Stop og Søn kvittering"><div class="judge__receipt-head"><strong>STOP &amp; SØN</strong><span>KVITTERING</span></div><p>UNDSKYLDNING: AFVIST</p><p>${escapeHtml(wheelLine)}</p><p>MANØVRE: RETTET <span class="tb-stripes" aria-hidden="true"></span> PRIS: 0 KR</p><small>Ingen bøde. En bedre beslutning.</small></aside>`;
+    return `<aside class="judge__receipt" aria-label="Stop og Søn kvittering"><div class="judge__receipt-head"><strong>STOP &amp; SØN</strong><span>KVITTERING</span></div><p>UNDSKYLDNING: AFVIST</p><p>${escapeHtml(wheelLine)}</p><p>MANØVRE: RETTET <span class="tb-stripes" aria-hidden="true"></span> PRIS: 0 KR</p><small>Ingen bøde, bare en bedre beslutning.</small></aside>`;
   }
   function mark(id,cls){root.querySelectorAll(`[data-choice="${CSS.escape(id)}"]`).forEach(b=>{b.classList.remove('is-wrong','is-right');void b.offsetWidth;b.classList.add(cls);if(cls==='is-wrong')b.setAttribute('aria-disabled','true');});}
   function calmWrong(id){
     caseFirstTry=false;mark(id,'is-wrong');options.onSound?.('repair');
     els.status.dataset.tone='retry';
     wildlife?.dispose();els.status.textContent=phase===2?'Ikke helt. Vælg den regel, der passer til situationen, og prøv igen.':phase===3?'Ikke helt. Se klippet igen, og prøv en anden placering.':'Ikke helt. Se efter den trafikant eller markering, der ændrer førerens pligt, og prøv igen.';
-    // the deer sits in the hint line, so the answer rows never change height
+    // hjorten sidder i hintlinjen, så svarrækkerne aldrig ændrer højde
     if(humor)wildlife=mountWildlife(els.status,{animal:'deer',state:'shock',reducedMotion:!motion});
   }
   function choose(list,id){
@@ -278,7 +278,7 @@ export function mountJudge(container, options={}) {
     world.bindHotspots(items,buttons);
     els.answers.classList.add('judge__answers--spatial');
     els.answers.innerHTML=items.map((item,index)=>`<button type="button" class="judge__answer" aria-label="Valg ${index+1}: ${escapeHtml(item.label)}" data-choice="${escapeHtml(item.id)}"><b>${index+1}</b><span>${escapeHtml(item.label)}</span></button>`).join('');
-    // pointing at a row lights up its marker in the scene, and the other way round
+    // at pege på en række tænder dens markør i scenen, og omvendt
     const pair=id=>root.querySelectorAll(`[data-choice="${CSS.escape(id)}"]`);
     root.querySelectorAll('.judge__answer[data-choice], .judge__hotspot[data-choice]').forEach(el=>{const on=v=>()=>pair(el.dataset.choice).forEach(x=>x.classList.toggle('is-hot',v));el.addEventListener('pointerenter',on(true));el.addEventListener('pointerleave',on(false));el.addEventListener('focus',on(true));el.addEventListener('blur',on(false));});
     els.answers.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>choose(kind==='issue'?currentCase().issue:currentCase().places,button.dataset.choice)));
@@ -296,7 +296,7 @@ export function mountJudge(container, options={}) {
       completed.add(c.id);if(caseFirstTry)correctFirst++;
       if(typeof options.onCaseComplete==='function') options.onCaseComplete({caseId:c.id,sectionId:c.sectionId,firstTry:caseFirstTry,ruleSourceIds:[...c.sourceIds],explanation:c.explanation});
     }
-    // BILLING HOOK: record the completed case before checking access to the next.
+    // BILLING HOOK: registrer den afsluttede sag, før adgangen til den næste tjekkes.
     if(caseIndex<CASES.length-1 && options.beforeNextCase?.(caseIndex+2)===false){advancing=false;return;}
     if(caseIndex<CASES.length-1){caseIndex++;phase=1;caseFirstTry=true;options.onSound?.('step');world.setCase(currentCase());paint();advancing=false;root.scrollIntoView({block:'start',behavior:'instant'});return;}
     if(!finishedCalled){finishedCalled=true;if(typeof options.onFinished==='function')options.onFinished({correctFirst,total:CASES.length});}
@@ -341,7 +341,7 @@ export function mountJudge(container, options={}) {
     }
     window.requestAnimationFrame(()=>{
       if(disposed||!started)return;
-      // the whole game from the top bar down: progress and close stay on screen, the scene shows the replay
+      // hele spillet fra topbjælken og ned: fremskridt og luk bliver på skærmen, og scenen viser genafspilningen
       root.scrollIntoView({block:'start',behavior:'instant'});
       const focusTarget=phase===1||phase===3?els.hotspots.querySelector('button'):phase===2?els.answers.querySelector('button'):els.prompt;
       focusTarget?.focus({preventScroll:true});

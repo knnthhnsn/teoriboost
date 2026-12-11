@@ -80,7 +80,7 @@ const doneIn = list => list.filter(topic => done.has(topic.id)).length;
 const nextTopic = () => GARAGE.topics.find(topic => !done.has(topic.id)) || null;
 const firstOpenZone = () => (zones.find(zone => topicsOf(zone.id).some(topic => !done.has(topic.id))) || zones[0]).id;
 
-/* Pin positions in percent of the stage: [x, y] on the drawn car, [x, y] on the blueprint. */
+/* Pin-positioner i procent af scenen: [x, y] på den tegnede bil, [x, y] på blåkopien. */
 const PINS = {
   cockpit: { out: [56, 39, 'r'], bp: [40, 42, 'r'] },
   powertrain: { out: [71, 49, 'b'], bp: [45, 22, 'r'] },
@@ -114,7 +114,7 @@ function blueprint() {
   </svg>`;
 }
 
-/* The stage: the drawn car outside, the blueprint inside, and a slider that wipes between them. */
+/* Scenen: den tegnede bil udenfor, blåkopien indenfor, og en skyder, der skifter mellem dem. */
 function stage(active, { interactive = true } = {}) {
   return `<div class="gx-stage" data-zone="${esc(active)}" style="--reveal:0%">
     <div class="gx-floor" aria-hidden="true"></div>
@@ -210,7 +210,7 @@ function topicView(topic) {
   return `<article class="garage-page gx-page garage-detail">
     ${head('#garage', 'Tilbage til garagen', `GARAGEN / PLANPUNKT ${esc(topic.pointRef)}`, esc(topic.title))}${steps(topic)}
     <div class="garage-detail-grid"><div class="garage-detail-main"><div id="garage-current-case">${caseMarkup(topic)}</div>
-      <details class="garage-explanation" id="garage-explanation" ${answers.has(topic.id) ? 'open' : ''}><summary><span class="garage-section-label">2 / FORSTÅ SYSTEMET</span><strong>Se forklaringen</strong><span aria-hidden="true">＋</span></summary><div class="garage-explanation-body"><p class="garage-topic-lead">${esc(topic.lead)}</p><button class="voice-read" type="button" data-garage-voice="explanation" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til forklaringen</button>${topic.cards.map(card => `<section class="garage-knowledge-card"><h3>${esc(card.title)}</h3><p>${esc(card.body)}</p>${references(card.refs)}</section>`).join('')}<section class="garage-recall"><span class="garage-section-label">3 / HVAD HUSKER DU?</span><h3>${esc(topic.recall.prompt)}</h3><button class="voice-read" type="button" data-garage-voice="recall" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til spørgsmålet</button><details><summary>Se svaret, når du har prøvet</summary><p>${esc(topic.recall.answer)}</p>${references(topic.recall.refs)}<button class="voice-read" type="button" data-garage-voice="recall-answer" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til svaret</button></details><p class="garage-case-note">Sig det med dine egne ord. Appen vurderer ikke svaret.</p></section></div></details>
+      <details class="garage-explanation" id="garage-explanation" ${answers.has(topic.id) ? 'open' : ''}><summary><span class="garage-section-label">2 / FORSTÅ SYSTEMET</span><strong>Se forklaringen</strong><span aria-hidden="true">＋</span></summary><div class="garage-explanation-body"><p class="garage-topic-lead">${esc(topic.lead)}</p><button class="voice-read" type="button" data-garage-voice="explanation" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til forklaringen</button>${topic.cards.map(card => `<section class="garage-knowledge-card"><h3>${esc(card.title)}</h3><p>${esc(card.body)}</p>${references(card.refs)}</section>`).join('')}<section class="garage-recall"><span class="garage-section-label">3 / HVAD HUSKER DU?</span><h3>${esc(topic.recall.prompt)}</h3><button class="voice-read" type="button" data-garage-voice="recall" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til spørgsmålet</button><details><summary>Se svaret, når du har prøvet</summary><p>${esc(topic.recall.answer)}</p>${references(topic.recall.refs)}<button class="voice-read" type="button" data-garage-voice="recall-answer" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til svaret</button></details><p class="garage-case-note">Tænk over svaret, før du åbner det.</p></section></div></details>
       <details class="garage-objectives"><summary>Se alle ${topic.objectives.length} delmål og deres krav</summary><ul>${topic.objectives.map(objective => `<li><div><span class="mono">${esc(objective.ref)}</span><span class="garage-requirement ${physical(objective) ? 'physical' : ''}">${esc(objective.requirement)}${physical(objective) ? ' <span class="tb-stripes" aria-hidden="true"></span> i bilen' : ''}</span></div><p>${esc(objective.summary)}</p></li>`).join('')}</ul>${references([topic.pointRef])}</details>
     </div><aside class="garage-detail-side">${miniCar(topic)}
       <section class="garage-practical"><span class="garage-section-label">TAG DET MED I BILEN</span><h2>${needsCar ? 'Skal vises i bilen' : 'Tag forståelsen med dig'}</h2><p class="garage-practical-intro">${needsCar ? 'Appen gør dig klar. Øvelsen i bilen laver du med kørelæreren.' : 'Øv det sammen med kørelæreren. Placering og betjening afhænger af bilen.'}</p>${topic.practical.length ? `<ol>${topic.practical.map(step => `<li><strong>${esc(step.title)}</strong><p>${esc(step.action)}</p>${references(step.refs)}</li>`).join('')}</ol>` : ''}<button class="voice-read" type="button" data-garage-voice="practical" data-garage-topic="${esc(topic.id)}" aria-pressed="false">Lyt til opgaven i bilen</button><a class="text-link" href="#garage:checklist">Se den samlede biltjekliste</a></section>
@@ -246,7 +246,7 @@ export function mountGarage(root, { onAnswer = () => {}, onNarrate = () => {} } 
       car3d.push(handle); if (!mini) main3d = handle;
     }
   }).catch(() => {});
-  // name pills stay inside the card and off other dots, also when the 3D car does not load (the flat drawing)
+  // navnepiller bliver inden for kortet og væk fra andre prikker, også når 3D-bilen ikke indlæses (den flade tegning)
   import('./garage-labels.js').then(({ placeLabels }) => { const labels = placeLabels(root); if (root.isConnected) car3d.push(labels); else labels.dispose(); }).catch(() => {});
   const stageEl = root.querySelector('.gx-stage');
   const input = root.querySelector('#garage-xray');

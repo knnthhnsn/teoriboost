@@ -1,7 +1,7 @@
 import { flameArt, flameLevel } from './ui-icons.js';
 import { renderArt } from './art.js';
 import { renderCast, castLine } from './cast.js';
-/** the streak flame character at the streak's level, dancing when Rive runs */
+/** Flammen for dagsrækken, på rækkens niveau, der danser, når Rive kører */
 const streakFlame = streak => `<span class="streak-flame" data-rive="flame:${flameLevel(Number(streak) || 0)}">${flameArt(flameLevel(Number(streak) || 0))}</span>`;
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -39,7 +39,7 @@ function dailyDetails(daily) {
   const quest = (key, title) => { const item = quests[key] || { progress: 0, target: 1, complete: false }; return `<li class="journey-quest ${item.complete ? 'journey-quest--done' : ''}"><span>${item.complete ? icon('check') : '<span class="tb-stripes" aria-hidden="true"></span>'}</span><span>${escape(title)}</span><b>${Math.min(item.progress || 0, item.target || 1)}/${item.target || 1}</b></li>`; };
   return `<details class="journey-details"><summary>Vælg mål og se kalender</summary><div class="journey-details-body"><div class="journey-goals" role="group" aria-label="Vælg antal øvesessioner pr. dag">${[1, 2, 3].map(value => `<button type="button" class="journey-goal ${value === goal ? 'journey-goal--active' : ''}" data-journey-goal="${value}" aria-pressed="${value === goal}">${value}<small>${value === 1 ? 'øvesession' : 'øvesessioner'}</small></button>`).join('')}</div>${calendar(daily)}<ul class="journey-quests" aria-label="Dagens små mål">${quest('lesson', 'Gennemfør en lektion')}${quest('delayedReview', 'Gentag med lidt afstand')}${quest('repair', 'Ret en fejl')}</ul></div></details>`;
 }
-function moreLinks() { return `<details class="journey-details"><summary>Flere øveveje</summary><nav class="journey-links" aria-label="Flere øveveje"><a href="#trafiklab">Trafiklab: Et blink. To baner. ${icon('arrow')}</a><a href="#judge">Beslutningskørsel ${icon('arrow')}</a><a href="#theory">Teoriatlas ${icon('arrow')}</a><a href="#garage">Garagen ${icon('arrow')}</a><a href="#exam">Øveprøve ${icon('arrow')}</a></nav></details>`; }
+function moreLinks() { return `<details class="journey-details"><summary>Flere øveveje</summary><nav class="journey-links" aria-label="Flere øveveje"><a href="#trafiklab">Trafiklab: højresving med cyklist ${icon('arrow')}</a><a href="#judge">Beslutningskørsel ${icon('arrow')}</a><a href="#theory">Teoriatlas ${icon('arrow')}</a><a href="#garage">Garagen ${icon('arrow')}</a><a href="#exam">Øveprøve ${icon('arrow')}</a></nav></details>`; }
 function glyph(node, completed) { if (completed) return icon('check'); if (node.status === 'needs-repair') return icon('repair'); if (node.status === 'needs-practice' || node.status === 'review-due') return icon('review'); return escape(String((node.routeIndex ?? 0) + 1)); }
 function routeNode(node, active, index, humor) {
   const completed = node.lessonComplete; const state = node.status || (completed ? 'lesson-complete' : 'ready'); const label = `${escape(node.title)} — ${nodeStatus(node)}`;
@@ -51,7 +51,7 @@ function path(units, activeUnitId, activeNodeId, humor) {
   const unit = units.find(item => item.id === activeUnitId) || units[0]; if (!unit) return '<p class="journey-empty">Ruten er ikke klar endnu. Åbn teorien imens.</p>';
   return `<section class="journey-path" aria-labelledby="journey-path-title"><header class="journey-path-head"><div><span class="journey-kicker">EMNE</span><h2 id="journey-path-title">${escape(unit.title)}</h2><p>${escape(unit.tagline || 'En kort strækning ad gangen.')}</p></div><span class="journey-path-count">${unit.nodes.filter(node => node.lessonComplete).length}/${unit.nodes.length} lektioner klaret</span></header><div class="journey-road" role="list">${unit.nodes.map((node, index) => routeNode(node, node.id === activeNodeId, index, humor)).join('')}</div></section>`;
 }
-// Redesign: one greeting, honest progress (guided lessons done, not a pass prediction) and one next action.
+// Redesign: én hilsen, ærlige fremskridt (gennemførte guidede lektioner, ikke en bestå-forudsigelse) og én næste handling.
 function homeHello({ units, daily, next }) {
   const nodes = units.flatMap(unit => unit.nodes || []);
   const done = nodes.filter(node => node.lessonComplete).length;

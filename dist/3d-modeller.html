@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2328">
+<meta name="robots" content="noindex">
+<title>3D-modeller · TeoriBoost</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+@font-face{font-family:Rubik;src:url('assets/fonts/rubik-var.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#1F2328;color:#FEFFED;font:17px/1.5 Atkinson,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,56px)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:56px 0 8px}
+h3{font-size:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Rubik,sans-serif;font-weight:800;font-size:20px;color:#FEFFED;text-decoration:none;margin-bottom:28px}
+.brand b{color:#FFD60A}
+.lead{max-width:62ch;color:#C9CED4;margin:14px 0 0}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+@media (min-width:860px){.viewer{grid-template-columns:260px minmax(0,1fr)}}
+.list{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+@media (min-width:860px){.list{flex-direction:column;flex-wrap:nowrap}}
+.list button,.versions button{font:700 15px Atkinson,sans-serif;color:#FEFFED;background:#2B3138;border:2px solid transparent;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}
+.list button[aria-pressed=true],.versions button[aria-pressed=true]{background:#FFD60A;color:#1F2328}
+.list button:focus-visible,.versions button:focus-visible{outline:3px solid #FFD60A;outline-offset:2px}
+.list .group{font:800 12px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#9AA1A9;margin:10px 0 0;width:100%}
+.stage{background:#2B3138;border-radius:28px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:min(62vh,560px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.status{position:absolute;inset:auto 0 0 0;padding:10px 16px;font-size:14px;color:#C9CED4}
+.info{padding:16px 20px 20px}
+.info p{margin:6px 0 0;color:#C9CED4}
+.versions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+figure{margin:0;background:#2B3138;border-radius:18px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#000}
+figcaption{padding:8px 12px;font-size:14px;color:#C9CED4}
+footer{margin-top:56px;color:#9AA1A9;font-size:14px}
+a{color:#FFD60A}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="/favicon-96x96.png" alt="" width="28" height="28"><span>TeoriBoost<b>.</b></span></a>
+<h1>Vores 3D-modeller</h1>
+<p class="lead">Modellerne her er de køretøjer, mennesker og huse, vi selv har bygget i Blender til TeoriBoosts 3D-situationer. Hver model er skrevet som et Python-script, der bygger den i Blender, så vi kan bygge en ældre version igen og se forskellen. Træk i modellen for at dreje den, og vælg en tidligere version for at se iterationerne.</p>
+
+<section class="viewer" aria-label="3D-viewer">
+  <div class="list" id="list"></div>
+  <div class="stage">
+    <canvas id="c" aria-label="3D-model, som kan drejes ved at trække"></canvas>
+    <div class="status" id="status" role="status"></div>
+    <div class="info">
+      <h3 id="name"></h3>
+      <p id="desc"></p>
+      <div class="versions" id="versions" aria-label="Versioner"></div>
+    </div>
+  </div>
+</section>
+
+<h2>Iterationer af den første bil</h2>
+<p class="lead">Den første bil blev bygget i 11 iterationer, og billederne viser, hvordan den ændrede sig fra gang til gang. Derefter byggede vi en hatchback og en racerbil på samme måde.</p>
+<div class="gallery" id="gallery"></div>
+
+<footer>Modellerne er bygget i Blender 5.1 og vist med three.js i browseren. Egen tilvirkning, TeoriBoost 2026.</footer>
+</main>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/GLTFLoader-r128.js"></script>
+<script type="module">
+import { MeshoptDecoder } from './assets/models/fleet/meshopt_decoder.module.js';
+
+// Modellerne i rækkefølge. Hver version er en .glb, som appen også bruger.
+const M = 'assets/models/';
+const MODELS = [
+  { group: 'Køretøjer', name: 'Personbil', desc: 'Elevens bil i Min bil og bilerne i 3D-situationerne. Iteration 53 er den, appen bruger i dag.',
+    versions: [['Iteration 48', M + 'fleet/sedan-048-lod0.glb'], ['Iteration 49', '3d-modeller/models/sedan-049-lod0.glb'], ['Iteration 50', '3d-modeller/models/sedan-050-lod0.glb'], ['Iteration 51', M + 'fleet/sedan-051-lod0.glb'], ['Iteration 53', M + 'fleet/sedan-053-lod0.glb']] },
+  { name: 'Scooter', desc: 'Det første køretøj, eleven får i Min bil. Iteration 48 er den, appen bruger i dag.',
+    versions: [['Iteration 45', M + 'fleet/scooter-045-lod0.glb'], ['Iteration 46', '3d-modeller/models/scooter-046-lod0.glb'], ['Iteration 48', M + 'fleet/scooter-048-lod0.glb']] },
+  { name: 'Racerbil', desc: 'En racerbil med motoren i midten. Den bruges ikke i appen endnu.', versions: [['Iteration 11', '3d-modeller/models/wedge-011-lod0.glb']] },
+  { name: 'Lille bil', desc: 'Den første bil, vi byggede. Billederne af iteration 1 til 11 står længere nede på siden.', versions: [['Iteration 13', '3d-modeller/models/smallcar-013-lod0.glb']] },
+  { name: 'Hatchback', desc: 'En lille bil til trafikken omkring eleven.',
+    versions: [['Til spillet', M + 'hatch-game.glb'], ['Iteration 26', M + 'fleet/hatch-026-lod0.glb']] },
+  { name: 'Ambulance', desc: 'Et af de store køretøjer i situationerne.', versions: [['Ambulance', M + 'vehicles/ambulance.glb']] },
+  { name: 'Bybus', desc: 'Et af de store køretøjer i situationerne.', versions: [['Bybus', M + 'vehicles/citybus.glb']] },
+  { name: 'Lastbil', desc: 'Et af de store køretøjer i situationerne.', versions: [['Lastbil', M + 'vehicles/truck.glb']] },
+  { group: 'Mennesker', name: 'Cyklist', desc: 'Cyklisten i situationerne. Den anden udgave har knogler og en animation, så benene træder i pedalerne.',
+    versions: [['Uden animation', M + 'cyclist.glb'], ['Med animation', M + 'cyclist-rig-prototype.glb']] },
+  { name: 'Fodgænger', desc: 'Fodgængeren i situationerne. Den anden udgave har knogler og en gang-animation.',
+    versions: [['Uden animation', M + 'pedestrian.glb'], ['Med animation', M + 'pedestrian-rig-prototype.glb']] },
+  { group: 'Omgivelser', name: 'Hus', desc: 'Et dansk murstenshus til vejene i situationerne.', versions: [['Hus', M + 'street-house.glb']] },
+  { name: 'Bymiljø', desc: 'Et sæt med veje, træer og huse i to stilarter: en prøve i skumring og den tegnede stil.',
+    versions: [['Skumring', 'assets/environments/study-town-dusk-comparison.glb'], ['Tegnet stil', 'assets/environments/danish-illustrated-kit.glb']] },
+];
+const GALLERY = [...Array.from({ length: 11 }, (_, i) => [`lillebil-${i + 1}.webp`, `Lille bil, iteration ${i + 1}`]),
+  ['hatchback-1.webp', 'Hatchback, iteration 1'], ['hatchback-2.webp', 'Hatchback, iteration 2'], ['kilebil-1.webp', 'Racerbil, iteration 1']];
+
+const $ = id => document.getElementById(id);
+$('gallery').innerHTML = GALLERY.map(([f, t]) => `<figure><img src="3d-modeller/${f}" alt="${t}" loading="lazy" width="640" height="640"><figcaption>${t}</figcaption></figure>`).join('');
+
+// Scenen: lys til modeller med almindelige materialer, en kamera-rig, der drejes ved at trække
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#2B3138');
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(4, 8, 6); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 500);
+const pivot = new THREE.Group(); scene.add(pivot);
+const loader = new THREE.GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let yaw = -0.6, pitch = 0.25, dist = 6, mixer = null, current = null, token = 0;
+const clock = new THREE.Clock();
+
+function frame(obj) {
+  const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  obj.position.sub(mid);
+  dist = Math.max(size.x, size.y, size.z) * 1.9;
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+function show(model, vi) {
+  const [label, url] = model.versions[vi], my = ++token;
+  $('name').textContent = model.name; $('desc').textContent = model.desc;
+  $('versions').innerHTML = model.versions.length > 1 ? model.versions.map(([l], i) => `<button type="button" aria-pressed="${i === vi}" data-v="${i}">${l}</button>`).join('') : '';
+  $('versions').onclick = e => { const b = e.target.closest('[data-v]'); if (b) show(model, Number(b.dataset.v)); };
+  $('status').textContent = 'Henter modellen …';
+  loader.load(url, gltf => {
+    if (my !== token) return;
+    if (current) pivot.remove(current);
+    current = gltf.scene; pivot.add(current); frame(current);
+    mixer = gltf.animations.length ? new THREE.AnimationMixer(current) : null;
+    if (mixer && !reduce) mixer.clipAction(gltf.animations[0]).play();
+    $('status').textContent = '';
+  }, undefined, () => { if (my === token) $('status').textContent = 'Modellen kunne ikke hentes. Prøv at genindlæse siden.'; });
+}
+$('list').innerHTML = MODELS.map((m, i) => { const g = m.group ? `<p class="group">${m.group}</p>` : ''; return g + `<button type="button" data-m="${i}" aria-pressed="${i === 0}">${m.name}</button>`; }).join('');
+$('list').onclick = e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  $('list').querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const m = MODELS[Number(b.dataset.m)]; show(m, m.versions.length - 1);
+};
+
+// Træk for at dreje, rul eller knib for at zoome
+let drag = null, touches = new Map(), pinch = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, e); drag = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointermove', e => {
+  if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, e);
+  if (touches.size === 2) { const [a, b] = [...touches.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) dist *= pinch / d; pinch = d; return; }
+  yaw -= (e.clientX - drag.x) * 0.008; pitch = Math.max(-0.2, Math.min(1.2, pitch + (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY };
+});
+const up = e => { touches.delete(e.pointerId); pinch = 0; if (!touches.size) drag = null; };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); dist *= e.deltaY > 0 ? 1.1 : 0.9; }, { passive: false });
+
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (!drag && !reduce) yaw += dt * 0.25;
+  mixer?.update(dt);
+  camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+});
+show(MODELS[0], MODELS[0].versions.length - 1);
+</script>
+</body>
+</html>

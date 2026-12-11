@@ -1,4 +1,4 @@
-// Referral rewards are issued on the server. This module never grants cash, refunds or credits.
+// Henvisningsbelønninger udbetales på serveren. Dette modul giver aldrig kontanter, refusioner eller kreditter.
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const number = value => new Intl.NumberFormat('da-DK').format(value || 0);
 const money = ore => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK' }).format((ore || 0) / 100);
@@ -127,7 +127,7 @@ export function createReferral({ account, config, questions = [], firstSectionId
   function markup() {
     if (!settings) return '';
     const data = view(), signup = settings.signup, payment = settings.payment, signedIn = account.status().state === 'user';
-    if (!enabled()) return ''; // was a visible 'Kommer snart' card (test finding F17)
+    if (!enabled()) return ''; // var et synligt 'Kommer snart'-kort (testfund F17)
     if (false) return '<section class="tb-referral-card" data-referral-card aria-label="Inviter en ven"><div class="tb-referral-heading"><span>TEORIBOOST</span><h3>Inviter en ven</h3></div><p class="tb-referral-status">Kommer snart.</p></section>';
     return '<section class="tb-referral-card" data-referral-card aria-label="Inviter en ven">' +
       '<div class="tb-referral-heading"><span>TEORIBOOST</span><h3>Inviter en ven</h3></div>' +

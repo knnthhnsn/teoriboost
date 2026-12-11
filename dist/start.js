@@ -1,5 +1,5 @@
-// Start page and first-run intro. The hero is a "glow-up machine": each vehicle rolls in rusty,
-// a scan line restores and repaints it, then its tuning parts pop on one by one.
+// Startside og første-gangs-intro. Heltebilledet er en "glow-up-maskine": hvert køretøj ruller ind rusten,
+// en scanlinje gendanner og maler det, og så poppes dets tuningdele frem en ad gangen.
 import { ico } from './ui-icons.js';
 import { renderCast } from './cast.js';
 import { vehicleLayers, boosterIcon, BOOSTER_RATES, BASES, baseSrc } from './mybil.js';
@@ -12,7 +12,7 @@ export const INTRO_KEY = 'teoriboost.intro.v1';
 export function loadIntro(store = globalThis.localStorage) { try { return JSON.parse(store.getItem(INTRO_KEY)) || {}; } catch { return {}; } }
 export function saveIntro(patch, store = globalThis.localStorage) { const v = { ...loadIntro(store), ...patch }; try { store.setItem(INTRO_KEY, JSON.stringify(v)); } catch {} return v; }
 
-/** The "lækker" build of each vehicle, used by the hero loop and by "Se hvad den kan blive". */
+/** Den "lækre" udgave af hvert køretøj, brugt af heltens loop og af "Se hvad den kan blive". */
 export const DREAMS = {
   scooter: { from: 'Scooter', to: 'Drømmescooter', equipped: { restore: 'restore', paint: 'paint-mask', stripe: 'stripe-racing', wheels: 'wheels-chrome', mirrors: 'mirrors-cat', charm: 'charm-heart', top: 'top-bow', plate: 'plate-blank' }, style: { paint: '#D9A93A', stripe: '#F1E6CC', neon: '#FFB000', neonOn: true, lowered: true, plate: 'LÆKKER' } },
   smallcar: { from: 'Lille bil', to: 'Lille drømmebil', equipped: { paint: 'paint-mask', stripe: 'stripe-racing', windows: 'windows-mask', wheels: 'wheels-chrome', top: 'top-spoiler', lights: 'lights-fog', front: 'front-led', plate: 'plate-blank' }, style: { paint: '#2F6F78', stripe: '#F1E6CC', windows: '#2B2F33', neon: '#14E0F0', neonOn: true, lowered: true, plate: 'BOOST' } },
@@ -38,7 +38,7 @@ export function glowUp(bases = ORDER, { loop = true, label = true } = {}) {
   </div>`;
 }
 
-/** Runs the glow-up timeline in a host made by glowUp(). Returns a dispose function. */
+/** Kører glow-up-tidslinjen i en vært lavet af glowUp(). Returnerer en dispose-funktion. */
 export function mountGlowUp(host, { sound = () => {}, onDone = () => {} } = {}) {
   const root = host.querySelector('.gu') || host; const stage = root.querySelector('.gu-stage'); if (!stage) return () => {};
   const bases = (root.dataset.glowup || 'scooter').split(','), loop = root.dataset.loop === '1';
@@ -47,14 +47,14 @@ export function mountGlowUp(host, { sound = () => {}, onDone = () => {} } = {}) 
   const from = root.querySelector('.gu-from'), to = root.querySelector('.gu-to');
   function show(base) {
     const d = DREAMS[base];
-    root.dataset.active = base; // the poster colour behind the machine follows the vehicle
+    root.dataset.active = base; // posterfarven bag maskinen følger køretøjet
     stage.innerHTML = `<div class="gu-car" data-base="${base}"><div class="gu-before">${vehicleLayers(garageFor(base, false))}</div><div class="gu-after">${vehicleLayers(garageFor(base, true))}</div><i class="gu-scan"></i></div>`;
     if (from) { from.textContent = d.from; to.textContent = d.to; root.classList.remove('is-done'); }
     const after = stage.querySelector('.gu-after'), car = stage.querySelector('.gu-car');
     const parts = [...after.querySelectorAll('[data-layer]')].filter(el => !['restore', 'paint-mask'].includes(el.dataset.layer));
     const hide = el => { el.classList.add('gu-hidden'); if (el.classList.contains('mybil-tint')) el.nextElementSibling?.classList.add('gu-hidden'); };
     parts.forEach(hide); after.querySelector('.mybil-plate')?.classList.add('gu-hidden'); after.querySelector('.mybil-neon')?.classList.add('gu-hidden');
-    if (still()) { // no motion: show the finished build straight away
+    if (still()) { // ingen bevægelse: vis den færdige bygning med det samme
       car.classList.add('is-restored'); after.querySelectorAll('.gu-hidden').forEach(el => el.classList.remove('gu-hidden'));
       after.querySelector('.mybil-body')?.classList.add('is-lowered'); root.classList.add('is-done'); onDone(); return;
     }
@@ -94,14 +94,14 @@ function puffs(host) {
   host.append(box); setTimeout(() => box.remove(), 1700);
 }
 
-/** Confetti that falls with a little air resistance. Canvas, one burst, then it cleans up. */
+/** Konfetti, der falder med lidt luftmodstand. Canvas, ét udbrud, og så ryddes der op. */
 export function confetti({ count = 140, origin = { x: .5, y: .35 } } = {}) {
   if (still()) return;
   const c = document.createElement('canvas'); c.className = 'fx-confetti'; c.setAttribute('aria-hidden', 'true');
   const dpr = Math.min(2, devicePixelRatio || 1); c.width = innerWidth * dpr; c.height = innerHeight * dpr; document.body.append(c);
   const g = c.getContext('2d'); g.scale(dpr, dpr);
   const colors = ['#FFD60A', '#FEFFED', '#1F2328', '#FFD60A', '#C9A200'];
-  const mark = new Path2D('M1 39h10L27 1H17zM19 39h10L45 1H35zM37 39h10L63 1H53z'); // the logo's three strokes, 64x40
+  const mark = new Path2D('M1 39h10L27 1H17zM19 39h10L45 1H35zM37 39h10L63 1H53z'); // logoets tre streger, 64x40
   const ps = Array.from({ length: count }, () => {
     const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, v = 7 + Math.random() * 9;
     return { x: origin.x * innerWidth, y: origin.y * innerHeight, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4,
@@ -145,14 +145,14 @@ function hero({ counts }) {
 }
 
 const WHEN = [['2w', 'Inden for 2 uger', 'Hurtig plan'], ['1m', 'Om ca. 1 måned', 'Rolig plan'], ['3m', 'Om 2–3 måneder', 'God tid'], ['?', 'Ved ikke endnu', 'Vi starter roligt']];
-const GOALS = [[1, '1 lektion', 'ca. 5 min, rolig'], [2, '2 lektioner', 'ca. 10 min, fast vane'], [3, '3 lektioner', 'ca. 15 min, ambitiøs']];
-// The suggested daily goal follows the exam date, and the plan tells the truth when the date is too close.
+const GOALS = [[1, '1 lektion', 'ca. 5 min om dagen'], [2, '2 lektioner', 'ca. 10 min om dagen'], [3, '3 lektioner', 'ca. 15 min om dagen']];
+// Det foreslåede dagsmål følger eksamensdatoen, og planen siger sandheden, når datoen er for tæt på.
 export const DEFAULT_GOAL = { '2w': 3, '1m': 2, '3m': 1 };
 const DEADLINE_DAYS = { '2w': 14, '1m': 30, '3m': 75 };
 const GOAL_TIP = { '2w': 'Prøve inden for 2 uger? Så passer 3 lektioner om dagen.', '1m': 'Prøve om ca. 1 måned? Så passer 2 lektioner om dagen.', '3m': '2–3 måneder til prøven? Så er 1 lektion om dagen nok.' };
 
-// Goal gradient: "Kom i gang" already counts as the first step, so the bar never starts empty,
-// and the last steps say how many are left instead of how many are done.
+// Målgradient: "Kom i gang" tæller allerede som det første trin, så baren aldrig starter tom,
+// og de sidste trin siger, hvor mange der er tilbage, i stedet for hvor mange der er gjort.
 function shell(step, body, cta, { ctaAttr = 'data-start-next', ctaHref = `#start:${step + 1}`, total = 4 } = {}) {
   const parts = total + 1, left = total - step + 1;
   const leftText = left === 1 ? 'Sidste trin' : left === 2 ? '2 trin igen' : '';
@@ -173,7 +173,7 @@ function options(name, list, chosen) {
 
 export function renderStart(step, ctx) {
   const { intro, counts, plan } = ctx;
-  // Sign-up comes after the plan (step 5), and only when a real login exists here.
+  // Tilmelding kommer efter planen (trin 5), og kun når der findes et rigtigt login her.
   const login = !!ctx.loginState && !['off', 'local'].includes(ctx.loginState);
   const total = login ? 5 : 4;
   if (!step) return hero({ counts });
@@ -190,7 +190,7 @@ export function renderStart(step, ctx) {
       <div class="step-garage">${glowUp(['scooter'], { loop: true, label: true })}</div>
       <div class="step-first"><img src="${baseSrc('scooter')}" alt="" width="64" height="64"><div><strong>Din første: Scooter</strong><small>Den får du fra start. Resten tjener du, mens du lærer.</small></div></div>
       <div class="step-earn"><span class="step-earn-icon">${boosterIcon(28)}</span><div><strong>Tjen Boosters ved at lære</strong><small>${fmt(BOOSTER_RATES.lesson)} pr. lektion <span class="tb-stripes" aria-hidden="true"></span> ${fmt(BOOSTER_RATES.dailyGoal)} for dagens mål <span class="tb-stripes" aria-hidden="true"></span> ${fmt(BOOSTER_RATES.examPass)} for en bestået øveprøve</small></div></div>
-      <p class="step-note">Du kan sætte den i stand, lakere den og give den nye fælge, eller spare op til en større bil.</p>`, 'Den er min', { ctaAttr: 'data-start-claim', total });
+      <p class="step-note">Du kan sætte den i stand, lakere den og give den nye fælge, eller spare op til en større bil.</p>`, 'Den er min!', { ctaAttr: 'data-start-claim', total });
   const whenText = { '2w': 'Teoriprøve inden for 2 uger', '1m': 'Teoriprøve om ca. 1 måned', '3m': 'Teoriprøve om 2–3 måneder', '?': 'Ingen dato endnu' }[intro.when || '1m'];
   const goal = Number(intro.goal || DEFAULT_GOAL[intro.when || '1m'] || 2);
   const days = Math.ceil(counts.lessons / goal), deadline = DEADLINE_DAYS[intro.when || '1m'] || null;
@@ -205,24 +205,24 @@ export function renderStart(step, ctx) {
     <ol class="plan-list">
       <li style="--i:0" class="${tooTight ? 'plan-tight' : ''}"><span class="plan-ico">${ico('calendar')}</span><div><strong>${esc(whenText)}</strong><small>${planLine}</small></div>${mark}</li>
       <li style="--i:1"><span class="plan-ico">${ico('clock')}</span><div><strong>${goal} ${goal === 1 ? 'lektion' : 'lektioner'} om dagen</strong><small>${goal * 5} minutter <span class="tb-stripes" aria-hidden="true"></span> dagens mål giver ${fmt(BOOSTER_RATES.dailyGoal)} Boosters</small></div><svg class="plan-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
-      <li style="--i:2"><span class="plan-ico">${ico('target')}</span><div><strong>Første lektion: ${esc(plan.firstTitle)}</strong><small>Tre korte regelkort, og så dit første rigtige spørgsmål</small></div><svg class="plan-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+      <li style="--i:2"><span class="plan-ico">${ico('target')}</span><div><strong>Første lektion: ${esc(plan.firstTitle)}</strong><small>Tre korte regelkort og derefter dit første spørgsmål</small></div><svg class="plan-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
     </ol>`, login ? 'Gem min plan' : 'Start første lektion', { ctaAttr: 'data-start-finish', ctaHref: login ? '#start:5' : plan.firstHref, total });
 }
 
-/** Reel 1, kept honest: the plan screen shows the three lines it really built from the answers, one by one,
- *  under "Sneglen lægger din plan", and only then says it is ready. No wait at all when motion is off. */
+/** Reel 1, holdt ærlig: planskærmen viser de tre linjer, den rent faktisk byggede på ud fra svarene, én ad gangen,
+ *  under "Sneglen lægger din plan", og siger først da, at den er klar. Ingen ventetid overhovedet, når bevægelse er slået fra. */
 export function revealPlan(root) {
   const title = root.querySelector('[data-plan-title]'), cta = root.querySelector('.step-foot .start-cta'), rows = root.querySelectorAll('.plan-list li');
   if (!title || still()) return () => {};
   const ready = title.textContent;
   title.textContent = 'Sneglen lægger din plan';
   cta?.setAttribute('aria-disabled', 'true'); cta?.classList.add('is-waiting');
-  // The rows reveal 260 ms apart from 500 ms (start.css), so the last one lands about 1.3 s in.
+  // Rækkerne vises 260 ms fra hinanden, fra 500 ms (start.css), så den sidste lander cirka 1,3 s inde.
   const t = setTimeout(() => { title.textContent = ready; cta?.removeAttribute('aria-disabled'); cta?.classList.remove('is-waiting'); }, 500 + rows.length * 260 + 200);
   return () => clearTimeout(t);
 }
 
-/** Typewriter for cast bubbles (the full line is in an sr-only span for screen readers). */
+/** Skrivemaskine-effekt til replikbobler (hele linjen står i et sr-only-span til skærmlæsere). */
 export function typeBubbles(root) {
   for (const el of root.querySelectorAll('[data-type]')) {
     const text = el.dataset.type;
@@ -231,7 +231,7 @@ export function typeBubbles(root) {
     el._t = setTimeout(tick, 380);
   }
 }
-/** Numbers in the hero count up from zero. */
+/** Tal i heltebilledet tæller op fra nul. */
 export function countUps(root) {
   if (still()) return;
   for (const el of root.querySelectorAll('[data-count]')) {

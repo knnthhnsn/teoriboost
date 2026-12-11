@@ -1,7 +1,7 @@
-/* Lessons, questions, feedback, exam and result (mockups B + C). One look: close + progress on top,
-   chunky Ja/Nej pills, a coloured bottom sheet for feedback, one big button at the bottom. */
+/* Lektioner, spørgsmål, feedback, prøve og resultat (mockup B + C). Én look: luk + fremskridt øverst,
+   kraftige Ja/Nej-piller, et farvet bundark til feedback og én stor knap nederst. */
 
-/* ---------- top bar of a lesson / exam ---------- */
+/* top-bjælke for en lektion / prøve */
 .jp-top,.exam-top{display:flex!important;align-items:center;gap:12px;margin:0 0 12px;padding:0;border:0;background:none}
 .jp-close{flex:none;display:grid!important;place-items:center;width:44px;height:44px;border-radius:12px;color:#5F656D!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .jp-close svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
@@ -13,7 +13,7 @@
 .jp-title span{display:block;font:800 12px var(--font-display);letter-spacing:.08em;color:var(--muted)}
 #main .jp-title h1{margin:2px 0 0;font:800 18px/1.2 var(--font-display)!important;color:var(--muted)}
 
-/* ---------- lesson card ---------- */
+/* lesson card */
 .journey-focus-card{display:block!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .journey-focus-card .lesson-number{display:none}
 #main .journey-focus-card h2{margin:0 0 10px;font:800 clamp(28px,8vw,36px)/1.1 var(--font-display)!important;letter-spacing:-.01em}
@@ -23,7 +23,7 @@
 .voice-read,.audio-btn,[data-voice-kind]{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#FFFFFF;box-shadow:0 2px 0 var(--line);font:700 14px var(--font-display);color:var(--ink)}
 .source-badges a,.journey-focus-card .source-badges a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:#FFFFFF;font:700 13px var(--font-display);color:var(--blue-ink,#0A7BBF)}
 
-/* the one big button at the bottom of every step */
+/* den ene store knap nederst på hvert trin */
 .journey-control-dock{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:18px -2px 0;padding:12px 2px calc(10px + env(safe-area-inset-bottom));
   background:linear-gradient(rgba(255,255,255,0),#FEFFED 28%);border:0!important}
 .journey-control-dock > p{flex-basis:100%;margin:0;color:var(--muted);font-size:14px}
@@ -32,7 +32,7 @@
 .journey-control-dock .btn-primary:disabled{background:#FFFFFF!important;color:#5F656D!important;box-shadow:0 5px 0 #E3E5E8!important}
 .journey-control-dock .btn-secondary,.exam-dock .btn-secondary{min-height:56px;border-radius:16px!important;background:#FFFFFF!important;border:2px solid var(--line)!important;box-shadow:0 4px 0 var(--line)!important;font:800 16px var(--font-display)!important;color:var(--ink)!important}
 
-/* ---------- questions: context box, photo, prompt, Ja/Nej pills ---------- */
+/* questions: context box, photo, prompt, Ja/Nej pills */
 .question-context{padding:12px 14px;border-radius:16px;background:#F4F5F7;font-size:15px;line-height:1.45;color:var(--ink)}
 #main .journey-exercise-context h2,#main .question-panel h2{font:800 clamp(22px,6.4vw,28px)/1.15 var(--font-display)!important;margin:10px 0}
 .journey-statement,.statement{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 10px 10px 14px!important;border-radius:16px!important;
@@ -49,7 +49,7 @@
 .answer-note{font:800 12px var(--font-display);letter-spacing:.06em;color:var(--muted)}
 .journey-statement-dots button{min-width:36px;min-height:36px;border-radius:50%}
 
-/* ---------- feedback: a coloured sheet from the bottom ---------- */
+/* feedback: et farvet ark op fra bunden */
 .journey-feedback-tray{position:relative;margin:14px -16px 0!important;padding:18px 16px calc(14px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:24px 24px 0 0!important;box-shadow:none!important}
 .journey-feedback-tray.correct{background:#F4F5F7!important}
 .journey-feedback-tray.repair{background:#F4F5F7!important}
@@ -70,7 +70,7 @@
 .journey-feedback-tray.repair .jp-feedback-go{background:#FF4B4B!important;color:#FEFFED!important;box-shadow:0 5px 0 #FF4B4B!important}
 .journey-answer-review > div.right{color:#2F6F00}.journey-answer-review > div.wrong{color:#D42F2F}
 
-/* ---------- lesson done ---------- */
+/* lesson done */
 .journey-lesson-done{text-align:center;padding:12px 0 0;border-radius:24px;background:radial-gradient(90% 60% at 50% 20%,#FFD60A,#FEFFED 70%)}
 .journey-done-art{display:flex;justify-content:center}.journey-done-art .cast-img{width:min(46vw,190px)!important}
 #main .jp-done-title{margin:8px 0 4px;font:800 clamp(30px,9vw,40px)/1.05 var(--font-display)!important;color:#1F2328}
@@ -86,7 +86,7 @@
 .journey-lesson-done .journey-control-dock{background:none}
 .journey-lesson-done .journey-control-dock .btn-secondary{flex:1}
 
-/* ---------- exam in progress ---------- */
+/* exam in progress */
 .exam-count{font:800 15px var(--font-display);white-space:nowrap}
 .exam-bar{flex:1;position:relative;height:14px;border-radius:999px;background:#E3E5E8;overflow:hidden}
 .exam-bar i{position:absolute;inset:0;border-radius:999px;background:#FFD60A;transform-origin:0 50%;scale:var(--p) 1;transition:scale .4s var(--out,ease)}
@@ -99,7 +99,7 @@
 .exam-submit-early{margin-top:10px}
 body.exam-active .exam-selection-note{font-size:13px;color:var(--muted)}
 
-/* ---------- exam result ---------- */
+/* exam result */
 .result-hero{text-align:center;padding:20px 12px 18px;border-radius:24px}
 .result-hero.is-pass{background:radial-gradient(90% 60% at 50% 15%,#E8FBD5,#FEFFED 72%)}
 .result-hero.is-fail{background:radial-gradient(90% 60% at 50% 15%,#FEFFED,#FEFFED 72%)}
@@ -115,7 +115,7 @@ body.exam-active .exam-selection-note{font-size:13px;color:var(--muted)}
 .res-chip{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#FFFFFF;font:800 14px var(--font-display);color:var(--muted);text-decoration:none}
 .res-chip.is-wrong{border-color:#FF4B4B;background:#F4F5F7;color:#D42F2F}
 .result-actions{display:flex;flex-direction:column;gap:10px}
-/* fixes after the first render pass */
+/* rettelser efter første gengivelse */
 .journey-statement{min-height:0!important;text-align:left}
 .journey-statement-stage{min-height:0!important}
 .journey-statement-panel{border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
@@ -128,8 +128,8 @@ body.exam-active .question-actions{display:none}
 .exam-dock .exam-prev svg{width:22px;height:22px}
 .journey-statement > p{grid-column:1!important}
 .journey-statement .journey-choice-pair{grid-column:2!important;align-self:center!important;display:flex!important}
-/* long screens (a question, an exam situation): the buttons follow the content instead of floating over it,
-   so they can never cover a Ja/Nej pill */
+/* lange skærme (et spørgsmål, en eksamenssituation): knapperne følger indholdet i stedet for at svæve over det,
+   så de aldrig kan dække en Ja/Nej-pille */
 .journey-assessment-dock,.exam-dock{position:static!important;background:none!important}
 .journey-focus-card > div{margin:0!important;padding:0!important}
 #main .journey-focus-card h2{margin-left:0!important;padding:0!important}
@@ -140,14 +140,14 @@ body.exam-active .question-actions{display:none}
 .journey-feedback-tray .feedback-cast{display:block!important;width:auto!important;float:left}
 .journey-feedback-summary{display:block!important;min-height:84px}
 .journey-feedback-summary p{display:block!important}
-/* white text needs deeper colours than the bright brand green/red (WCAG 4.5:1) */
+/* hvid tekst kræver dybere farver end de lyse brandgrønne/røde (WCAG 4.5:1) */
 .journey-feedback-tray.correct .jp-feedback-go{background:#58CC02!important;box-shadow:0 5px 0 #58CC02!important}
 .journey-feedback-tray.repair .jp-feedback-go{background:#FF4B4B!important;box-shadow:0 5px 0 #FF4B4B!important}
 
-/* ---------- no accent stripes: every left-border callout becomes a real component ---------- */
+/* ingen accentstriber: hver venstrekants-callout bliver en rigtig komponent */
 .garage-joke,.journey-checkpoint-note,.journey-feedback-gag,.journey-case-context,.journey-model-answer,.lesson-practical,
 .question-context,.turn-instruction,.turn-own-answer,.voice-player{border-left:0!important}
-/* the joke after an answer: a small speech bubble from the character above it */
+/* joken efter et svar: en lille taleboble fra figuren ovenfor */
 .journey-feedback-gag{position:relative;clear:both;margin:10px 0 2px!important;padding:9px 13px!important;border:2px solid rgba(31,35,40,.07)!important;border-radius:16px!important;
   background:#F4F5F7!important;font-size:14px!important;line-height:1.4;color:#3A434C!important}
 .journey-feedback-gag::before{content:"";position:absolute;left:30px;top:-8px;width:12px;height:12px;background:#F4F5F7;border-left:2px solid rgba(31,35,40,.07);border-top:2px solid rgba(31,35,40,.07);rotate:45deg}
@@ -155,11 +155,11 @@ body.exam-active .question-actions{display:none}
 /* notes become pills */
 .journey-checkpoint-note{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;padding:7px 12px!important;border-radius:999px!important;background:#F4F5F7!important;color:#1F2328!important;font:700 13px var(--font-display)!important}
 .journey-checkpoint-note::before{content:none;font-weight:800}
-/* context: a soft grey card, nothing on the edge */
+/* kontekst: et blødt gråt kort, intet på kanten */
 .question-context,.journey-case-context,.turn-instruction{border:0!important;border-radius:16px!important;background:#F4F5F7!important}
 .journey-case-context{padding:14px 16px!important;font-size:17px!important}
 .turn-own-answer{border:0!important;border-radius:16px!important;background:#F4F5F7!important;padding:14px 16px!important}
-/* answers and things to take along: chunky cards like the rest of the kit */
+/* svar og ting at tage med: kraftige kort, ligesom resten af kittet */
 .journey-model-answer,.lesson-practical{border:0!important;border-radius:18px!important;background:#F4F5F7!important;box-shadow:none;padding:16px!important}
 .journey-model-answer h3{margin:0 0 4px;font:800 13px var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .journey-model-answer h3 + p{margin:0 0 12px;font-size:16px}

@@ -1,33 +1,33 @@
-/* Design sweep 11 Nov: shared phone fixes, loaded after every other stylesheet. Colours only via the app's own tokens. */
+/* Designgennemgang 11. nov.: fælles telefonrettelser, indlæst efter alle andre stylesheets. Farver kun via appens egne tokens. */
 
-/* 1. Mission and exam question card: border and background, but no inner padding, so text sat on the border. */
+/* 1. Kort til missions- og prøvespørgsmål: kant og baggrund, men ingen indre margen, så teksten sad på kanten. */
 body:not(.exam-active) .question-panel{padding:18px 16px 16px}
 @media(min-width:700px){body:not(.exam-active) .question-panel{padding:22px 22px 20px}}
 
-/* 2. Back button: one 44 px circle everywhere; the lesson page's text link "Tilbage" drew over the heading. */
+/* 2. Tilbage-knap: én 44 px cirkel overalt; lektionssidens tekstlink "Tilbage" tegnede over overskriften. */
 .back-btn{width:44px;height:44px;flex:none;position:relative;touch-action:manipulation}
 .back-btn:not(:has(svg)){font-size:0;line-height:0;overflow:hidden}
 .back-btn:not(:has(svg))::before{content:"";width:11px;height:11px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateX(2px) rotate(45deg);border-radius:1px}
 .screen-head>.back-btn+div{min-width:0}
 
-/* 3. Unit kicker: the melting font axis made "18" read as "10"; use its clean master. */
+/* 3. Enhedens kicker: den smeltende skriftakse gjorde "18" til at ligne "10"; brug dens rene master. */
 html[data-theme] body .learn > .unit-banner .unit-kicker{font-variation-settings:"YEAR" 1979;line-height:1.3;padding-top:2px}
 
-/* 4. Mission step counter was 9 px mono and stacked on three lines. */
+/* 4. Missionens trintæller var 9 px mono og stablet på tre linjer. */
 .mission-info{font:700 12px/1.2 var(--font-display);white-space:nowrap;align-self:flex-start;padding-top:6px}
 
-/* 5. Ghost big buttons (log in with e-mail) had no padding, the label touched the border. */
+/* 5. Store ghost-knapper (log ind med e-mail) havde ingen padding, teksten rørte kanten. */
 .big-btn--ghost{padding:12px 18px;min-height:52px;justify-content:center;text-align:center;line-height:1.25}
 
 
-/* 7. Tap targets under 44 px: kapløb button on Min bil, the "Sådan virker kapløbet" disclosure on Hold. */
+/* 7. Tryk-områder under 44 px: kapløbsknappen på Min bil og "Sådan virker kapløbet"-udvidelsen på Hold. */
 .race-cta{min-height:44px}
 summary{min-height:44px;display:list-item;padding-block:11px;touch-action:manipulation}
 
-/* 8. "Bland min bil" was a centred pill narrower than the cards around it. */
+/* 8. "Bland min bil" var en centreret pille, smallere end kortene omkring den. */
 @media(max-width:700px){.mybil-dream{width:100%;box-sizing:border-box}}
 
-/* Teemo, Figma 11 Nov 2026: the exercise screen uses the lesson player progress bar, not its own timeline */
+/* Teemo, Figma 11. nov. 2026: øvelsesskærmen bruger lektionsafspillerens fremskridtsbjælke, ikke sin egen tidslinje */
 .mission-progress{position:relative;height:16px;margin:0 0 16px;border-radius:999px;background:#E3E5E8;overflow:hidden}
 .mission-progress i{position:absolute;inset:0 auto 0 0;display:block;width:100%;border-radius:999px;background:var(--good,#58CC02);transform:translateX(calc((var(--journey-progress-ratio, 0) - 1) * 100%));transition:transform 300ms var(--out)}
 .mission-progress i::after{content:"";position:absolute;left:10px;right:10px;top:4px;height:4px;border-radius:4px;background:rgba(254,255,237,0.35)}
@@ -36,7 +36,7 @@ body.no-motion .mission-progress i{transition:none}
 .result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .screen-head+.mission-progress{margin-top:4px}
 
-/* Containers that were flat next to the grained cards (Teemo: "mange containere mangler tekstur") */
+/* Containere der var flade ved siden af de kornede kort (Teemo: "mange containere mangler tekstur") */
 :is(.practice-hero,.practice-tabs,.practice-card,.chat-chip,.chat-form,.talk-bubble,.exam-facts,.race-cta,.mybil-on,.mybil-tab:not(.is-active),.home-hello,.cast-bubble,.home-chip,.journey-daily-bar,.journey-next-copy,.journey-details,.exam-status){background-image:var(--grain-soft);background-size:200px 200px}
 :is(.big-btn,.mybil-learn,.mybil-tab.is-active):not(:disabled){background-image:var(--grain-ink);background-size:200px 200px}
 html[data-theme="dark"] :is(.practice-hero,.practice-tabs,.practice-card,.chat-chip,.chat-form,.talk-bubble,.exam-facts,.race-cta,.mybil-on,.mybil-tab:not(.is-active),.home-hello,.cast-bubble,.home-chip,.journey-daily-bar,.journey-next-copy,.journey-details,.exam-status){background-image:var(--asphalt);background-size:220px 220px}
@@ -100,7 +100,7 @@ html[data-theme="dark"] body .statement .choice-btn{background-image:var(--aspha
 .scene-panel.scene-photo .scene-photo-stage::after{content:"";position:absolute;right:8px;bottom:8px;width:120px;height:24px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 150 30%27 width=%27150%27 height=%2730%27%3E%3Crect x=%272%27 y=%272%27 width=%2726%27 height=%2726%27 rx=%276%27 fill=%27%23FFD60A%27/%3E%3Cpath fill=%27%231F2328%27 transform=%27translate%282 2%29 scale%28.406%29%27 d=%27M9.8 46.8h6.8l16-29.6h-6.8zM20.6 46.8h6.8l16-29.6h-6.8zM31.4 46.8h6.8l16-29.6h-6.8z%27/%3E%3Ctext x=%2735%27 y=%2722%27 font-family=%27Rubik,Arial,sans-serif%27 font-weight=%27800%27 font-size=%2719%27 fill=%27%23fff%27 stroke=%27%231F2328%27 stroke-width=%273.2%27 stroke-linejoin=%27round%27 paint-order=%27stroke%27%3Eteoriboost%3C/text%3E%3C/svg%3E") no-repeat right bottom/contain;opacity:.92}
 .scene-panel.scene-photo .scene-photo-stage.has-sit3d::after{inset:0;width:auto;height:auto;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 150 30%27 width=%27150%27 height=%2730%27%3E%3Crect x=%272%27 y=%272%27 width=%2726%27 height=%2726%27 rx=%276%27 fill=%27%23FFD60A%27/%3E%3Cpath fill=%27%231F2328%27 transform=%27translate%282 2%29 scale%28.406%29%27 d=%27M9.8 46.8h6.8l16-29.6h-6.8zM20.6 46.8h6.8l16-29.6h-6.8zM31.4 46.8h6.8l16-29.6h-6.8z%27/%3E%3Ctext x=%2735%27 y=%2722%27 font-family=%27Rubik,Arial,sans-serif%27 font-weight=%27800%27 font-size=%2719%27 fill=%27%23fff%27 stroke=%27%231F2328%27 stroke-width=%273.2%27 stroke-linejoin=%27round%27 paint-order=%27stroke%27%3Eteoriboost%3C/text%3E%3C/svg%3E") no-repeat right 8px bottom 8px/120px 24px,radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,20,10,.38));opacity:1}
 .sit3d{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* Loading skeleton while the 3D scene loads (no flash of the schematic drawing first) */
+/* Indlæsningsskelet mens 3D-scenen indlæses (ingen flimren af den skematiske tegning først) */
 .scene-photo-stage.is-sit3d-loading{aspect-ratio:16/10;min-height:0;overflow:hidden;border-radius:14px;background:var(--panel2)}
 .scene-photo-stage.is-sit3d-loading>:not(canvas){display:none!important}
 .scene-photo-stage.is-sit3d-loading::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(254,255,237,.07) 50%,transparent 65%);background-size:220% 100%;animation:sit3d-shimmer 1.3s linear infinite}
@@ -110,31 +110,31 @@ html body.no-motion .scene-photo-stage.is-sit3d-loading::before{animation:none}
 /* Garagen ligger nederst på Lær */
 .learn-garage{margin:34px 0 0;padding-top:26px;border-top:3px solid var(--line)}
 
-/* Teemo's Figma review (14 Nov): wrong fonts, no margins in boxes and flex rows, text flush to box edges.
-   Fonts follow the manual: Rubik for headings and labels, Atkinson Hyperlegible for text; no Plex/Barlow left on screen. */
+/* Teemos Figma-gennemgang (14. nov.): forkerte skrifter, ingen margener i bokse og flex-rækker, tekst helt ud til kanterne.
+   Skrifterne følger manualen: Rubik til overskrifter og etiketter, Atkinson Hyperlegible til tekst; ingen Plex eller Barlow tilbage på skærmen. */
 :is(.mono,.mode-text,.top-strap,.sidebar-label,.journey-kicker,.source-link,.text-link,.skip-link,.eyebrow,.label,.step-note){font-family:var(--font-text,Atkinson,Verdana,sans-serif)!important}
 strong,b{font-family:inherit}
-/* the lesson-done card: nothing touches the card edge, the glow stays inside it, rows have air */
+/* lektionsfærdig-kortet: intet rører kortets kant, glansen bliver inde i det, rækkerne har luft */
 .journey-lesson-done{overflow:hidden;padding:20px clamp(14px,4vw,28px) 18px!important;display:flex;flex-direction:column;gap:14px}
 .journey-lesson-done>*{margin-block:0}
 .journey-lesson-done .journey-practical-note{padding:14px 16px!important;border-radius:14px;text-align:left}
 .journey-lesson-done .journey-daily-result{margin:0 auto}
 .journey-lesson-done .journey-control-dock{margin-top:4px;padding:0}
-/* any card or panel that holds text keeps a minimum inner margin, and button rows wrap instead of squeezing */
+/* ethvert kort eller panel med tekst har en mindste indre margen, og knaprækker bryder over i stedet for at klemme */
 :is(.card,.panel,.journey-open-step,.journey-focus-card,.journey-case-context){padding-inline:max(16px,var(--card-pad,16px))}
 :is(.journey-control-dock,.hero-actions,.step-foot){flex-wrap:wrap;gap:10px}
 :is(.journey-control-dock,.hero-actions)>:is(.btn,a,button){min-width:min(100%,160px)}
 @media (max-width:420px){.journey-player{padding-inline:2px}.journey-focus-card{padding-inline:16px!important}}
 
-/* Lær / Øvelser / Prøve switcher: one segmented bar, the current tab in brand yellow, one line under it */
+/* Lær / Øvelser / Prøve-skifteren: én segmenteret bjælke, den aktuelle fane i brandgult, én linje under den */
 
-/* Lesson player: one column. Bar, title, card and button all share the same 760px edge (they used to sit on 980 / 760 / 760-offset). */
+/* Lektionsafspilleren: én kolonne. Bjælke, titel, kort og knap deler samme 760 px kant (de sad før på 980 / 760 / 760 med forskydning). */
 .journey-player{max-width:760px;margin-inline:auto;padding-inline:clamp(0px,2vw,8px)}
 .journey-player :is(.journey-step-intro,.journey-focus-card,.journey-control-dock,.journey-lesson-done,.journey-open-step){max-width:none;margin-inline:0}
 .journey-player .jp-card-text{max-width:none}
 .journey-player .jp-title h1,.journey-player .jp-title{color:var(--ink,#FEFFED)}
 
-/* Lesson cards: a situation picture on top, a lead sentence, then separate points instead of one text wall */
+/* Lektionskort: et situationsbillede øverst, en indledende sætning, derefter adskilte pointer i stedet for en tekstmur */
 .jp-card-scene{margin:-4px 0 16px;border-radius:20px;overflow:hidden}
 .jp-card-scene .scene-panel{margin:0;border:0;padding:0;background:none;box-shadow:none}
 .jp-card-scene .scene-photo-top,.jp-card-scene .scene-photo-bottom,.jp-card-scene figcaption{display:none!important}
@@ -146,7 +146,7 @@ strong,b{font-family:inherit}
 html[data-theme="light"] .jp-card-text .jp-point{background:rgba(31,35,40,.05)}
 .jp-card-scene :is(.schematic-notes,.scene-photo-note){display:none!important}
 
-/* Scrolling chip rows: fading edges + arrows where there is more, a clear chosen chip, no stray native scrollbar */
+/* Rullende chip-rækker: udtoning i kanterne og pile hvor der er mere, en tydelig valgt chip, ingen tilfældig native scrollbar */
 .strip-wrap{position:relative}
 .strip-wrap>.mybil-tabs{scrollbar-width:none;padding-inline:2px;scroll-snap-type:x proximity}
 .strip-wrap>.mybil-tabs::-webkit-scrollbar{display:none}
@@ -160,13 +160,13 @@ html[data-theme="light"] .jp-card-text .jp-point{background:rgba(31,35,40,.05)}
 html[data-theme="light"] .strip-arrow{background:#FFFFFF;color:#1F2328}
 .mybil-tab.is-active{background:#FFD60A!important;border-color:#FFD60A!important;color:#1F2328!important;-webkit-text-fill-color:#1F2328!important;box-shadow:0 3px 0 #B89600!important}
 
-/* Count badges (e.g. the 40 rules due on Øvelser): the number sits centred in its circle, never bleeds out of it */
+/* Tællemærker (f.eks. de 40 regler der forfalder på Øvelser): tallet står centreret i sin cirkel og løber aldrig ud af den */
 .nav-count{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;line-height:1!important;font-size:12px;white-space:nowrap;overflow:hidden;text-align:center}
 .nav-count::before{content:none}
 .sidebar .nav-item{min-width:0;padding-right:12px;gap:10px}
 .sidebar .nav-item .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html .sidebar .nav-count,html[data-theme="dark"] .sidebar .nav-item.active .nav-count{background:#FF4B4B!important;color:#FEFFED!important;margin-left:auto;margin-right:0}
-/* the badge sits on the corner of the icon, so the label keeps its full width */
+/* mærket sidder på hjørnet af ikonet, så etiketten beholder hele sin bredde */
 .sidebar .nav-item{position:relative}
 html .sidebar .nav-count{position:absolute;left:46px;top:0;min-width:22px;height:22px;padding:0 6px;font-size:11px;margin:0;box-shadow:0 0 0 2px #1B1F24}
 .journey-node__title small{color:#525C65!important}

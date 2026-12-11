@@ -1,8 +1,8 @@
 // Skilte: the Danish road signs, grouped as in Bekendtgørelse om vejafmærkning (BEK nr. 425 af 13. april 2023).
-// Names are the official names from the BEK text; "short", "trap" and the exercises are our own plain Danish.
-// Artwork: one SVG per sign in assets/signs/ (file name = code, "A 41,1" -> a41-1.svg). Most are public-domain Wikimedia Commons
-// drawings, checked against the BEK pictures; light signals, road markings, E 19 and E 33 are drawn by us after the BEK pictures.
-// Sources per file: outputs/teoriboost-signs-20261117/REPORT.md. Nothing here is guessed: a sign without a clear BEK sentence is left out.
+// Navnene er de officielle navne fra BEK-teksten; "kort", "fælde" og øvelserne er vores egen enkle danske.
+// Illustrationer: én SVG pr. skilt i assets/signs/ (filnavn = kode, "A 41,1" -> a41-1.svg). De fleste er offentligt tilgængelige tegninger fra Wikimedia Commons,
+// tjekket mod BEK-billederne; lyssignaler, vejmarkeringer, E 19 og E 33 er tegnet af os efter BEK-billederne.
+// Kilder pr. fil: outputs/teoriboost-signs-20261117/REPORT.md. Intet er gættet: et skilt uden en klar BEK-sætning er udeladt.
 
 export const SIGN_SOURCE = Object.freeze({
   id: 'afmaerkning',
@@ -13,7 +13,7 @@ export const SIGN_SOURCE = Object.freeze({
 
 export const signFile = code => `assets/signs/${code.toLowerCase().replace(/ /g, '').replace(',', '-')}.svg`;
 
-// sign: [code, official name, what it means (short), typical exam trap, extra]
+// skilt: [kode, officielt navn, hvad det betyder (kort), typisk eksamensfælde, ekstra]
 const s = (code, name, short, trap, extra = {}) => ({ code, name, short, trap, ...extra });
 
 export const GROUPS = [

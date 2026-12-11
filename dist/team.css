@@ -1,6 +1,6 @@
-/* Dit hold: the team race on the home road and on #hold (team.js) */
+/* Dit hold: holdkapløbet på hjemvejen og på #hold (team.js) */
 
-/* ---------- the race on the road ---------- */
+/* Kapløbet på vejen */
 .road-top .road-loop.is-race{--h0:236px}
 @media (min-width:701px){.road-top .road-loop.is-race{--h0:270px}}
 .road-loop.is-race .road-asphalt{height:48%}
@@ -8,7 +8,7 @@
 .road-loop.is-race .road-hills--far,.road-loop.is-race .road-trees{bottom:46%}
 .race-pack{position:absolute;inset:0;z-index:2;display:block;--car:112px}
 @media (min-width:701px){.race-pack{--car:150px}}
-/* each vehicle at its real size next to the others, its wheels on the lane (--wb: how far the wheels sit above the bottom of its canvas) */
+/* hvert køretøj i sin rigtige størrelse ved siden af de andre, med hjulene på vognbanen (--wb: hvor langt hjulene sidder over bunden af dets canvas) */
 .race-car{--s:1;--wb:.24;--lane:5%;--w:calc(var(--car) * var(--s));position:absolute;left:var(--x);bottom:calc(var(--lane) - var(--w) * var(--wb));width:var(--w);height:var(--w);margin-left:calc(var(--w) * -.5);display:block}
 .race-car.race-lane-1{--lane:25%;scale:.84;transform-origin:50% 76%;z-index:-1}
 .race-scooter{--s:.8;--wb:.11}
@@ -21,7 +21,7 @@
 .race-rig .mybil-body.is-sprung{animation:road-bump 1.2s linear infinite;animation-delay:calc(var(--i) * -.37s)}
 .race-rig::after{content:"";position:absolute;left:14%;right:14%;bottom:14%;height:9%;border-radius:50%;z-index:-1;background:rgba(0,0,0,.28);filter:blur(4px)}
 
-/* the name over each car, with its place */
+/* navnet over hver bil, med dens placering */
 .race-tag{position:absolute;left:50%;top:var(--tt,30%);translate:-50% -100%;z-index:3;display:flex;align-items:center;gap:5px;max-width:150%;padding:3px 9px 3px 3px;border-radius:999px;
   background:#FFFFFF;border:2px solid #1F2328;box-shadow:0 2px 0 #1F2328;font:800 12px/1.1 var(--font-display);color:#1F2328;white-space:nowrap}
 .race-tag b{display:grid;place-items:center;min-width:19px;height:19px;border-radius:50%;background:#1F2328;color:#FEFFED;font-size:11px}
@@ -33,7 +33,7 @@
 .race-car:first-child .race-tag b{background:#FFD60A;color:#1F2328;box-shadow:0 0 0 2px #1F2328}
 @media (min-width:701px){.race-tag{font-size:13px;padding:4px 11px 4px 4px}}
 
-/* exhaust fire: nitro for the leader or a hot streak, all out for both; a short burst while overtaking */
+/* udstødningsild: nitro for føreren eller en varm stime, fuld gas for begge; et kort udbrud når der overhales */
 .race-fire{position:absolute;z-index:-1;display:block;height:auto;aspect-ratio:3/1;translate:0 -50%;pointer-events:none;transform-origin:100% 50%}
 .race-fire i{position:absolute;inset:0;display:block;background:url("assets/race/nitro.webp") 0 0/300% 100% no-repeat;animation:race-flicker .27s steps(1) infinite}
 .race-fire--nitro{width:62%}
@@ -57,17 +57,17 @@
 .road-loop.is-race .road-label small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .race-boost{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:999px;background:#1F2328;color:#FFD60A;font:800 12px/1.3 var(--font-display)}
 
-/* "Kør om kap" on your own road, when you are not on a team yet */
-#road-slot.road-top{position:relative!important;top:auto;z-index:auto} /* only an anchor for the button: no offset (the old sticky top) and no stacking of its own */
+/* "Kør om kap" på din egen vej, når du ikke er på et hold endnu */
+#road-slot.road-top{position:relative!important;top:auto;z-index:auto} /* kun et ankerpunkt for knappen: ingen forskydning (den gamle klæbende top) og ingen egen lagdeling */
 .race-cta{position:absolute;right:max(12px,calc((100% - 1100px) / 2 + 12px));top:10px;z-index:7;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;
   background:#1F2328;color:#FFD60A;border:2px solid #1F2328;box-shadow:0 3px 0 rgba(15,18,21,0.35);font:800 14px var(--font-display);text-decoration:none}
 .race-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .race-cta:active{translate:0 3px;box-shadow:none}
 
-/* reduced motion: the cars stand still in their places */
+/* reduceret bevægelse: bilerne står stille, hvor de står */
 @media (prefers-reduced-motion:reduce){.race-rig,.race-rig .mybil-body,.race-fire i,.race-wind{animation:none!important}.race-wind{opacity:.6}}
 
-/* ---------- #hold ---------- */
+/* #hold */
 .team{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .team .panel h2{margin:0 0 8px;font:800 20px/1.2 var(--font-display)}
 .team .panel h2 small{display:block;margin-top:2px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
@@ -117,21 +117,21 @@
 .team-boost-parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .team-boost-parts li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--soft,#F4F5F7);font:700 15px var(--font-display)}
 
-/* the code to share */
+/* koden, der deles */
 .team-code{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .team-code b{padding:8px 16px;border-radius:14px;border:2px dashed var(--line);font:800 28px/1 var(--font-display);letter-spacing:.18em}
 .team-how summary{cursor:pointer;font:800 17px var(--font-display)}
 .team-how p{margin:10px 0 0!important;font-size:15px}
 .team-leave{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 4px}
 
-/* Din profil: the way in */
+/* Din profil: vejen ind */
 .team-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
 .team-link img{width:56px;height:56px;object-fit:contain;flex:none}
 .team-link strong{display:block;font:800 18px var(--font-display)}
 .team-link small{color:var(--muted);font-size:14px}
 
-/* ===== 24 Nov 2026: redesign ("få hold til at virke og se lækkert ud") ===== */
-/* the hero: brand yellow with the diagonal gloss and grain, cars on a strip of asphalt along its bottom */
+/* 24 Nov 2026: redesign ("få hold til at virke og se lækkert ud") */
+/* heltesektionen: brandgul med den diagonale glans og kornet, biler på en stribe asfalt langs bunden */
 .team-hero{position:relative;overflow:hidden;isolation:isolate;margin:0 0 14px;padding:24px 22px 0;border-radius:24px;color:#1F2328;
   background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A;box-shadow:inset 0 -3px 0 rgba(31,35,40,.18)}
 .team-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.08;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' seed='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -149,7 +149,7 @@
 .team-hero-car--1{left:34%;bottom:26px;width:104px;height:104px;animation-delay:-1.7s;opacity:.92}
 .team-hero-car--2{right:6%;width:132px;height:132px;bottom:-4px}
 .team-login p{margin:0 0 12px}
-/* join and start: equal cards, the action at the bottom */
+/* tilmeld og start: lige store kort, handlingen nederst */
 .team-form{display:flex;flex-direction:column;gap:8px}
 .team-form h2{margin:0;font:800 22px/1.15 var(--font-display)}
 .team-form-lead{margin:0 0 6px;color:var(--muted);font-size:14px}
@@ -159,7 +159,7 @@
 .team-code-input{min-height:60px!important;text-align:center;font:400 30px/1 'Black Ops One',var(--font-display)!important;letter-spacing:.28em}
 .team-form--join.is-invited{outline:3px solid #FFD60A;outline-offset:-3px}
 @media (min-width:760px){.team-split{align-items:stretch}.team-split .team-form{height:100%}}
-/* in a team: name and place on the left, the code as a ticket on the right */
+/* i et hold: navn og placering til venstre, koden som en billet til højre */
 .team-top{display:grid;gap:14px;margin:0 0 14px;padding:20px;border-radius:24px;color:#1F2328;
   background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A}
 @media (min-width:640px){.team-top{grid-template-columns:1fr auto;align-items:center}}
@@ -170,7 +170,7 @@
 .team-ticket small{font:700 12px var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#C2CCD6}
 .team-ticket b{font:400 34px/1 'Black Ops One',var(--font-display);letter-spacing:.16em;color:#FFD60A}
 .team-ticket .big-btn{margin-top:8px;min-height:44px;padding:8px 18px;font-size:15px}
-/* the ranking: medals for the top three */
+/* ranglisten: medaljer til de tre bedste */
 .team-board h2{margin:0 0 12px;font:800 22px var(--font-display)}
 .team-row.is-p2 .team-place{background:#C2CCD6;color:#1F2328;box-shadow:0 0 0 2px #1F2328}
 .team-row.is-p3 .team-place{background:#C9A200;color:#1F2328;box-shadow:0 0 0 2px #1F2328}
@@ -179,7 +179,7 @@
 .team-more .team-form{margin-top:14px}
 .team-more .team-leave{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.team-hero-dash,.team-hero-car{animation:none}}
-/* the card on Min bil: the car larger, a drawn chevron in a disc */
+/* kortet på Min bil: bilen større, en tegnet chevron i en cirkel */
 .team-link{position:relative;padding-right:64px!important}
 .team-link img{width:72px!important;height:72px!important}
 .team-link::after{content:"";position:absolute;right:18px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;
@@ -187,7 +187,7 @@
 .team-link:hover::after{translate:3px 0}
 .team-split>*{min-width:0}
 .team-form input{width:100%;max-width:100%;box-sizing:border-box}
-/* ===== 24 Nov 2026: the team on Min bil ===== */
+/* 24. nov. 2026: holdet på Min bil */
 .team-bar{display:flex;align-items:stretch;gap:10px;margin-top:12px}
 .team-bar-main{flex:1;min-width:0;display:grid;gap:2px;padding:12px 16px;border-radius:18px;text-decoration:none;color:#1F2328;
   background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A;box-shadow:inset 0 -3px 0 rgba(31,35,40,.22)}
@@ -204,4 +204,4 @@
 .race-cta.race-cta--card strong{font:800 17px/1.2 var(--font-display)}
 .race-cta.race-cta--card small{font:600 13px/1.3 var(--font-display);color:#1F2328}
 html[data-theme="dark"] .race-cta.race-cta--card{background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A;color:#1F2328;border:0}
-#road-slot.mybil-road .race-cta.race-cta--card{position:static;top:auto;right:auto;margin:12px 0 0;z-index:auto} /* 24 Nov 2026: a card under the road, not a chip on top of it */
+#road-slot.mybil-road .race-cta.race-cta--card{position:static;top:auto;right:auto;margin:12px 0 0;z-index:auto} /* 24. nov. 2026: et kort under vejen, ikke et chip oven på den */

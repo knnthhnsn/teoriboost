@@ -1,5 +1,5 @@
-// Ordering exercises. Every sequence is taken from the app's own source-checked rule cards and lessons
-// (sectionId points at the card; its sources are shown with the feedback). Nothing here is new content.
+// Rækkefølgeøvelser. Hver sekvens er taget fra appens egne kildetjekkede regelkort og lektioner
+// (sectionId peger på kortet; dets kilder vises med feedbacken). Intet her er nyt indhold.
 export const SEQUENCES = [
   { id: 'saede-spejle', sectionId: 'cockpit', title: 'Før du kører', prompt: 'Du sætter dig i en bil, som en anden har indstillet. Hvad gør du, og i hvilken rækkefølge?',
     steps: ['Indstil sæde og ryglæn', 'Tjek, at pedaler og rat kan betjenes uden at strække kroppen', 'Indstil spejlene fra den færdige siddestilling'],
@@ -30,7 +30,7 @@ export const SEQUENCES = [
     explanation: 'Målet er først at stabilisere bilen og sænke farten, ikke at komme tilbage med det samme. Et brat ratudslag kan give tab af kontrol. Øvelsen trænes med kørelærer, ikke på offentlig vej.' },
 ];
 
-/** A shuffled order that is never already correct (and never the exact reverse for 3 items). */
+/** En blandet rækkefølge, der aldrig allerede er rigtig (og aldrig den helt omvendte for 3 elementer). */
 export function shuffled(n, rnd = Math.random) {
   const idx = [...Array(n).keys()];
   for (let tries = 0; tries < 50; tries++) {
@@ -39,7 +39,7 @@ export function shuffled(n, rnd = Math.random) {
   }
   return idx.reverse();
 }
-/** Which positions are right, given the order of original step indexes the learner built. */
+/** Hvilke positioner der er rigtige, ud fra rækkefølgen af de oprindelige trin-indeks eleven har bygget. */
 export function gradeOrder(order) {
   const rows = order.map((step, pos) => step === pos);
   return { rows, right: rows.filter(Boolean).length, all: rows.every(Boolean) };

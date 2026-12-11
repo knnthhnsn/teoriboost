@@ -9,8 +9,8 @@
 
 .turn-stage--pick .turn-canvas-wrap{cursor:crosshair;outline:2px solid rgba(255,214,10,0.4);outline-offset:3px}.turn-point-hint{font-size:14px;color:#1F2328;line-height:1.6}.turn-text-alternative{margin-top:24px;font-size:13px;color:#2B3138}.turn-text-alternative summary{min-height:44px;cursor:pointer}.turn-text-alternative .turn-choices{margin-top:10px}
 
-/* Keep the guided lesson readable beside a landscape scene. Driving controls
-   remain in the separate full-screen driving game. */
+/* Hold den guidede lektion læsbar ved siden af en landskabsscene. Køre-knapperne
+   bliver i det separate fuldskærms-kørespil. */
 #turn-player-host .turn-top,
 #turn-player-host .turn-top>span,
 #turn-player-host .turn-title,

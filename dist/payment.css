@@ -1,8 +1,48 @@
-/* Payment layout only. Palette, type, textures, logo and controls come from the app. */
+/* Kun betalingslayout. Palet, skrift, teksturer, logo og knapper kommer fra appen. */
 html:has(body.payment-page){scroll-padding:24px}
+/* 15. nov. 2026: et roligt betalingsflow. Kornet består, dæk-sporene (dark.css) gælder kun for denne side. */
+html[data-theme="dark"] body.payment-page{background:var(--asphalt),linear-gradient(180deg,var(--bg) 0,#0F1215 100%)!important;background-size:220px 220px,auto!important}
+html[data-theme="light"] body.payment-page{background:var(--grain-soft),var(--page)!important;background-size:200px 200px,auto!important}
+/* Bestillingskort: prisen først, derefter én opgave ad gangen (login, eller boksene og knappen). Omskrevet 15. nov. 2026. */
+.payment-page .payment-layout{grid-template-areas:"intro panel" "more panel";row-gap:28px}
+.payment-page .payment-intro{grid-area:intro}
+.payment-page .payment-layout>.payment-panel{grid-area:panel}
+.payment-page .payment-more{grid-area:more;min-width:0}
+.payment-page .payment-more .payment-benefits{margin-top:0}
+.payment-page :is(.payment-lead,.pay-check span,.pay-lead,.pay-secure){text-wrap:pretty}
+@media(max-width:1000px){.payment-page .payment-more .payment-benefits{border-top:0;padding-top:4px}}
+.pay-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.payment-page .pay-head h2{font-size:22px;line-height:1.2;margin:0}
+.pay-sub{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.pay-price{margin:0;font:800 40px/1 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.pay-discount{margin:12px 0 0;font-size:14px;line-height:1.5}
+.pay-note{margin:24px 0 0;padding-top:22px;border-top:2px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted)}
+.pay-login{display:grid;gap:6px;margin-top:22px;padding-top:22px;border-top:2px solid var(--line)}
+.pay-lead{margin:0 0 10px;font-size:16px;line-height:1.5}
+.payment-page .pay-login .payment-primary{width:100%;margin:0}
+.pay-login-link{justify-self:center;display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.payment-page form[data-payment-form]{margin-top:22px;padding-top:22px;border-top:2px solid var(--line)}
+.pay-buyer{margin:0;font-size:15px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.pay-buyer b{color:var(--ink);font-weight:700}
+.pay-checks{display:grid;gap:16px;margin-top:18px}
+.payment-page .pay-check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5;cursor:pointer;border-radius:10px}
+.payment-page .pay-check input{width:22px;height:22px;margin:1px 0 0;accent-color:#FFD60A;cursor:pointer}
+.pay-optional{color:var(--muted)}
+.payment-page .pay-check.is-invalid input{outline:3px solid #FFD60A;outline-offset:2px}
+.pay-error{display:flex;gap:8px;align-items:flex-start;margin:-6px 0 0 34px;font-size:14px;font-weight:700;line-height:1.4}
+.pay-error svg{flex:0 0 18px;width:18px;height:18px;margin-top:1px;fill:none;stroke:#FFD60A;stroke-width:2.4;stroke-linecap:round}
+html[data-theme="light"] .pay-error svg{stroke:#1F2328}
+.payment-page form[data-payment-form] .payment-primary{width:100%;margin-top:22px}
+.pay-secure{display:flex;gap:7px;align-items:center;justify-content:center;margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.pay-secure svg{flex:0 0 15px;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.payment-page .pay-check a,.payment-page .pay-login-link{text-decoration:underline!important;text-underline-offset:4px}
+@media(min-width:1001px){.payment-page .payment-layout>.payment-panel{position:sticky;top:24px}}
+@media(max-width:1000px){.payment-page .payment-layout{grid-template-areas:"intro" "panel" "more"}}
+@media(max-width:600px){.pay-price{font-size:34px}.payment-page .pay-head h2{font-size:20px}}
 .payment-page{min-height:100svh;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .payment-page .payment-header{position:relative;height:auto;min-height:78px;padding:calc(16px + env(safe-area-inset-top)) max(24px,calc((100vw - 1120px)/2)) 16px;gap:18px}
 .payment-close{font:700 14px var(--font-display);min-height:44px;display:inline-flex;align-items:center;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.payment-header-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
 .payment-layout{max-width:1200px;margin:auto;padding:44px 40px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}
 .payment-intro{min-width:0}
 .payment-hero{display:grid;grid-template-columns:minmax(0,1fr) 164px;gap:16px 14px;align-items:center}
@@ -43,12 +83,15 @@ html[data-theme="dark"] .payment-page .payment-plan.is-on small{color:var(--mute
 .payment-vat{font-size:13px;color:var(--muted);margin-top:9px}
 .payment-form-section{margin-top:24px;padding-top:24px;border-top:2px solid var(--line)}
 .payment-form-section h3{font-size:19px}
-.payment-code{margin-top:20px;font-size:15px}
-.payment-code summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;list-style:none;cursor:pointer}
-.payment-code summary::-webkit-details-marker{display:none}
-.payment-code label{display:block;margin:8px 0}
+/* Rabatkode (22. nov. 2026): altid synlig under prisen, med sin egen titel, før og efter login */
+.payment-code{margin-top:22px;padding-top:20px;border-top:2px solid var(--line);font-size:15px}
+.payment-code-title{display:block;font:700 18px/1.2 var(--font-display);letter-spacing:-.01em}
+.payment-code-lead{margin:6px 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
 .payment-code-row{display:flex;gap:10px;align-items:stretch}
-.payment-code input{min-width:0;width:100%;background:var(--panel);border-color:var(--line-strong)!important;padding:12px;font:16px var(--font-text)}
+.payment-code input{min-width:0;width:100%;min-height:48px;background:var(--panel);border-color:var(--line-strong)!important;border-radius:12px;padding:12px 14px;font:16px var(--font-text);text-transform:uppercase;letter-spacing:.06em}
+.payment-code input::placeholder{text-transform:none;letter-spacing:0}
+.payment-code .payment-message:empty{display:none}
+@media (max-width:359px){.payment-code-row{flex-direction:column}.payment-code .payment-secondary{width:100%}}
 .payment-secondary{min-height:48px;padding:10px 14px;border-radius:12px;font:700 15px var(--font-display);white-space:nowrap}
 .payment-consents{display:grid;gap:17px;margin-top:22px}
 .payment-consents label{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5}
@@ -123,3 +166,55 @@ html[data-theme="dark"] .payment-page .payment-plan.is-on small{color:var(--mute
  .payment-foot{font-size:11px;column-gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.payment-page .payment-primary,.payment-page .payment-plan{transition:none}}
+.withdrawal-page [hidden]{display:none!important}
+.withdrawal-layout{max-width:660px;grid-template-columns:minmax(0,1fr)}
+.withdrawal-lead{margin-top:12px;line-height:1.5}
+.withdrawal-steps{display:grid;gap:12px;margin-top:24px;overflow-wrap:anywhere}
+.withdrawal-steps input{width:100%;min-width:0;min-height:44px;padding:10px 12px;background:var(--panel);border:2px solid var(--line-strong);border-radius:12px;color:var(--ink);font:16px var(--font-text)}
+.withdrawal-steps .payment-primary{margin-top:8px}
+.withdrawal-page main a{text-decoration:underline;text-underline-offset:4px}
+.withdrawal-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;margin:4px 0 8px}
+.withdrawal-details dd{margin:0}
+.withdrawal-details dt{font-weight:700}
+@media(max-width:390px){.withdrawal-details{grid-template-columns:minmax(0,1fr);gap:3px}.withdrawal-details dd+dt{margin-top:7px}}
+
+/* Retning B (24. nov. 2026): kontakt til længden og gul prisbillet, samme som appens prisark */
+.pay-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pay-seg{margin:30px 0 12px;padding:5px;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;max-width:520px}
+.pay-seg-item{position:relative;display:block;cursor:pointer}
+.pay-seg-item input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pay-seg-item span{display:grid;place-items:center;min-height:46px;padding:0 6px;border-radius:999px;color:var(--muted);font:800 16px/1 var(--font-display);white-space:nowrap;transition:color .15s,background-color .15s}
+.pay-seg-item:hover span{color:var(--ink)}
+.pay-seg-item input:checked+span{color:#1F2328;background:linear-gradient(115deg,rgba(255,255,255,.45) 0 18%,rgba(255,255,255,0) 18.2% 100%),#FFD60A;box-shadow:inset 0 -2px 0 rgba(31,35,40,.22)}
+.pay-seg-item input:focus-visible+span{outline:3px solid #FFD60A;outline-offset:2px}
+.pay-seg:disabled{opacity:.6}
+.pay-ticket{position:relative;overflow:hidden;isolation:isolate;max-width:520px;padding:22px 22px 18px;border-radius:22px;color:#1F2328;background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A}
+.pay-ticket p{margin:0;color:#1F2328}
+.pay-ticket-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px}
+.pay-ticket-name{flex:1 1 140px;padding-top:4px;font:800 20px/1.15 var(--font-display)}
+.pay-ticket-price{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.pay-ticket-num{font:400 clamp(56px,9vw,76px)/.85 'Black Ops One',var(--font-display);letter-spacing:.01em}
+.pay-ticket-cur{font:800 20px/1 var(--font-display)}
+.pay-ticket .pay-ticket-save{display:inline-block;margin-top:12px;padding:6px 11px;border-radius:999px;background:#1F2328;color:#FFD60A;font:800 13px/1.2 var(--font-display)}
+.pay-ticket .pay-ticket-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;padding-top:12px;border-top:2px dashed rgba(31,35,40,.32);font:700 14px/1.3 var(--font-display)}
+.pay-ticket .pay-ticket-save{text-wrap:balance}
+
+/* Retning A på betalingssiden (24. nov. 2026): tre billetter side om side */
+.pay-tix{margin:34px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.pay-tik{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:178px;padding:20px 8px 16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-align:center;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.3,.35,1),background-color .2s,border-color .2s,box-shadow .25s}
+.pay-tik:hover{border-color:var(--muted)}
+.pay-tik input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pay-tik-len{font:800 17px/1.1 var(--font-display)}
+.pay-tik-price{display:flex;align-items:baseline;justify-content:center;gap:2px;white-space:nowrap}
+.pay-tik-price b{font:400 clamp(30px,8.6vw,46px)/1 'Black Ops One',var(--font-display);letter-spacing:.01em}
+.pay-tik-price small{font:800 14px/1 var(--font-display)}
+.pay-tik-day{font:700 13px/1.25 var(--font-display);color:var(--muted)}
+.pay-tik.is-on{transform:translateY(-8px);border-color:#FFD60A;color:#1F2328;background:linear-gradient(115deg,rgba(255,255,255,.45) 0 16%,rgba(255,255,255,0) 16.2% 100%),#FFD60A;box-shadow:0 14px 0 -4px rgba(0,0,0,.28),inset 0 -3px 0 rgba(31,35,40,.22)}
+.pay-tik.is-on .pay-tik-day{color:#1F2328}
+.pay-tik:has(input:focus-visible){outline:3px solid #FFD60A;outline-offset:3px}
+.pay-tik-badge{position:absolute;top:-12px;left:50%;translate:-50% 0;white-space:nowrap;padding:5px 9px;border-radius:999px;background:#FEFFED;color:#1F2328;font:800 11px/1 var(--font-display);box-shadow:0 2px 0 rgba(31,35,40,.25)}
+.pay-tik.is-on .pay-tik-badge{background:#1F2328;color:#FFD60A}
+.pay-tix:disabled .pay-tik{opacity:.6;cursor:default}
+.pay-tix-note{margin-top:16px;font-size:14px;line-height:1.5;color:var(--muted);max-width:560px}
+@media (max-width:360px){.pay-tix{gap:6px}.pay-tik{padding:18px 4px 14px;min-height:160px}.pay-tik-len{font-size:15px}.pay-tik-badge{font-size:10px;padding:4px 7px}}
+@media (prefers-reduced-motion:reduce){.pay-tik{transition:none}}

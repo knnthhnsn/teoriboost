@@ -1,7 +1,7 @@
-/* Brand typography from the Figma design manual (file "Design", page "Design manual"), for the whole app. 22 Nov 2026.
-   Loaded last on every page. The app names its fonts several ways (Atkinson, DM, Plex = body; Rubik, Barlow = display), so the
-   faces are redefined under those names: later @font-face rules win for the characters they cover.
-     Brødtekst: Atkinson Hyperlegible Mono · Tal: Black Ops One for every digit · Display/H1 Rubik 800 · H2/H3 Rubik 700 · H4 600 · Knap Rubik 700 */
+/* Brandtypografi fra Figmas designmanual (fil "Design", side "Design manual"), for hele appen. 22. nov. 2026.
+   Indlæses sidst på hver side. Appen navngiver sine skrifter på flere måder (Atkinson, DM, Plex = brødtekst; Rubik, Barlow = display), så
+   skrifterne defineres under de navne igen: senere @font-face-regler vinder for de tegn, de dækker.
+     Brødtekst: Atkinson Hyperlegible Mono · Tal: Black Ops One for alle cifre · Display/H1 Rubik 800 · H2/H3 Rubik 700 · H4 600 · Knap Rubik 700 */
 @font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-mono-latin.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-mono-latin-ext.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:DM;src:url('assets/fonts/atkinson-mono-latin.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -11,11 +11,11 @@
 @font-face{font-family:Atkinson;src:url('assets/fonts/black-ops-one.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0030-0039}
 @font-face{font-family:DM;src:url('assets/fonts/black-ops-one.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0030-0039}
 @font-face{font-family:Plex;src:url('assets/fonts/black-ops-one.woff2') format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0030-0039}
-/* 24 Nov 2026: the digit face must carry the exact weight range of the Rubik and Barlow faces in redesign.css and styles.css (300 900); with another range Chrome never combines them, so Rubik digits stayed Rubik */
+/* 24. nov. 2026: cifferskriften skal have samme vægtinterval som Rubik- og Barlow-skrifterne i redesign.css og styles.css (300 til 900); med et andet interval kombinerer Chrome dem aldrig, så Rubik-cifre blev ved med at være Rubik */
 @font-face{font-family:Rubik;src:url('assets/fonts/black-ops-one.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0030-0039}
 @font-face{font-family:Barlow;src:url('assets/fonts/black-ops-one.woff2') format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0030-0039}
 
-/* headings, as in the manual */
+/* overskrifter, som i manualen */
 h1{font-weight:800!important;letter-spacing:-.02em!important}
 h2{font-weight:800!important;letter-spacing:-.01em!important}
 h3{font-weight:700!important}
@@ -24,8 +24,8 @@ h4{font-weight:600!important}
 button,.btn,[role="button"]{font-weight:700}
 
 
-/* ===== Blink is a light bug: it always glows, breathing softly in and out (never a hard on/off). 22 Nov 2026.
-   Every Blink everywhere: images by file name, the app's approved-cast wrapper (also around its Rive canvas) and Rive slots. ===== */
+/* Blink er en lysfejl: den lyser altid og ånder blødt ind og ud (aldrig et hårdt til/fra). 22. nov. 2026.
+   Alle Blink'er overalt: billeder efter filnavn, appens godkendte cast-indpakning (også om dens Rive-canvas) og Rive-slots. */
 @keyframes tb-blink-glow{
   0%,100%{filter:drop-shadow(0 0 2px rgba(255,214,10,.25)) drop-shadow(0 0 6px rgba(255,190,40,.12))}
   50%{filter:drop-shadow(0 0 9px rgba(255,214,10,.9)) drop-shadow(0 0 24px rgba(255,196,40,.6)) brightness(1.07)}
@@ -35,13 +35,13 @@ img[src*="cast/blink"]:not([data-approved-cast] img),[data-approved-cast="blink"
 @media (prefers-reduced-motion:reduce){
   img[src*="cast/blink"]:not([data-approved-cast] img),[data-approved-cast="blink"],[data-rive="cast:blink"],.q-cast[src*="cast/blink"]{animation:none;filter:drop-shadow(0 0 8px rgba(255,214,10,.7)) drop-shadow(0 0 20px rgba(255,196,40,.35))}
 }
-/* the app's character card already moves Blink (enter, breathe, cheer, wobble): the glow runs alongside */
+/* rollekortet på appen bevæger Blink allerede (komme ind, ånde, juble, vakle): glowet kører med */
 .cast .cast-img[src*="cast/blink"]{animation:cast-in .45s var(--spring) both,var(--idle,idle-breathe) var(--idle-t,3.2s) .5s var(--in-out) infinite,tb-blink-glow 2.8s cubic-bezier(.45,0,.55,1) infinite}
 .cast--wrong .cast-img[src*="cast/blink"]{animation:cast-in .45s var(--spring) both,cast-wobble 1.6s .45s ease-in-out 1,var(--idle,idle-breathe) var(--idle-t,3.2s) 2.1s var(--in-out) infinite,tb-blink-glow 2.8s cubic-bezier(.45,0,.55,1) infinite}
 .cast--correct .cast-img[src*="cast/blink"]{animation:cast-in .45s var(--spring) both,cast-cheer .7s .45s var(--spring) 1,var(--idle,idle-breathe) var(--idle-t,3.2s) 1.2s var(--in-out) infinite,tb-blink-glow 2.8s cubic-bezier(.45,0,.55,1) infinite}
 
-/* ===== Blink's light, v2 (22 Nov 2026: "glow ser ikke lækkert ud"). Not an outline any more: a warm light that swells up
-   behind the shell and fades, while the shell itself brightens a touch. Firefly rhythm: rise, fall, short rest. ===== */
+/* Blinks lys, v2 (22. nov. 2026: "glow ser ikke lækkert ud"). Ikke længere en kontur: et varmt lys der svulmer op
+   bag skallen og toner ud, mens skallen selv lysner en smule. Ildflue-rytme: stiger, falder, kort pause. */
 @keyframes tb-blink-glow{
   0%,100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,214,10,0))}
   28%{filter:brightness(1.09) saturate(1.12) drop-shadow(0 0 26px rgba(255,214,10,.5))}
@@ -50,7 +50,7 @@ img[src*="cast/blink"]:not([data-approved-cast] img),[data-approved-cast="blink"
 }
 @keyframes tb-blink-lit{0%,70%,100%{filter:brightness(1) saturate(1)}28%{filter:brightness(1.09) saturate(1.12)}52%{filter:brightness(1.02)}}
 @keyframes tb-blink-bloom{0%,70%,100%{opacity:.12;scale:.78}28%{opacity:1;scale:1.06}52%{opacity:.45;scale:.92}}
-/* where Blink sits in its own wrapper, the light is a soft round bloom behind the shell */
+/* hvor Blink sidder i sin egen indpakning, er lyset en blød rund glød bag skallen */
 .mate-art:has(> img[src*="cast/blink"]),[data-approved-cast="blink"]{position:relative;isolation:isolate;animation:none}
 .mate-art:has(> img[src*="cast/blink"])::before,[data-approved-cast="blink"]::before{content:"";position:absolute;left:-6%;top:8%;width:86%;height:80%;z-index:-1;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,230,90,1),rgba(255,214,10,.6) 42%,rgba(255,214,10,0) 100%);filter:blur(18px);
@@ -61,8 +61,8 @@ img[src*="cast/blink"]:not([data-approved-cast] img),[data-approved-cast="blink"
   .mate .mate-art img[src*="cast/blink"]{animation:none}
 }
 
-/* ===== Blink's light, v3 (22 Nov 2026: "ikke blødt lys, kun blød motion"). A clear, bright light: the shell switches on
-   like a lamp with a tight, strong glow. Only the timing is soft (eases up, holds, eases down, short rest). ===== */
+/* Blinks lys, v3 (22. nov. 2026: "ikke blødt lys, kun blød bevægelse"). Et klart, lyst lys: skallen tænder som en lampe
+   med en tæt, stærk glød. Kun timingen er blød (toner op, holder, toner ned, kort pause). */
 @keyframes tb-blink-glow{
   0%,70%,100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,214,10,0)) drop-shadow(0 0 0 rgba(255,214,10,0))}
   24%,40%{filter:brightness(1.22) saturate(1.18) drop-shadow(0 0 2px rgba(255,214,10,1)) drop-shadow(0 0 9px rgba(255,200,0,.85))}
@@ -75,7 +75,7 @@ img[src*="cast/blink"]:not([data-approved-cast] img),[data-approved-cast="blink"
 /* no diffuse bloom */
 .mate-art:has(> img[src*="cast/blink"])::before,[data-approved-cast="blink"]::before{content:none}
 [data-approved-cast="blink"]{animation:tb-blink-glow 3.2s cubic-bezier(.45,0,.55,1) infinite}
-/* the front-page card: the shell itself lights up, clipped to Blink's own shape */
+/* forsidekortet: selve skallen lyser op, klippet til Blinks egen form */
 .mate-art:has(> img[src*="cast/blink"])::after{content:"";position:absolute;inset:0;pointer-events:none;
   -webkit-mask:url('assets/cast/blink.webp') center/contain no-repeat;mask:url('assets/cast/blink.webp') center/contain no-repeat;
   background:radial-gradient(44% 38% at 38% 56%,rgba(255,255,235,1),rgba(255,240,120,.85) 52%,rgba(255,214,10,0) 82%);mix-blend-mode:overlay;

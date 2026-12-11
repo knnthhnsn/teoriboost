@@ -5,52 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFD60A">
   <script>(function(){var d=false;try{var p=localStorage.getItem('teoriboost.theme')||'dark';d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){d=true}document.documentElement.dataset.theme=d?'dark':'light';if(d)document.querySelector('meta[name="theme-color"]').setAttribute('content','#0F1215');})();</script>
-  <meta name="description" content="Træn dansk køreteori i korte øvelser. Lær af dine fejl, husk reglerne og øv prøveformatet.">
+  <meta name="description" content="Træn dansk køreteori i korte lektioner. Forstå dine fejl, husk reglerne og øv prøveformatet.">
   <title>TeoriBoost: øv teorien til kørekortet</title>
-    <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="judge.css">
-  <link rel="preload" href="assets/fonts/heading-bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="lessons.css">
-<link rel="stylesheet" href="garage.css">
-<link rel="stylesheet" href="voice.css">
-<link rel="stylesheet" href="art.css">
-<link rel="stylesheet" href="illustration-layout.css">
-<link rel="stylesheet" href="exam-visual.css">
-<link rel="stylesheet" href="journey.css">
-<link rel="stylesheet" href="journey-player.css">
-<link rel="stylesheet" href="experience.css">
-<link rel="stylesheet" href="turn-lesson.css">
-<link rel="stylesheet" href="redesign.css">
-<link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="start.css">
-<link rel="stylesheet" href="screens.css">
-<link rel="stylesheet" href="play.css">
-<link rel="stylesheet" href="chat.css">
-<link rel="stylesheet" href="save-progress.css">
-<link rel="stylesheet" href="order.css">
-<link rel="stylesheet" href="mirror-hero.css">
-<link rel="stylesheet" href="games.css">
-<link rel="stylesheet" href="road-cast-motion.css">
-<link rel="stylesheet" href="team.css">
-<link rel="stylesheet" href="dark-gen.css">
-<link rel="stylesheet" href="dark.css">
-<link rel="stylesheet" href="light.css">
-<link rel="preload" href="assets/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="brand-markers.css">
-<link rel="stylesheet" href="scrollbars.css">
-<link rel="stylesheet" href="design-fixes.css">
-<link rel="stylesheet" href="tour.css">
-<link rel="stylesheet" href="texture.css">
+<link rel="preload" href="assets/road/skid.webp" as="image">
+<script>(function(){try{var h=location.hash,s=localStorage,i=JSON.parse(s.getItem('teoriboost.intro.v1')||'{}');if((!h||h==='#home'||h==='#start')&&!i.done&&!s.getItem('natkoersel.learning.v1')&&!s.getItem('natkoersel.learning.v1.protected-v1'))document.documentElement.classList.add('tb-first');}catch(e){}})();</script><style>html:not(.tb-first) #view>[data-prerender]{display:none}</style>
+<!-- css-bundle: styles.css judge.css lessons.css garage.css voice.css art.css illustration-layout.css exam-visual.css journey.css journey-player.css experience.css turn-lesson.css redesign.css motion.css start.css screens.css play.css chat.css save-progress.css order.css mirror-hero.css games.css road-cast-motion.css team.css dark-gen.css dark.css light.css brand-markers.css scrollbars.css design-fixes.css tour.css texture.css brand-type.css paywall.css referral.css practice.css ux-fixes.css motion-20.css mobile-fixes.css readiness.css lesson-summary.css games-brand.css -->
+<link rel="stylesheet" href="app.bundle.css">
 
-<!-- start modules, fetched together instead of one import level at a time (list: app.js static imports) -->
-<link rel="modulepreload" href="practice.js"><link rel="modulepreload" href="ui-stripes.js"><link rel="modulepreload" href="paywall.js"><link rel="modulepreload" href="rive-fx.js"><link rel="modulepreload" href="haptics.js"><link rel="modulepreload" href="account.js"><link rel="modulepreload" href="save-progress.js"><link rel="modulepreload" href="firebase-config.js"><link rel="modulepreload" href="cloud-merge.js"><link rel="modulepreload" href="theme.js"><link rel="modulepreload" href="order.js"><link rel="modulepreload" href="ui-icons.js"><link rel="modulepreload" href="content.js"><link rel="modulepreload" href="core.js"><link rel="modulepreload" href="lessons.js"><link rel="modulepreload" href="lesson-view.js"><link rel="modulepreload" href="garage.js"><link rel="modulepreload" href="initial-load.js"><link rel="modulepreload" href="first-screen.js"><link rel="modulepreload" href="voice-cues.js"><link rel="modulepreload" href="approved-cast.js"><link rel="modulepreload" href="cast.js"><link rel="modulepreload" href="mybil.js"><link rel="modulepreload" href="motion.js"><link rel="modulepreload" href="screens.js"><link rel="modulepreload" href="start.js"><link rel="modulepreload" href="journey-core.js"><link rel="modulepreload" href="journey-profile.js"><link rel="modulepreload" href="profile-store.js"><link rel="modulepreload" href="question-rotation.js"><link rel="modulepreload" href="journey-view.js"><link rel="modulepreload" href="experience.js"><link rel="modulepreload" href="journey-road.js"><link rel="modulepreload" href="road-cast-motion.js"><link rel="modulepreload" href="team.js"><link rel="modulepreload" href="voice-texts.js"><link rel="modulepreload" href="sequences.js"><link rel="modulepreload" href="mirror-hero.js"><link rel="modulepreload" href="entitlements.js"><link rel="modulepreload" href="referral.js"><link rel="modulepreload" href="garage-content.js"><link rel="modulepreload" href="art.js"><link rel="modulepreload" href="mybil-catalog.js"><link rel="modulepreload" href="account-card.js"><link rel="modulepreload" href="turn-learning.js">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link rel="preload" href="assets/fonts/heading-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- start moduler, hentes samlet i stedet for ét importniveau ad gangen (liste: app.js' statiske imports) -->
+
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="referrer" content="no-referrer"><!-- TEORIBOOST PRIVACY: approved cookie-free pageview counter --><script defer src="/assets/vercel-analytics.js" data-surface="app"></script><script defer data-disable-auto-track="1" src="/_vercel/insights/script.js"></script><!-- /TEORIBOOST PRIVACY --><link rel="stylesheet" href="brand-type.css"></head>
+<meta name="referrer" content="no-referrer"><!-- TEORIBOOST PRIVACY: approved cookie-free pageview counter --><script defer src="/assets/vercel-analytics.js" data-surface="app"></script><script defer data-disable-auto-track="1" src="/_vercel/insights/script.js"></script><!-- /TEORIBOOST PRIVACY --></head>
 <body>
+<script>if(document.documentElement.classList.contains('tb-first'))document.body.classList.add('start-mode')</script>
   <a class="skip-link" href="#main">Spring til indhold</a>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="TeoriBoost, hjem"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M9.8 46.8h6.8l16-29.6h-6.8zM20.6 46.8h6.8l16-29.6h-6.8zM31.4 46.8h6.8l16-29.6h-6.8z"/></svg></span><span>TeoriBoost<span class="brand-dot" aria-hidden="true">.</span></span></a>
@@ -63,20 +99,38 @@
       <nav aria-label="Hovednavigation" id="desktop-nav"></nav>
       <div class="sidebar-bottom"><div class="small-license"><span class="mono">DIT FØRERKORT</span><span class="license-symbol">B</span><strong>Det begynder<br>med et godt blik.</strong></div><a class="nav-item nav-item--profile" href="#profil" data-tab="profil" aria-label="Din profil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-label">Din profil</span></a><button class="source-link" id="sources-btn" hidden>Kilder og faglig status</button></div>
     </aside>
-    <main id="main" tabindex="-1"><section id="voice-panel" hidden></section><audio id="voice-audio" preload="none" hidden></audio><div id="view"></div></main>
+    <main id="main" tabindex="-1"><section id="voice-panel" hidden></section><audio id="voice-audio" preload="none" hidden></audio><div id="view"><section class="start-hero" aria-labelledby="start-title" data-prerender="">
+    <header class="start-top"><a class="brand start-brand" href="#home" data-start-skip="" aria-label="TeoriBoost, spring introen over"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M9.8 46.8h6.8l16-29.6h-6.8zM20.6 46.8h6.8l16-29.6h-6.8zM31.4 46.8h6.8l16-29.6h-6.8z"></path></svg></span><span>TeoriBoost</span></a>
+      <a class="start-skip" href="#home" data-start-skip="">Spring over</a></header>
+    
+    <div class="start-show">
+      <div class="gu" data-glowup="smallcar,bigcar,racecar" data-loop="1" role="img" aria-label="Lille bil bliver til Lille drømmebil, del for del" data-active="smallcar">
+    <svg class="gu-scene" viewBox="0 0 400 400" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <rect class="sc-open" x="46" y="34" width="308" height="250" rx="22"></rect>
+      <path class="sc-door" d="M46 56a22 22 0 0 1 22-22h264a22 22 0 0 1 22 22v62H46Z"></path>
+      <path class="sc-slat" d="M46 74h308M46 94h308"></path>
+      <path class="sc-road" d="M176 246h48l176 154H0Z"></path>
+      <g class="sc-dashes"><path d="M197 258h6l2 16h-10Z"></path><path d="M194 292h12l4 30h-20Z"></path><path d="M188 348h24l7 52h-38Z"></path></g>
+    </svg>
+    <span class="gu-rays" aria-hidden="true"></span><span class="gu-ring" aria-hidden="true"></span>
+    <div class="gu-stage" aria-hidden="true" data-rive="hero:smallcar" data-rive-on="on"></div>
+    
+  </div>
+      <div class="start-cast" aria-hidden="true"><span class="sc sc--kegle"><figure class="cast cast--sm" data-cast="kegle"><span class="cast-art" data-approved-cast="kegle" data-approved-state="idle"><img class="cast-img" src="assets/approved-cast/kegle.webp" width="512" height="512" alt="" decoding="async" fetchpriority="high" style="visibility: hidden;"></span></figure></span></div>
+    </div>
+    <div class="start-copy">
+      <span class="start-kicker">Teori til kørekortet</span><h1 id="start-title" class="start-title"><span class="kl"><span class="kw " style="--w:0">Bestå</span> <span class="kw " style="--w:1">teoriprøven</span></span><span class="kl"><span class="kw kw-b" style="--w:0">med</span> <span class="kw kw-b" style="--w:1">et</span> <span class="kw kw-smile" style="--w:4">smil.<svg viewBox="0 0 120 24" aria-hidden="true"><path d="M4 14 C 30 26, 80 26, 116 8"></path></svg></span></span></h1>
+      <p class="start-lead">Fem minutter om dagen er nok. Undervejs bygger du din egen bil op.</p>
+      <p class="start-trust">Reglerne følger Færdselsstyrelsens undervisningsplan for kategori B.</p>
+      <div class="start-ticker" aria-hidden="true"><div><span>Vigepligt</span><span>Rundkørsel</span><span>Hastighed</span><span>Mørkekørsel</span><span>Overhaling</span><span>Motorvej</span><span>Glat føre</span><span>Skilte</span><span>Bremselængde</span><span>Cyklister</span><span>Parkering</span><span>Lys</span><span>Alkohol</span><span>Vejafmærkning</span><span>Vigepligt</span><span>Rundkørsel</span><span>Hastighed</span><span>Mørkekørsel</span><span>Overhaling</span><span>Motorvej</span><span>Glat føre</span><span>Skilte</span><span>Bremselængde</span><span>Cyklister</span><span>Parkering</span><span>Lys</span><span>Alkohol</span><span>Vejafmærkning</span></div></div>
+      <div class="start-actions"><span class="cta-rive" data-rive="cta" data-rive-on="on"><a class="start-cta rive-keep" href="#start:1" data-start-go="" data-yellow="" data-tone="yellow" data-grain="cel">Kom i gang</a></span></div>
+    </div>
+  </section></div></main>
   </div>
   <nav class="mobile-nav" aria-label="Mobilnavigation" id="mobile-nav"></nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
-  <!-- BILLING HOOK: styles are scoped to the premium sheet and settings section. -->
-  <link rel="stylesheet" href="paywall.css">
-  <link rel="stylesheet" href="referral.css">
-<link rel="stylesheet" href="practice.css">
-<link rel="stylesheet" href="ux-fixes.css">
-<link rel="stylesheet" href="motion-20.css">
-<link rel="stylesheet" href="mobile-fixes.css">
-<link rel="stylesheet" href="readiness.css">
-<link rel="stylesheet" href="lesson-summary.css">
-  <script type="module" src="app.js"></script>
+  <!-- BILLING HOOK: stilene er afgrænset til premium-arket og indstillingssektionen. -->
+  <script>(function(){function go(){var s=document.createElement('script');s.type='module';s.src='app.bundle.js';document.body.appendChild(s);}if(document.documentElement.classList.contains('tb-first')){var d=false,f=function(){if(d)return;d=true;setTimeout(go,0);};try{new PerformanceObserver(function(l){if(l.getEntries().some(function(e){return e.element&&e.element.closest('[data-prerender]');}))f();}).observe({type:'largest-contentful-paint',buffered:true});}catch(e){f();}setTimeout(f,3000);}else go();})();</script>
 </body>
 </html>

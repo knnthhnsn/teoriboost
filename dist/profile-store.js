@@ -8,7 +8,7 @@ function validSnapshot(raw){
   }catch{return null;}
 }
 
-/** Old app builds know only legacyKey; they cannot delete protectedKey on pagehide. */
+/** Gamle appbygninger kender kun legacyKey; de kan ikke slette protectedKey ved pagehide. */
 export function readProtectedProfile(storage,{legacyKey,protectedKey,merge}){
   const legacy=validSnapshot(storage.getItem(legacyKey));
   const protectedProfile=validSnapshot(storage.getItem(protectedKey));
@@ -18,7 +18,7 @@ export function readProtectedProfile(storage,{legacyKey,protectedKey,merge}){
 
 export function writeProtectedProfile(storage,state,{legacyKey,protectedKey}){
   const serialized=JSON.stringify(state);
-  // Do not overwrite the compatibility copy unless the protected write succeeds.
+  // Overskriv ikke kompatibilitetskopien, medmindre den beskyttede skrivning lykkes.
   storage.setItem(protectedKey,serialized);
   storage.setItem(legacyKey,serialized);
 }

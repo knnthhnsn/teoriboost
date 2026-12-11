@@ -1,5 +1,5 @@
 import {attachCylindricalBillboard} from './cylindrical-billboard.js';
-// Approved CSE cyclist cut-out. Plane origin is at ground level; callers own the shadow.
+// Godkendt CSE-cyklistudklip. Planens origo er på jordhøjde; kaldere ejer skyggen.
 export function loadApprovedCyclist(THREE,{height=1.7}={}) {
   return new Promise((resolve,reject)=>new THREE.TextureLoader().load(new URL('./assets/people-cse/a_cyclist.png',import.meta.url).href,texture=>{
     texture.encoding=THREE.sRGBEncoding;

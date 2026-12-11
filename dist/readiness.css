@@ -1,4 +1,4 @@
-/* "Er du klar?" on the Prøve tab. Tokens only (redesign.css light, dark.css dark); status is always shape + word, never colour alone. */
+/* "Er du klar?" på fanen Prøve. Kun tokens (redesign.css lys, dark.css mørk); status er altid form og ord, aldrig kun farve. */
 .rd{display:grid;gap:12px;margin:22px 0 18px}
 .rd>.list-label{margin:0}
 .rd-talk{margin:0}

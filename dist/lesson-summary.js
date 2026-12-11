@@ -1,5 +1,5 @@
-// Lesson summary (end of a lesson) and the "Hvorfor er det rigtigt?" control (after any answer).
-// Client side only: it reads the finished journey session and the question's own explanation.
+// Lektionsopsummering (slutningen af en lektion) og kontrollen "Hvorfor er det rigtigt?" (efter ethvert svar).
+// Kun klientsiden: den læser den afsluttede sessions data og spørgsmålets egen forklaring.
 import { renderCast } from './cast.js';
 import { QUESTIONS, SOURCES } from './content.js';
 
@@ -11,12 +11,12 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12
 const RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 
 /**
- * "Hvorfor er det rigtigt?": opens the explanation the question already has.
- * Without one it falls back to the existing Spørg Sneglen chat, with the question prefilled (app.js reads data-chat-*).
- * @param question  a question object (statements may be reordered by the caller)
- * @param answers   the learner's four answers as booleans, in the order of question.statements
- * @param label     summary text; the wording follows the verdict
- * @param ask       false when the caller already shows its own Spørg Sneglen link (ignored when there is no explanation)
+ * "Hvorfor er det rigtigt?": åbner den forklaring, spørgsmålet allerede har.
+ * Uden en falder den tilbage til den eksisterende Spørg Sneglen-chat, med spørgsmålet udfyldt på forhånd (app.js læser data-chat-*).
+ * @param question  et spørgsmålsobjekt (udsagn kan omordnes af kalderen)
+ * @param answers   elevens fire svar som booleans, i samme rækkefølge som question.statements
+ * @param label     opsummeringstekst; formuleringen følger dommen
+ * @param ask       false, når kalderen allerede viser sit eget Spørg Sneglen-link (ignoreres, når der ikke er nogen forklaring)
  */
 export function renderWhy(question, { answers = [], focus = null, label = 'Hvorfor er det rigtigt?', open = false, ask: withAsk = true } = {}) {
   if (!question) return '';
@@ -31,7 +31,7 @@ export function renderWhy(question, { answers = [], focus = null, label = 'Hvorf
 const questionById = id => QUESTIONS.find(q => q.id === id);
 const rightCount = (answers, statements) => statements.filter((s, i) => answers?.[i] === s.correct).length;
 
-/** What the learner got right and wrong on the first try, from the finished session only. */
+/** Hvad eleven fik rigtigt og forkert ved første forsøg, udelukkende fra den afsluttede session. */
 export function summariseSession(session) {
   const out = { rows: [], repeat: [], recall: session?.recall?.selfCheck || null };
   const apply = session?.apply?.attempts?.[0];
@@ -44,7 +44,7 @@ export function summariseSession(session) {
   const checkQ = questionById(session?.checkpoint?.questionId);
   const order = session?.checkpoint?.order;
   if (check && checkQ && Array.isArray(order)) {
-    // answers were given in the shown (shuffled) order; map them back to the question's own order
+    // svar blev givet i den viste (blandede) rækkefølge; de mappes tilbage til spørgsmålets egen rækkefølge
     const own = [null, null, null, null];
     order.forEach((original, shown) => { own[original] = check.answers[shown]; });
     out.rows.push({ label: 'Ny situation', right: rightCount(own, checkQ.statements), of: 4 });
@@ -64,19 +64,19 @@ function line(sum) {
   return `${n === 1 ? 'Ét udsagn' : `${n} udsagn`} skal du have med dig. De kommer tilbage som gentagelse om lidt.`;
 }
 
-/** The block shown on the "Lektion klaret" screen. Returns '' when the session has nothing to summarise. */
+/** Blokken, der vises på skærmen "Lektion klaret". Returnerer '' når sessionen intet har at opsummere. */
 export function renderLessonSummary({ session, section }) {
   const sum = summariseSession(session);
   if (!sum.rows.length) return '';
   const rows = sum.rows.map(r => `<li class="ls-row ${r.right === r.of ? 'is-all' : 'is-part'}"><span class="ls-mark">${r.right === r.of ? TICK : RING}</span><span><b>${esc(r.label)}</b> ${r.right} af ${r.of} udsagn rigtige i første forsøg</span></li>`).join('')
-    + (sum.recall ? `<li class="ls-row ${sum.recall === 'remembered' ? 'is-all' : 'is-part'}"><span class="ls-mark">${sum.recall === 'remembered' ? TICK : RING}</span><span><b>Med egne ord</b> ${sum.recall === 'remembered' ? 'Du fik det vigtigste med' : 'Du vil øve den igen senere'}</span></li>` : '');
+    + (sum.recall ? `<li class="ls-row ${sum.recall === 'remembered' ? 'is-all' : 'is-part'}"><span class="ls-mark">${sum.recall === 'remembered' ? TICK : RING}</span><span><b>Huskede reglen</b> ${sum.recall === 'remembered' ? 'Du vidste det' : 'Du vil øve den igen senere'}</span></li>` : '');
   const repeat = sum.repeat.length
     ? `<h4 class="ls-sub">Det skal du øve igen</h4><ol class="ls-repeat">${sum.repeat.map(r => `<li><p class="ls-statement">${esc(r.statement.text)}</p><small>Du svarede ${r.given ? 'JA' : 'NEJ'}. Rigtigt er ${r.statement.correct ? 'JA' : 'NEJ'}.</small>${renderWhy(r.question, { answers: r.answers, focus: r.index, label: 'Hvorfor?' })}</li>`).join('')}</ol><a class="ls-cards" href="#lesson:${esc(section.id)}">Se de tre kort igen</a>`
     : '<p class="ls-none">Ingen udsagn at øve igen.</p>';
   return `<section class="ls" aria-labelledby="ls-title"><h3 class="ls-title" id="ls-title">Sådan gik det</h3><ul class="ls-rows">${rows}</ul>${repeat}<div class="ls-talk">${renderCast('sneglen', { size: 'sm' })}<p class="talk-bubble"><span class="cast-name">Sneglen</span>${esc(line(sum))}</p></div></section>`;
 }
 
-/** The tray shows answers in the shown order; the chat prefill wants the question's own order. */
+/** Svarbakken viser svar i den viste rækkefølge; chat-udfyldningen vil have spørgsmålets egen rækkefølge. */
 export function toOwnOrder(answers = [], order = null) {
   if (!Array.isArray(order) || order.length !== 4) return answers;
   const own = [null, null, null, null];

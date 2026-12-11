@@ -1,4 +1,4 @@
-// Premium is read from the authenticated server, never from progress or browser storage.
+// Premium læses fra den godkendte server, aldrig fra fremskridt eller browserens lager.
 export const EMPTY_ENTITLEMENT = Object.freeze({ premium: false, expiresAt: null, grants: [] });
 
 export function gatesEnabled(config) {
@@ -92,7 +92,7 @@ export function createEntitlementClient({ account, fetcher = globalThis.fetch, n
     redeem: code => request('/api/promo', { code: String(code || '').trim() }),
     restore: () => request('/api/billing/restore', {}),
     checkout: (planId, consent) => request('/api/billing/checkout', { planId, ...consent }),
-    // BILLING HOOK: only session IDs travel through this page; secrets stay in memory.
+    // BILLING HOOK: kun session-ID'er går gennem denne side; hemmeligheder holdes i hukommelsen.
     resume: sessionId => request('/api/billing/resume', { sessionId }),
     cancel: sessionId => request('/api/billing/cancel', { sessionId }),
     referralProfile: () => request('/api/referral/profile'),
@@ -105,8 +105,8 @@ export function copenhagenDay(time = Date.now()) {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(time));
 }
 
-// Anonymous practice is a device quota, not a fraud-resistant server limit.
-// No premium flag or promotional code is ever stored here.
+// Anonym øvning er en kvote pr. enhed, ikke en svindelsikker grænse på serveren.
+// Der gemmes aldrig et premium-flag eller en kampagnekode her.
 export function createPracticeQuota({ storage = globalThis.localStorage, now = () => Date.now(), owner = () => 'device' } = {}) {
   const memory = new Map();
   const key = () => 'teoriboost.practiceQuota.v1.' + owner();
@@ -129,8 +129,8 @@ export function createPracticeQuota({ storage = globalThis.localStorage, now = (
   };
 }
 
-// The free full practice exams (config.free.fullExams), counted per owner for good, not per day.
-// Like the practice quota this is a device convenience, not a fraud-resistant limit: the questions ship to the browser anyway.
+// De gratis fulde prøveeksamener (config.free.fullExams) tælles pr. ejer for altid, ikke pr. dag.
+// Ligesom øvningskvoten er dette en bekvemmelighed for enheden, ikke en svindelsikker grænse: spørgsmålene sendes alligevel til browseren.
 export function createExamQuota({ storage = globalThis.localStorage, owner = () => 'device' } = {}) {
   const memory = new Map();
   const key = () => 'teoriboost.freeExams.v1.' + owner();
@@ -142,7 +142,7 @@ export function createExamQuota({ storage = globalThis.localStorage, owner = () 
   }
   return {
     used: () => read().length,
-    // An exam already counted may always be resumed and its result opened.
+    // En eksamen, der allerede er talt med, kan altid genoptages, og dens resultat kan åbnes.
     allows(limit, id = '') { const ids = read(); return (!!id && ids.includes(id)) || ids.length < limit; },
     record(id) {
       const ids = read();

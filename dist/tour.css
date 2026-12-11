@@ -1,12 +1,12 @@
-/* Sneglen's tour (tour.js). Brand colours only: #FFD60A #1F2328 #2B3138 #3A434C #5F656D #C2CCD6 #FEFFED */
+/* Sneglens tur (tour.js). Kun brandfarver: #FFD60A #1F2328 #2B3138 #3A434C #5F656D #C2CCD6 #FEFFED */
 .tour{position:fixed;inset:0;z-index:9000;opacity:0;transition:opacity .25s ease;touch-action:pan-y}
 .tour.is-on{opacity:1}.tour.is-out{opacity:0;pointer-events:none}
 body.tour-open{overflow:hidden}
-/* a login or payment sheet must never flash up under the tour; tour.js skips that step instead */
+/* et login- eller betalingsvindue må aldrig blinke frem under turen; tour.js springer i stedet det trin over */
 body.tour-open dialog:not(#modal){visibility:hidden}
 body.tour-open dialog:not(#modal)::backdrop{background:transparent}
 
-/* The dimmed screen with one cut-out. It glides to the next target. */
+/* Det formørkede skærmbillede med ét hul. Det glider over til næste mål. */
 .tour__spot{position:fixed;box-sizing:border-box;top:50%;left:50%;width:0;height:0;border:3px solid #FFD60A;border-radius:20px;pointer-events:none;
   box-shadow:0 0 0 100vmax rgba(31,35,40,.86),0 0 0 7px rgba(255,214,10,.28),0 0 26px 6px rgba(255,214,10,.3);
   transition:top .6s var(--tour-ease),left .6s var(--tour-ease),width .6s var(--tour-ease),height .6s var(--tour-ease),border-radius .6s var(--tour-ease)}
@@ -14,7 +14,7 @@ body.tour-open dialog:not(#modal)::backdrop{background:transparent}
 .tour__spot.is-empty{border-color:transparent;box-shadow:0 0 0 100vmax rgba(31,35,40,.86)}
 .tour.is-loading .tour__spot{border-color:transparent;box-shadow:0 0 0 100vmax rgba(31,35,40,.86)}
 
-/* Sneglen and the speech bubble move as one. */
+/* Sneglen og taleboblen bevæger sig som én. */
 .tour__card{position:fixed;left:0;top:0;width:min(420px,calc(100vw - 24px));display:flex;align-items:flex-end;z-index:2;
   transform:translate3d(var(--x,12px),var(--y,12px),0);transition:transform .6s var(--tour-ease);will-change:transform}
 .tour.is-still .tour__card,.tour.is-still .tour__spot{transition:none}
@@ -26,7 +26,7 @@ body.tour-open dialog:not(#modal)::backdrop{background:transparent}
 
 .tour__bubble{position:relative;flex:1;min-width:0;box-sizing:border-box;padding:14px 14px 10px;border-radius:20px 20px 20px 8px;background:#FEFFED var(--tex-fine,none);background-size:140px 140px;color:#1F2328;
   box-shadow:0 0 0 3px #1F2328,0 16px 36px rgba(31,35,40,.45)}
-/* the tail points at the ring */
+/* halen peger på ringen */
 .tour__bubble::after{content:"";position:absolute;left:calc(var(--tail,50%) - 84px + 12px - 9px);width:18px;height:18px;background:#FEFFED;box-shadow:3px 3px 0 0 #1F2328;border-radius:0 0 4px 0;transform:rotate(45deg)}
 .tour__card[data-side="above"] .tour__bubble::after{bottom:-9px}
 .tour__card[data-side="below"] .tour__bubble::after{top:-9px;box-shadow:-3px -3px 0 0 #1F2328;border-radius:4px 0 0 0}
@@ -53,6 +53,6 @@ body.tour-open dialog:not(#modal)::backdrop{background:transparent}
 
 @keyframes tour-hop{0%{transform:translateY(18px) rotate(-8deg) scale(.8)}60%{transform:translateY(-8px) rotate(3deg)}100%{transform:none}}
 @keyframes tour-pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
-/* reduced motion: the device setting and the app's own "Bevægelse og animationer" switch */
+/* reduceret bevægelse: enhedens indstilling og appens egen kontakt "Bevægelse og animationer" */
 @media (prefers-reduced-motion:reduce){.tour,.tour *,.tour__spot{animation:none!important;transition:none!important}}
 body.no-motion .tour,body.no-motion .tour *{animation:none!important;transition:none!important}

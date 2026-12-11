@@ -1,4 +1,4 @@
-// Pure learning-journey state. This module deliberately owns no storage and awards no XP.
+// Ren tilstand for lærings-rejsen. Modulet ejer bevidst ingen lagring og giver ingen XP.
 export const JOURNEY_VERSION = 1;
 
 const COPENHAGEN = 'Europe/Copenhagen';
@@ -111,8 +111,8 @@ export function restoreJourney(raw, { sectionIds } = {}) {
     const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
     if (!parsed || typeof parsed !== 'object') return emptyJourney();
 
-    // Early prototypes used `completions`; accepting it keeps reloads safe without
-    // trusting any cached counters or streaks from that shape.
+    // Tidlige prototyper brugte `completions`; at acceptere det holder genindlæsninger sikre uden at
+    // stole på cachede tællere eller dagsrækker fra den form.
     const values = Array.isArray(parsed.events)
       ? parsed.events
       : Array.isArray(parsed.completions) ? parsed.completions : [];
@@ -131,8 +131,8 @@ export function mergeJourney(left, right, { sectionIds } = {}) {
   const b = restoreJourney(right, { sectionIds });
   return {
     version: JOURNEY_VERSION,
-    // A goal increase is preserved across stale tabs. Decreasing it should use
-    // setDailyGoal on the freshly merged state.
+    // En forhøjelse af målet bevares på tværs af forældede faner. En nedsættelse bør bruge
+    // setDailyGoal på den nyligt sammenflettede tilstand.
     dailyGoal: Math.max(a.dailyGoal, b.dailyGoal),
     events: sanitizeEvents([...a.events, ...b.events], normalizeSectionIds(sectionIds))
   };
@@ -317,8 +317,8 @@ function recordMastery(record, now, journeyEvents = []) {
     && record?.lastCorrect === false
     && Number(record?.attempts) > 0;
   const recordDueAt = finiteTime(record?.due) ? record.due : null;
-  // A repaired error deserves another retrieval, but an immediate retry is not
-  // delayed recall. The transparent initial schedule is therefore 20 minutes.
+  // En rettet fejl fortjener endnu et genkald, men et øjeblikkeligt nyt forsøg er ikke
+  // et forsinket genkald. Den åbne startplan er derfor 20 minutter.
   const dueAt = journeyRepair
     ? latestJourneyEvent.completedAt + REVIEW_DELAY_MS
     : recordDueAt;

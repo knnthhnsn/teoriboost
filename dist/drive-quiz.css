@@ -1,6 +1,6 @@
-/* Practice question after a fault in the driving lesson. Green and red mean right and wrong only.
-   The lesson is always played sideways, so question and answers sit next to each other.
-   The selectors are this specific because cockpit.css forces every card into one column. */
+/* Øvelsesspørgsmål efter en fejl i kørselslektionen. Grøn og rød betyder kun rigtigt og forkert.
+   Lektionen spilles altid liggende, så spørgsmål og svar står ved siden af hinanden.
+   Vælgerne er så specifikke, fordi cockpit.css tvinger hvert kort i én kolonne. */
 #quiz.veil--card { place-items: center; }
 .veil .card.card--quiz { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px !important; align-items: start; width: min(900px, 100%); padding: 16px 18px !important; }
 .quiz-side, .quiz-main { display: grid; gap: 8px; min-width: 0; align-content: start; }
@@ -28,7 +28,7 @@
 .quiz-feedback.is-right .quiz-mark { color: #2F6F00; }
 .quiz-feedback.is-wrong .quiz-mark { color: #D42F2F; }
 .quiz-feedback p { margin: 3px 0 0; font-size: 13px; line-height: 1.34; color: #3A434C; }
-/* The button stays in the flow and never floats over the answers. */
+/* Knappen bliver i flowet og svæver aldrig over svarene. */
 .veil .card.card--quiz .go { position: static; box-shadow: 0 3px 0 #C9A200; min-height: 46px; font-size: 18px !important; }
 .veil .card.card--quiz .go[disabled] { background: #E3E5E8 !important; color: #525C65 !important; border: 1px solid #C2CCD6; box-shadow: none; cursor: not-allowed; opacity: 1; }
 @media (max-height: 460px) {

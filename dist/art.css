@@ -1,4 +1,4 @@
-/* Optional native-transparent cutouts. The base app owns layout and colour tokens. */
+/* Valgfrie cutouts med native gennemsigtighed. Basisappen ejer layout og farvetokens. */
 .art-asset {
   display: block;
   max-width: 100%;
@@ -16,12 +16,12 @@
 .art-asset--result { max-width: 190px; margin-inline: auto; }
 .art-asset--reaction { max-width: 80px; margin-inline: auto; }
 
-/* One short entrance, then a small hover acknowledgement where a parent permits it. */
+/* Én kort indgang, derefter en lille hover-reaktion hvor en forælder tillader det. */
 .art-asset:not(.art-asset--humor-only) { animation: art-enter .32s ease-out both; }
 .art-scene:hover .art-asset { animation: art-nod .22s ease-out both; }
 .art-asset--humor-only { animation: art-bounce-in .34s ease-out both; }
 
-/* Calm hides optional joke cutouts and freezes the remaining art. */
+/* Calm skjuler valgfrie joke-cutouts og fryser resten af illustrationerne. */
 .calm .art-asset--humor-only { display: none; }
 .calm .art-asset:not(.art-asset--humor-only),
 .no-motion .art-asset { animation: none !important; }

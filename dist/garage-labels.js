@@ -1,13 +1,13 @@
-// Garage 3D view: a hotspot's name pill must stay inside the card and never cover another hotspot.
-// garage-3d.js moves the dots every frame and only picks "left" or "right" of the dot. This reads the real
-// boxes after that and picks the side (right, left, below, above) where the pill fits.
-const MARGIN = 8;      // minimum distance from the card edge
-const GAP = 26;        // dot centre to pill edge (dot radius 19 + breathing room)
+// Garage 3D-visning: et hotspots navnepille skal blive inden for kortet og aldrig dække et andet hotspot.
+// garage-3d.js flytter prikkerne hver frame og vælger kun "venstre" eller "højre" for prikken. Denne læser de rigtige
+// felter efter det og vælger den side (højre, venstre, neden, oven), hvor pillen passer.
+const MARGIN = 8;      // minimumsafstand fra kortets kant
+const GAP = 26;        // fra prikkens midte til pillens kant (prikradius 19 + luft)
 const PAD = 6;         // extra room around other dots
 
 const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
 
-// host = the garage page. The flat drawing re-renders its stage on every tap, so stages are looked up each frame.
+// host = garage-siden. Den flade tegning gengiver sin scene ved hvert tryk, så scenerne slås op hver frame.
 export function placeLabels(host) {
   let raf = 0, disposed = false;
   const side = new WeakMap();
@@ -29,12 +29,12 @@ export function placeLabels(host) {
     });
     for (const d of dots) {
       const label = d.pin.querySelector('.gx-pin-label');
-      if (!label || !label.offsetParent) continue; // only the labels that are showing
+      if (!label || !label.offsetParent) continue; // kun de labels, der vises
       const room = S.width - MARGIN * 2;
       const Lw = Math.min(label.offsetWidth, room), Lh = label.offsetHeight;
       const clampX = x => Math.max(S.left + MARGIN, Math.min(S.right - MARGIN - Lw, x));
       const clampY = y => Math.max(S.top + MARGIN, Math.min(S.bottom - MARGIN - Lh, y));
-      // side first (right, left, below, above), then the same sides nudged up/down, then one row further away
+      // side først (højre, venstre, neden, oven), derefter de samme sider flyttet op/ned, og så én række længere væk
       const cands = {
         r: { x: d.cx + GAP, y: clampY(d.cy - Lh / 2) },
         l: { x: d.cx - GAP - Lw, y: clampY(d.cy - Lh / 2) },
@@ -49,7 +49,7 @@ export function placeLabels(host) {
       };
       const cost = c => {
         const box = { l: c.x, r: c.x + Lw, t: c.y, b: c.y + Lh };
-        // how far it sticks out of the card, plus a big penalty for each dot it would cover
+        // hvor langt den stikker ud af kortet, plus en stor straf for hver prik, den ville dække
         let out = Math.max(0, S.left + MARGIN - box.l) + Math.max(0, box.r - (S.right - MARGIN)) + Math.max(0, S.top + MARGIN - box.t) + Math.max(0, box.b - (S.bottom - MARGIN));
         for (const o of dots) if (o !== d && hit(box, o.r)) out += 1000;
         return out;
@@ -59,7 +59,7 @@ export function placeLabels(host) {
       let pick = prev && cost(cands[prev]) === 0 ? prev : order.find(k => cost(cands[k]) === 0);
       if (!pick) pick = order.reduce((best, k) => (cost(cands[k]) < cost(cands[best]) ? k : best), 'r');
       side.set(label, pick);
-      // the pin's own box from its centre and layout size: its pop-in animation scales getBoundingClientRect for half a second
+      // pinens egen boks ud fra dens centrum og layoutstørrelse: dens pop-in-animation skalerer getBoundingClientRect i et halvt sekund
       const c = cands[pick], pl = d.cx - d.pin.offsetWidth / 2, pt = d.cy - d.pin.offsetHeight / 2;
       const css = `left:${Math.round(c.x - pl)}px;right:auto;top:${Math.round(c.y - pt)}px;transform:none;max-width:${Math.floor(room)}px;overflow:hidden;text-overflow:ellipsis`;
       if (written.get(label) !== css) { label.style.cssText = css; written.set(label, css); }

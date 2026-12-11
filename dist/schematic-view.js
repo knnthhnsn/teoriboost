@@ -1,10 +1,10 @@
-/** Presentation only. Approved question/diagram source and bindings stay intact. */
+/** Kun præsentation. Godkendt kilde til spørgsmål/diagram og bindinger forbliver intakte. */
 export function mountSchematic(host){
   const svg=host.querySelector('svg[role="img"]');
   const body=[...svg?.children||[]].find(e=>e.tagName.toLowerCase()==='g'&&e.getAttribute('aria-hidden')==='true');
   if(!svg||!body)return null;
   let disposed=false;
-  // The source header and legend duplicate the app frame and become tiny on a phone.
+  // Kildens overskrift og forklaring gentager appens ramme og bliver for små på en telefon.
   const background=[...svg.children].find(e=>e.tagName.toLowerCase()==='rect');
   for(const e of [...svg.children])if(e!==body&&e!==background&&!['title','desc','defs'].includes(e.tagName.toLowerCase()))e.remove();
   svg.setAttribute('viewBox','0 44 640 280');
@@ -32,7 +32,7 @@ export function mountSchematic(host){
       const scale=Math.hypot(matrix.a,matrix.b);if(!scale)continue;
       const font=parseFloat(getComputedStyle(text).fontSize);
       if(font*scale<12)text.style.fontSize=`${12/scale}px`;
-      // A caption outside the SVG is preferable to clipped, compressed micro-copy.
+      // En billedtekst uden for SVG'en er bedre end afskåret, komprimeret mikrotekst.
       const r=text.getBoundingClientRect();
       if(r.left<bounds.left-1||r.right>bounds.right+1||r.top<bounds.top-1||r.bottom>bounds.bottom+1)moveToNote(text);
     }

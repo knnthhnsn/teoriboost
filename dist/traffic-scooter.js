@@ -1,36 +1,36 @@
-// One oncoming scooter with a helmeted rider in the driving lesson. It is scenery only:
-// it never takes part in conflict, collision or scoring, and the lesson runs without it.
+// Én modkørende scooter med en rytter med hjelm i køreundervisningen. Den er kun kulisse:
+// den deltager aldrig i konflikter, kollisioner eller point, og lektionen kører uden den.
 export const SCOOTER = Object.freeze({
-  cruise: 11,            // m/s, about 40 km/t; a stor knallert may do at most 45
+  cruise: 11,            // m/s, cirka 40 km/t. En stor knallert må højst køre 45
   accel: 2.2,
   brake: 3.4,
-  spawnAhead: 175,       // starts beyond the distance where traffic becomes visible
+  spawnAhead: 175,       // starter ud over den afstand, hvor trafik bliver synlig
   minSpawnAhead: 130,
   despawnBehind: 70,
   firstDelay: 2,
   gap: 11,
-  stopDwell: 1.2,        // full stop at the stop sign before it may go on
+  stopDwell: 1.2,        // fuldt stop ved stopskiltet, før den må køre videre
   yieldToCar: 24,
-  junctionClear: 3.4,    // metres before the junction's edge where it stops
+  junctionClear: 3.4,    // meter før krydsets kant, hvor den stopper
   crossingClear: 4,
 });
 
 export const newScooterState = () => ({ active: false, z: 0, v: 0, wait: SCOOTER.firstDelay, dwell: 0, stopped: new Set() });
 
-// Stops are checked in driving order. The scooter drives towards +z.
+// Stop tjekkes i kørselsrækkefølge. Scooteren kører mod +z.
 function stopPoint(state, world) {
   for (const stop of world.stops(state)) if (stop.z > state.z - .5) return stop;
   return null;
 }
 
-// world: playerX, playerZ, lane (its own lane centre), roadEnd, stops(state) -> [{z, kind, id, blocked}], avoid: [z...]
+// verden: playerX, playerZ, lane (dens egen banecenter), roadEnd, stops(state) -> [{z, kind, id, blocked}], avoid: [z...]
 export function stepScooter(state, dt, world) {
   if (!state.active) {
     state.wait -= dt;
     if (state.wait > 0) return state;
     let z = Math.max(world.playerZ - SCOOTER.spawnAhead, world.roadEnd);
     if (world.playerZ - z < SCOOTER.minSpawnAhead) { state.wait = 1; return state; }
-    // Never appear so close to a junction or crossing that it could not stop in time.
+    // Dukk aldrig op så tæt på et kryds eller en overgang, at den ikke kan nå at stoppe.
     for (const a of [...world.avoid].sort((p, q) => q - p)) if (z > a - 46 && z < a + 16) z = a - 46;
     if (z < world.roadEnd) { state.wait = 1; return state; }
     Object.assign(state, { active: true, z, v: SCOOTER.cruise, dwell: 0, stopped: new Set() });
@@ -46,7 +46,7 @@ export function stepScooter(state, dt, world) {
     }
     if (stop.blocked) limit = Math.min(limit, Math.sqrt(2 * SCOOTER.brake * left));
   }
-  // A car in its lane: slow down and wait. It never counts as a collision.
+  // En bil i sin vognbane: sænk farten og vent. Det tæller aldrig som en kollision.
   const ahead = world.playerZ - state.z;
   if (Math.abs(world.playerX - world.lane) < 1.7 && ahead > 0 && ahead < SCOOTER.yieldToCar) {
     limit = Math.min(limit, Math.sqrt(2 * SCOOTER.brake * Math.max(0, ahead - 7)));
@@ -60,7 +60,7 @@ export function stepScooter(state, dt, world) {
   return state;
 }
 
-// Metrics of the four approved rider sheets on the real scooter (model metres, review camera).
+// Mål for de fire godkendte rytterark på den rigtige scooter (modelmeter, gennemgangskamera).
 const RIDER_VIEWS = [
   { dir: [1, 0], uv: [0, 0, .12939, 1], width: .8987, height: 1.7845, bottom: .2013, offset: .0032, shift: .3 },
   { dir: [-1, 0], uv: [.25, 0, .16748, 1], width: 1.0295, height: 1.5804, bottom: .2495, offset: .0052, shift: .3 },
@@ -76,7 +76,7 @@ export function pickRiderView(dx, dz) {
 
 export const SCOOTER_CENTRE_X = .949;
 
-// Rider card parented to the scooter model group (+X forward, Y up, origin at the scooter's centre).
+// Rytterkortet er knyttet til scooterens modelgruppe (+X frem, Y op, origo i scooterens midte).
 export async function createScooterRider(THREE, attachBillboard, url = new URL('./assets/people-cse/scooter-rider-v1.webp', import.meta.url).href) {
   const texture = await new Promise((resolve, reject) => new THREE.TextureLoader().load(url, resolve, undefined, reject));
   texture.encoding = THREE.sRGBEncoding;
@@ -102,7 +102,7 @@ export async function createScooterRider(THREE, attachBillboard, url = new URL('
     const length = Math.hypot(camera3.x, camera3.z) || 1, dx = camera3.x / length, dz = camera3.z / length;
     const index = pickRiderView(dx, dz), view = RIDER_VIEWS[index];
     frame.value.set(view.uv[0], view.uv[1], view.uv[2], view.uv[3]);
-    // Stand the card just in front of the scooter's centre, so the saddle does not cut through the near leg.
+    // Stil kortet lige foran scooterens midte, så sadlen ikke skærer igennem det nære ben.
     this.position.set(dz * view.offset + dx * view.shift, view.bottom, -dx * view.offset + dz * view.shift);
     this.scale.set(view.width, view.height, 1);
     this.userData.view = index;
@@ -112,9 +112,9 @@ export async function createScooterRider(THREE, attachBillboard, url = new URL('
   return mesh;
 }
 
-// A stor knallert carries a white plate with a red border. The model's plate is plain white, so the border
-// is added here without changing the approved model file. Input: the plate's corner points in model space,
-// where the rear of the scooter is at low x. Returns flat triangle positions for a frame on the outer face.
+// En stor knallert har en hvid plade med rød kant. Modellens plade er ren hvid, så kanten
+// tilføjes her uden at ændre den godkendte modelfil. Input: pladens hjørnepunkter i modelrummet,
+// hvor scooterens bagende er ved lav x. Returnerer flade trekantpositioner for en ramme på den ydre flade.
 export function plateBorderTriangles(points, border = .01, lift = .0015) {
   const rear = points.filter(p => p[0] < .5), low = Math.min(...rear.map(p => p[1])), high = Math.max(...rear.map(p => p[1]));
   const outer = (y, side) => { const row = rear.filter(p => Math.abs(p[1] - y) < .01 && Math.sign(p[2]) === side); return row.reduce((a, b) => b[0] < a[0] ? b : a); };

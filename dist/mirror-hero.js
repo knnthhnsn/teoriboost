@@ -1,11 +1,11 @@
-// Lær hero: a rear-view mirror that gets adjusted into place. The road behind you is in the glass,
-// and the mirror's own display shows the streak, today's goal and how ready you are.
+// Lær-heltebilledet: et bakspejl der bliver justeret på plads. Vejen bagud ligger i glasset,
+// og spejlets eget display viser serien, dagens mål og hvor klar du er.
 import { duo, flameArt, flameLevel } from './ui-icons.js';
 
 const plural = (n, one, many) => (n === 1 ? one : many);
 
-/** the flame's level, with :up when it reached a new level and :boost when the streak grew since the hero was last
- *  shown on this device; the comeback flame (5) when a broken streak has started again */
+/** Flammens niveau, med :up når den nåede et nyt niveau, og :boost når serien var vokset siden heltebilledet sidst blev
+ *  vist på denne enhed; comeback-flammen (5) når en brudt serie er startet igen */
 function flameState(streak, store = globalThis.localStorage) {
   let seen = streak;
   try { seen = Number(store.getItem('teoriboost.streakSeen') ?? streak); store.setItem('teoriboost.streakSeen', String(streak)); } catch {}
@@ -14,7 +14,7 @@ function flameState(streak, store = globalThis.localStorage) {
   return level > flameLevel(seen) ? `${level}:up` : streak > seen ? `${level}:boost` : String(level);
 }
 
-/** Headline and line under it, from where the learner is right now. */
+/** Overskrift og linjen under den, ud fra hvor den lærende står lige nu. */
 export function heroCopy({ streak = 0, days = null, goal = 1, today = 0, pct = 0 }) {
   const left = Math.max(0, goal - today);
   const eyebrow = days === null ? 'DIN KØRETEORI' : days <= 0 ? 'PRØVEN ER I DAG' : `${days} ${plural(days, 'DAG', 'DAGE')} TIL PRØVEN`;
@@ -57,7 +57,7 @@ export function renderMirrorHero({ streak = 0, days = null, goal = 1, today = 0,
 </section>`;
 }
 
-/** Adjusts the mirror into place, counts the numbers up and lets it follow the pointer. Returns dispose. */
+/** Justerer spejlet på plads, tæller tallene op og lader det følge markøren. Returnerer dispose. */
 export function mountMirrorHero(root, { sound = () => {} } = {}) {
   if (!root) return () => {};
   const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,13 +92,13 @@ function mountMotion(root, sound) {
   });
   adjust(); countUp();
 
-  // the mirror leans a little toward the pointer, and the light in the glass moves with it
+  // spejlet hælder lidt mod markøren, og lyset i glasset flytter sig med
   let raf = 0, dx = 0, dy = 0;
   const paint = () => { raf = 0; root.style.setProperty('--dx', dx.toFixed(3)); root.style.setProperty('--dy', dy.toFixed(3)); };
   const onMove = e => { if (e.pointerType !== 'mouse') return; const r = root.getBoundingClientRect();
     dx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); dy = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); if (!raf) raf = requestAnimationFrame(paint); };
   const onLeave = () => { dx = 0; dy = 0; if (!raf) raf = requestAnimationFrame(paint); };
-  // tap the glass (not the ring) to set the mirror again
+  // tryk på glasset (ikke ringen) for at justere spejlet igen
   const glass = root.querySelector('.mh-glass');
   const onTap = e => { if (e.target.closest('a')) return; adjust(); sound('select'); };
   root.addEventListener('pointermove', onMove); root.addEventListener('pointerleave', onLeave); glass?.addEventListener('click', onTap);

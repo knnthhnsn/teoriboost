@@ -12,7 +12,7 @@ function isLocalVoiceSource(src) {
     && !clean.split(/[?#]/, 1)[0].split('/').includes('..');
 }
 
-/** Validate a complete request before playback, preserving duplicates and order. */
+/** Valider en hel forespørgsel før afspilning, og bevar dubletter og rækkefølge. */
 export function resolveVoiceQueue(parts, pack) {
   const values = typeof parts === 'string' ? [parts] : Array.isArray(parts) ? parts : null;
   if (!values || values.some(value => typeof value !== 'string')) {
@@ -47,7 +47,7 @@ function sourceMatches(audio, expected) {
   return actual === expected || actual.endsWith(`/${expected.replace(/^\.\//, '')}`);
 }
 
-/** DOM-free playback state machine. Exported for deterministic Node tests. */
+/** Rent DOM-frit tilstandsmaskine til afspilning. Eksporteret til deterministiske Node-tests. */
 export function createPlaybackEngine({ audio, onChange = noop, notify = noop, speech = globalThis.speechSynthesis, Utterance = globalThis.SpeechSynthesisUtterance } = {}) {
   if (!audio || typeof audio.play !== 'function' || typeof audio.pause !== 'function') {
     throw new TypeError('createPlaybackEngine kræver et audio-lignende objekt');
@@ -90,7 +90,7 @@ export function createPlaybackEngine({ audio, onChange = noop, notify = noop, sp
 
   function notifyPart(value, callback = onPart) {
     if (typeof callback !== 'function') return;
-    try { callback(value); } catch { /* A cue observer must not strand playback. */ }
+    try { callback(value); } catch { /* En cue-observer må ikke sætte afspilningen fast. */ }
   }
 
   function detach() {
@@ -350,7 +350,7 @@ function setButton(button, { text, label, pressed } = {}) {
   if (pressed != null) button.setAttribute('aria-pressed', String(pressed));
 }
 
-/** Preserve the exact trigger children while presenting local pause/resume state. */
+/** Bevar de præcise trigger-børn, mens lokal pause/genoptag-tilstand vises. */
 export function createTriggerController(controlsId) {
   let lease = null;
 
@@ -407,7 +407,7 @@ export function createTriggerController(controlsId) {
   };
 }
 
-/** Returns undefined when the click should start a new narration. */
+/** Giver undefined, når klikket skal starte en ny oplæsning. */
 export function toggleActiveNarration(engine, triggers, trigger) {
   if (!trigger || !triggers?.isActive(trigger)) return undefined;
   const phase = engine.snapshot().phase;
@@ -416,11 +416,11 @@ export function toggleActiveNarration(engine, triggers, trigger) {
   return undefined;
 }
 
-/** Build the visible player. Calling this function never starts audio. */
+/** Byg den synlige afspiller. Kald af denne funktion starter aldrig lyd. */
 export function createNarrator({ host, audio, pack, notify = noop } = {}) {
   if (!host || !audio) throw new TypeError('createNarrator kræver host og audio');
   const safeNotify = message => {
-    try { notify(message); } catch { /* A toast failure must not strand playback state. */ }
+    try { notify(message); } catch { /* En fejl i toasten må ikke sætte afspilningstilstanden fast. */ }
   };
 
   host.replaceChildren();

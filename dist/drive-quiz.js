@@ -1,10 +1,10 @@
-// The practice question(s) a player answers after a fault in the driving lesson.
-// One question per broken rule, from a reviewed list: these read correctly without a picture,
-// and most of the "stop" section is about traffic lights, so never pick at random from a section.
-// No picture here: the situation is the one the player just drove, and a fixed picture is what
-// learners end up memorising. Each pool holds several situations, so a repeat fault gets a new one.
-// Not counted against the free practice quota (teoriboost.practiceQuota.v1), because the lesson asks
-// them and the player did not choose them. Revisit that when payments open.
+// Øvelsesspørgsmålet/-spørgsmålene en spiller besvarer efter en fejl i kørselslektionen.
+// Ét spørgsmål pr. brudt regel, fra en gennemgået liste: de læses rigtigt uden et billede,
+// og det meste af "stop"-afsnittet handler om lyskryds, så vælg aldrig tilfældigt fra et afsnit.
+// Intet billede her: situationen er den spilleren netop kørte, og et fast billede er det
+// eleverne ender med at huske udenad. Hver pulje rummer flere situationer, så en gentaget fejl får en ny.
+// Tæller ikke med i den gratis øvelseskvote (teoriboost.practiceQuota.v1), fordi lektionen stiller dem
+// og spilleren ikke selv valgte dem. Tag det op igen når betalinger åbner.
 import { recordAnswer, gradeQuestion, isCompleteResponse } from './core.js';
 import { readProtectedProfile, writeProtectedProfile } from './profile-store.js';
 import { readSeen, markSeen, pickFresh, statementOrder } from './question-rotation.js';
@@ -32,15 +32,15 @@ export const QUIZ_POOLS = Object.freeze({
 
 const LEGACY = 'natkoersel.learning.v1', PROTECTED = LEGACY + '.protected-v1';
 
-// The bank is about 1 MB, so it loads after the traffic.
+// Banken fylder ca. 1 MB, så den indlæses efter trafikken.
 export async function loadQuizQuestionBank() {
   const { QUESTIONS } = await import('./content.js');
   return QUESTIONS;
 }
 
-// What the player actually did wrong in this one incident.
+// Hvad spilleren faktisk gjorde forkert i denne ene hændelse.
 export function mistakeTags({ kind, speedMs = 0, collision = false, stoppedFirst = false, twoWheeler = false, limitMs = 50 / 3.6 }) {
-  // "Stoppet var fint": a proper stop followed by pulling out is a give-way mistake.
+  // "Stoppet var fint": et ordentligt stop efterfulgt af at køre ud er en fejl i forhold til fortrinsret.
   const primary = kind === 'stop' && stoppedFirst ? 'yield' : kind;
   const tags = [primary];
   if (twoWheeler) tags.push('moped');
@@ -49,7 +49,7 @@ export function mistakeTags({ kind, speedMs = 0, collision = false, stoppedFirst
   return [...new Set(tags)].filter(tag => QUIZ_POOLS[tag]);
 }
 
-// A rule is asked once per run. Within the rule, the situation seen longest ago comes next, across runs.
+// En regel spørges kun én gang pr. kørsel. Inden for reglen kommer den situation, der er set for længst siden, næst, på tværs af kørsler.
 export function pickQuizQuestions(tags, questions, run, { seen = {}, random = Math.random } = {}) {
   const byId = new Map(questions.map(q => [q.id, q]));
   const picked = [];
@@ -66,8 +66,8 @@ export function pickQuizQuestions(tags, questions, run, { seen = {}, random = Ma
 
 export const newQuizRun = () => ({ tags: new Set(), ids: new Set(), asked: 0, right: 0 });
 
-// Read, change and write in one go, so the answer also counts in the app's weak rules.
-// The app merges this copy with its own when it next saves, so an open app tab keeps the answer.
+// Læs, ændr og skriv i ét hug, så svaret også tæller i appens svage regler.
+// Appen flettes med denne kopi når den næste gang gemmer, så en åben app-fane beholder svaret.
 export function saveQuizAnswer(storage, question, answers) {
   const state = readProtectedProfile(storage, { legacyKey: LEGACY, protectedKey: PROTECTED, merge: (legacy, current) => current });
   recordAnswer(state, question, answers);
@@ -79,7 +79,7 @@ const mark = right => right
   ? '<svg class="quiz-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   : '<svg class="quiz-mark" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
-// Runs a list of picked questions in the card and calls onDone when the last one is answered.
+// Kører en liste af udvalgte spørgsmål i kortet og kalder onDone når det sidste er besvaret.
 export function createDriveQuiz({ veil, card, storage, run, onDone }) {
   let list = [], index = 0, answers = [], checked = false, order = [0, 1, 2, 3];
   function render() {
@@ -125,7 +125,7 @@ export function createDriveQuiz({ veil, card, storage, run, onDone }) {
       const { question } = list[index];
       checked = true; run.asked++;
       if (gradeQuestion(question, answers)) run.right++;
-      try { saveQuizAnswer(storage, question, answers); } catch { /* the lesson goes on if the browser refuses to store it */ }
+      try { saveQuizAnswer(storage, question, answers); } catch { /* lektionen fortsætter, hvis browseren nægter at gemme den */ }
       markSeen(question.id, { storage });
       render();
       const next = card.querySelector('#quiz-next');
@@ -136,7 +136,7 @@ export function createDriveQuiz({ veil, card, storage, run, onDone }) {
     if (index < list.length - 1) { start(index + 1); return; }
     veil.hidden = true; list = []; onDone();
   });
-  // Tab stays inside the question while the lesson is paused.
+  // Fokus bliver inde i spørgsmålet, mens lektionen er sat på pause.
   veil.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
     const items = [...card.querySelectorAll('button:not([disabled])')];

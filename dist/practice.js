@@ -11,10 +11,14 @@ const tabs = [
 ];
 // Spillene har deres egen sektion under fanerne (27. nov. 2026), hver med et billede fra spillet.
 const games = [
-  ['judge', 'Du er kørelæreren', 'Find fejlen i en elevs kørsel.', 'game-judge'],
-  ['trafiklab', 'Trafiklab', 'Øv vigepligt og orientering.', 'game-trafiklab'],
-  ['drive', 'Gas og bremse', 'Øv gas og bremse i tre situationer.', 'game-drive']
+  ['judge', 'Du er kørelæreren', 'Find fejlen i en elevs kørsel.', 'game-judge', '4 fejlklip'],
+  ['trafiklab', 'Trafiklab', 'Øv vigepligt og orientering.', 'game-trafiklab', '8 trin'],
+  ['drive', 'Gas og bremse', 'Øv gas og bremse i tre situationer.', 'game-drive', '3 situationer']
 ];
+// Spillene vises som plakater med den store tegning, så de ligner noget, man har lyst til at trykke på (4. dec. 2026).
+function gameCard([href, title, description, thumb, size], index) {
+  return `<li><a class="game-poster" href="#${esc(href)}"><img class="game-poster__art" src="assets/thumbs/${esc(thumb)}-hero.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><span class="game-poster__tag">Spil ${index + 1} af ${games.length}</span><span class="game-poster__body"><strong>${esc(title)}</strong><small>${esc(description)}</small><span class="game-poster__meta">${esc(size)}</span></span><span class="game-poster__play" aria-hidden="true"></span></a></li>`;
+}
 const subtitles = {
   stop: 'Fuldt stop ved stoptavlen',
   'sving-cykel': 'Se efter cyklister, før du svinger',
@@ -33,14 +37,14 @@ const signsCard = card('skilte', 'Skilte', 'Alle skiltene, forklaret og øvet', 
 function cards(type) {
   if (type === 'topics') return signsCard + sections.map(section => card(`mission:${section.id}`, section.title, subtitles[section.id] || section.chapterTitle, section.id)).join('');
   if (type === 'order') return SEQUENCES.map(sequence => card(`order:${sequence.id}`, sequence.title, `${sequence.steps.length} trin`, sequence.sectionId)).join('');
-  if (type === 'games') return games.map(([href, title, description, thumb]) => card(href, title, description, thumb)).join('');
+  if (type === 'games') return games.map(gameCard).join('');
   return signsCard + ['stop', 'sving-cykel', 'ubetinget']
     .map(id => sections.find(section => section.id === id))
     .filter(Boolean)
     .map(section => card(`mission:${section.id}`, section.title, subtitles[section.id], section.id)).join('');
 }
 
-/** The live practice screen; tab state is restored when mounted. */
+/** Den live øvelsesskærm; fanetilstanden gendannes, når den monteres. */
 export function renderPracticeTabs({vm = {}, ready = {}, weak = []} = {}) {
   const daily = vm.daily || {}, count = Array.isArray(weak) ? weak.length : 0;
   const status = count >= 5 ? 'red' : count ? 'yellow' : 'green';
@@ -61,15 +65,14 @@ export function renderPracticeTabs({vm = {}, ready = {}, weak = []} = {}) {
       <ul class="practice-grid practice-grid--games">${cards('games')}</ul>
     </section>
     <section class="practice-choose" aria-labelledby="practice-choose-title">
-      <p class="list-label">DIN TRÆNING</p><h2 id="practice-choose-title" class="practice-choose-title">Vælg din træning</h2><p>Nye regler får du i Lær, trin for trin. Her i Øvelser øver du dem, du har lært.</p>
+      <p class="list-label">DIN TRÆNING</p><h2 id="practice-choose-title" class="practice-choose-title">Vælg din træning</h2><p>I Lær lærer du nye regler trin for trin. Her øver du dem, du allerede har lært.</p>
       <div class="practice-tabs" role="tablist" aria-label="Vælg træning" data-practice-tabs>${tabs.map(({id,title}, index) => `<button type="button" role="tab" id="practice-tab-${id}" aria-controls="practice-panel-${id}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}" data-practice-tab="${id}">${esc(title)}</button>`).join('')}</div>
       ${tabs.map(({id,heading}, index) => `<section class="practice-panel" role="tabpanel" id="practice-panel-${id}" aria-labelledby="practice-tab-${id}" tabindex="0" data-practice-panel="${id}"${index === 0 ? '' : ' hidden'}><h3>${esc(heading)}</h3><ul class="practice-grid">${cards(id)}</ul></section>`).join('')}
-
     </section>
   </section>`;
 }
 
-/** Connect the mirror and accessible, session-persistent tab controls. */
+/** Forbind spejlet og tilgængelige, session-vedvarende fanekontroller. */
 export function mountPracticeTabs(root, {sound = () => {}} = {}) {
   const tablist = root?.querySelector('[data-practice-tabs]');
   if (!tablist) return () => {};

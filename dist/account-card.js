@@ -27,13 +27,13 @@ function installCard(){
   listeningDocument=doc;
   doc.addEventListener('click',event=>{
     if(!event.target.closest?.('[data-avatar]'))return;
-    // The existing picker owns storage; read its result after all click handlers.
+    // Den eksisterende vælger styrer lagringen; læs resultatet efter alle klik-handlere.
     if(globalThis.requestAnimationFrame)globalThis.requestAnimationFrame(()=>refreshAccountPortraits(doc));
     else setTimeout(()=>refreshAccountPortraits(doc),0);
   });
 }
 
-/** Account appearance only. Auth, sync and confirmation actions stay in account.js/app.js. */
+/** Kun kontoens udseende. Login, synkronisering og bekræftelser ligger i account.js og app.js. */
 export function renderAccountCard({state,syncedMarkup,errorMarkup,actionsMarkup,googleG}){
   if(state?.state!=='user')return null;
   installCard();

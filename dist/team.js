@@ -1,19 +1,19 @@
 /**
- * "Dit hold": race your driving-school class or your friends. Everyone on a team drives on the same road, in the order
- * of today's ranking, and the place you hold boosts the Boosters you earn.
+ * "Dit hold": kør kapløb med din køreskoleklasse eller dine venner. Alle på et hold kører på samme vej, i rækkefølge efter
+ * dagens rangliste, og den placering du har, giver et boost til de Boostere du optjener.
  *
- * The principle:
- *   Dagens point  = 10 per question answered correctly today + 3 per day of your streak (counted up to 30 days).
- *   Holdboost     = placement + vehicle + tuning, at most +75 %, on every Booster you earn while you hold it.
- *     placement   1st +50 %, 2nd +35 %, 3rd +25 %, 4th +15 %, 5th +10 %, further back +5 %
- *     vehicle     scooter 0, small car +5 %, big car +10 %, race car +15 %
- *     tuning      +1 % per part, neon or lowering on the vehicle you drive, at most +10 %
- *   The boost is on once there are two of you on the team and you have answered at least one question correctly today.
- *   The front car always runs nitro; a streak of 7 days or more gives flames too; first place with that streak goes all out.
+ * Princippet:
+ *   Dagens point  = 10 pr. spørgsmål besvaret rigtigt i dag + 3 pr. dag i din stime (tælles op til 30 dage).
+ *   Holdboost     = placering + køretøj + tuning, højst +75 %, på hver Booster du optjener, mens du holder placeringen.
+ *     placering   1. plads +50 %, 2. plads +35 %, 3. plads +25 %, 4. plads +15 %, 5. plads +10 %, længere nede +5 %
+ *     køretøj     scooter 0, lille bil +5 %, stor bil +10 %, racerbil +15 %
+ *     tuning      +1 % pr. del, neon eller lavere ophæng på den bil du kører, højst +10 %
+ *   Boostet er tændt, når I er to på holdet, og du har svaret mindst ét spørgsmål rigtigt i dag.
+ *   Forreste bil kører altid på nitro. En stime på 7 dage eller mere giver også flammer, og førstepladsen med den stime kører med fuld gas.
  *
- * Data (Firestore, see firebase/firestore.rules): teams/{code} { name, kind, owner, members } and
- * teams/{code}/racers/{uid} { name, day, correct, streak, car, boost }. Knowing the code is the invitation; only
- * members read the racers, and everyone writes only their own racer.
+ * Data (Firestore, se firebase/firestore.rules): teams/{code} { name, kind, owner, members } og
+ * teams/{code}/racers/{uid} { name, day, correct, streak, car, boost }. At kende koden er invitationen; kun
+ * medlemmer læser racerne, og alle skriver kun deres egen racer.
  */
 import { vehicleLayers, cleanPlate, PARTS, BASES, SLOTS } from './mybil.js';
 
@@ -30,9 +30,9 @@ const HEX = /^#[0-9a-f]{6}$/i;
 export const dayOf = (now = Date.now()) => new Date(now).toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
 const yesterdayOf = now => dayOf(now - 864e5);
 
-/* ---------- the rules (pure) ---------- */
+/* Reglerne (rene funktioner) */
 
-/** Questions answered correctly today: the learning profile rewards each question once per day ("<question>:<day>"). */
+/** Spørgsmål besvaret rigtigt i dag. Læringsprofilen belønner hvert spørgsmål én gang om dagen ("<question>:<day>"). */
 export function correctToday(state, now = Date.now()) {
   const day = dayOf(now);
   return (Array.isArray(state?.rewards) ? state.rewards : []).filter(key => typeof key === 'string' && key.endsWith(':' + day)).length;
@@ -40,7 +40,7 @@ export function correctToday(state, now = Date.now()) {
 // Dagens point: 10 for hvert rigtigt svar i dag og 3 for hver dag i træk (højst 30 dage).
 export const points = ({ correct = 0, streak = 0 } = {}) => Math.max(0, correct | 0) * POINTS.correct + Math.min(POINTS.streakCap, Math.max(0, streak | 0)) * POINTS.streakDay;
 
-/** A racer as it counts today: yesterday's answers are not today's, and a streak not kept up since yesterday is over. */
+/** En racer, sådan som den tæller i dag: gårsdagens svar tæller ikke med i dag, og en stime, der ikke er holdt ved siden i går, er slut. */
 export function asOfToday(racer, now = Date.now()) {
   const day = dayOf(now), live = racer.day === day, kept = live || racer.day === yesterdayOf(now);
   const correct = live ? racer.correct | 0 : 0, streak = kept ? racer.streak | 0 : 0;
@@ -64,11 +64,11 @@ export function boostFor({ place, racers, correct, garage }) {
   const parts = { place: placeBoost(place), car: CAR_BOOST[garage?.active] || 0, tuning: Math.min(TUNING_CAP, tuningCount(garage)) };
   return { on, parts, pct: on ? Math.min(BOOST_CAP, parts.place + parts.car + parts.tuning) : 0 };
 }
-/** Flames: the leader runs nitro, a hot streak burns, and the leader with a hot streak goes all out. */
+/** Flammer: føreren kører på nitro, en varm stime brænder, og føreren med en varm stime kører med fuld gas. */
 export const fireOf = r => r.place === 1 && r.streak >= HOT_STREAK ? 'mega' : r.place === 1 || r.streak >= HOT_STREAK ? 'nitro' : '';
 
-/** Adds the boost to what was just earned. Only Boosters earned after joining count (boostBase), and each Booster is
- *  boosted once, at the boost you had when you earned it. */
+/** Lægger boostet oven på det, der lige er optjent. Kun Boostere optjent efter tilmelding tæller med (boostBase), og hver Booster
+ *  får boost én gang, med det boost du havde, da du optjente den. */
 export function withBoost(garage, earned, pct) {
   const base = Number.isFinite(garage?.boostBase) ? garage.boostBase : earned;
   if (earned <= base) return garage.boostBase === base ? garage : { ...garage, boostBase: base };
@@ -82,7 +82,7 @@ export function makeCode(random = Math.random) {
 }
 export const cleanCode = text => String(text || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 export const validCode = code => /^[A-HJ-NP-Z2-9]{6}$/.test(code);
-/** User names: 2 to 16 letters, digits, space, dot, dash or underscore; a few words are not allowed. */
+/** Brugernavne: 2 til 16 bogstaver, cifre, mellemrum, punktum, bindestreg eller understreg; nogle få ord er ikke tilladt. */
 export function cleanName(text) {
   const t = String(text || '').normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16);
   if (t.length < 2) return '';
@@ -90,7 +90,7 @@ export function cleanName(text) {
 }
 export const cleanTeamName = text => String(text || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
 
-/** The look others see: only the vehicle you drive, and only values the catalogue knows. */
+/** Det udseende andre ser: kun det køretøj du kører, og kun værdier som kataloget kender. */
 export function publicCar(garage) {
   const base = BASES.some(b => b.id === garage?.active) ? garage.active : 'scooter';
   const eq = garage?.equipped?.[base] || {}, st = garage?.style?.[base] || {};
@@ -103,27 +103,27 @@ export function publicCar(garage) {
   const plate = cleanPlate(st.plate); if (plate) style.plate = plate;
   return { base, equipped, style };
 }
-/** Someone else's car, as a garage vehicleLayers can draw. Everything is checked again: it came over the network. */
+/** En andens bil, som vehicleLayers kan tegne i garagen. Alt bliver tjekket igen, for det kom over netværket. */
 export function carGarage(json) {
   let car = {}; try { car = typeof json === 'string' ? JSON.parse(json) : json || {}; } catch { /* drawn as a scooter */ }
   const clean = publicCar({ active: car.base, equipped: { [car.base]: car.equipped || {} }, style: { [car.base]: car.style || {} } });
   return { active: clean.base, bases: [clean.base], owned: [], equipped: { [clean.base]: clean.equipped }, style: { [clean.base]: clean.style } };
 }
 
-/* ---------- names and memory on this device ---------- */
+/* Navne og hukommelse på denne enhed */
 
 const read = (store, key) => { try { return store?.getItem(key) || ''; } catch { return ''; } };
-const write = (store, key, value) => { try { store?.setItem(key, value); } catch { /* blocked: lasts this visit */ } };
+const write = (store, key, value) => { try { store?.setItem(key, value); } catch { /* blokeret: gælder dette besøg */ } };
 export const savedName = (store = globalThis.localStorage) => cleanName(read(store, NAME_KEY));
-/** The boost is remembered with the day it was worked out for, so it is not used again tomorrow before the race loads. */
+/** Boostet huskes sammen med den dag, det er beregnet for, så det ikke bruges igen i morgen, før løbet er indlæst. */
 export function savedBoost(store = globalThis.localStorage, now = Date.now()) {
   try { const b = JSON.parse(read(store, BOOST_KEY) || 'null'); return b && b.day === dayOf(now) ? b.pct | 0 : 0; } catch { return 0; }
 }
 const lastOrder = (store, code) => { try { return JSON.parse(read(store, LAST_KEY) || '{}')[code] || {}; } catch { return {}; } };
 
-/* ---------- Firestore ---------- */
+/* Firestore */
 
-/** The team service. db() resolves to { fb, db, uid } when signed in to a real account, or null. */
+/** Holdtjenesten. db() giver { fb, db, uid }, når du er logget ind med en rigtig konto, ellers null. */
 export function createTeam({ db, store = globalThis.localStorage, now = () => Date.now(), random = Math.random }) {
   let team = null, racers = [], unsub = null, lastSent = '', status = 'idle', error = '', uid = null, confirm = false;
   const subs = new Set();
@@ -183,7 +183,7 @@ export function createTeam({ db, store = globalThis.localStorage, now = () => Da
       unsub?.(); unsub = null; team = null; racers = []; lastSent = ''; confirm = false; status = 'out'; emit();
     } catch (e) { fail(e, 'Vi kunne ikke forlade holdet lige nu. Prøv igen om lidt.'); }
   }
-  /** Your racer: name, today's answers, streak, the car you drive and your boost. Sent only when something changed. */
+  /** Din racer: navn, dagens svar, stime, den bil du kører og dit boost. Sendes kun, når noget har ændret sig. */
   async function publish(me) {
     const c = await db(); if (!c || !team) return;
     const name = cleanName(me.name); if (!name) return;
@@ -205,14 +205,14 @@ export function createTeam({ db, store = globalThis.localStorage, now = () => Da
   };
 }
 
-/* ---------- drawing ---------- */
+/* drawing */
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => new Intl.NumberFormat('da-DK').format(n);
-/** Where the exhaust sits on each vehicle's square canvas (its tail lamp, see LAMPS in mybil.js). */
+/** Hvor udstødningen sidder på hvert køretøjs kvadratiske canvas (baglygten, se LAMPS i mybil.js). */
 const TAIL = { scooter: [0.13, 0.62], smallcar: [0.09, 0.62], bigcar: [0.1, 0.6], racecar: [0.12, 0.6] };
 
-/** Who is on the road: the leader, you, and those around you, up to `max`, front first. */
+/** Hvem der er på vejen: føreren, dig og dem omkring dig, op til `max`, forrest først. */
 export function onRoad(ranked, meId, max = 5) {
   if (ranked.length <= max) return ranked;
   const mine = Math.max(0, ranked.findIndex(r => r.uid === meId));
@@ -220,7 +220,7 @@ export function onRoad(ranked, meId, max = 5) {
   for (let d = 1; pick.size < max; d++) { if (mine - d > 0) pick.add(mine - d); if (pick.size < max && mine + d < ranked.length) pick.add(mine + d); if (mine - d <= 0 && mine + d >= ranked.length) break; }
   return [...pick].sort((a, b) => a - b).map(i => ranked[i]);
 }
-/** Each car's spot on the road: the leader furthest ahead, the lanes taking turns. */
+/** Hver bils plads på vejen: føreren længst fremme, og vognbanerne skiftes til at tage tur. */
 export function spots(n) {
   return Array.from({ length: n }, (_, i) => ({ x: n === 1 ? 50 : 84 - i * (68 / Math.max(1, n - 1)), lane: i % 2 }));
 }
@@ -235,7 +235,7 @@ function car(r, spot, me, i) {
     + `<span class="race-tag"><b>${r.place}</b>${esc(r.uid === me ? `${r.name} (dig)` : r.name)}</span>`
     + `<span class="race-rig">${fire(r.fire || 'pass', g.active)}${vehicleLayers(g)}</span></span>`;
 }
-/** The race on the home road: everyone's own car in today's order, names over them. */
+/** Kapløbet på hjemvejen: alles egen bil i dagens rækkefølge, med navnene over dem. */
 export function renderRace({ ranked, me, team, max = 5, href = '#hold' }) {
   const shown = onRoad(ranked.map(r => ({ ...r, fire: fireOf(r) })), me, max);
   const at = spots(shown.length);
@@ -252,8 +252,8 @@ export function renderRace({ ranked, me, team, max = 5, href = '#hold' }) {
 }
 
 /**
- * Brings the race to life: cars that moved up since you last looked overtake, the others drop back.
- * prev: { uid: place } from the last time; returns the overtakes it played.
+ * Får løbet til at leve: biler, der er rykket op siden sidst du kiggede, overhaler, og de andre falder tilbage.
+ * prev: { uid: place } fra sidst; returnerer de overhalinger, den har afspillet.
  */
 export function mountRace(el, { prev = {}, me, motion = true, onOvertake } = {}) {
   if (!el) return { dispose() {}, overtakes: [] };
@@ -276,9 +276,9 @@ export function mountRace(el, { prev = {}, me, motion = true, onOvertake } = {})
     for (const c of cars) {
       const was = prev[c.dataset.racer], now = place(c);
       if (!was || was === now) continue;
-      // start where it was: on the spot of the car now holding its old place (or off the back of the road)
+      // start der, hvor den var: på pladsen for den bil, der nu har dens gamle placering (eller bagerst på vejen)
       const from = byPlace[was] ? xOf(byPlace[was]) - xOf(c) : -xOf(c) - 120;
-      const up = now < was, lane = c.classList.contains('race-lane-0') ? -1 : 1; // pull out towards the other lane to pass
+      const up = now < was, lane = c.classList.contains('race-lane-0') ? -1 : 1; // træk ud mod den anden vognbane for at overhale
       const a = c.animate(up
         ? [{ translate: `${from}px 0`, offset: 0 }, { translate: `${from * .55}px ${lane * 16}px`, offset: .35 }, { translate: `${from * .15}px ${lane * 16}px`, offset: .7 }, { translate: '0 0', offset: 1 }]
         : [{ translate: `${from}px 0` }, { translate: '0 0' }],
@@ -298,29 +298,29 @@ export function mountRace(el, { prev = {}, me, motion = true, onOvertake } = {})
   return { overtakes, dispose() { anims.forEach(a => a.cancel()); } };
 }
 
-/** The team page (#hold). 24 Nov 2026 ("få hold til at virke og se lækkert ud"): one step to join or start a team (the username is part of
- *  that form, the buttons are never locked), a code from a shared link is filled in, and a hero with the cars on the road. */
+/** Holdsiden (#hold). 24. nov. 2026 ("få hold til at virke og se lækkert ud"): ét trin for at tilmelde sig eller starte et hold (brugernavnet er en del af
+ *  formularen, knapperne bliver aldrig låst), en kode fra et delt link bliver udfyldt, og en heltesektion med bilerne på vejen. */
 export function renderTeamPage({ view, account, me, ranked, boost, name, garage, pendingCode = '' }) {
   const head = '<header class="screen-head"><a class="back-round" href="#minbil" aria-label="Tilbage til Min bil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="team-title">Dit hold</h1></header>';
   const how = `<details class="panel team-how"><summary>Sådan virker kapløbet</summary>
     <p><b>Dagens point:</b> ${POINTS.correct} for hvert spørgsmål, du svarer rigtigt på i dag, og ${POINTS.streakDay} for hver dag i din streak (op til ${POINTS.streakCap} dage). Ranglisten starter forfra hver nat.</p>
-    <p><b>Holdboost:</b> Så længe du ligger på ranglisten og har svaret rigtigt i dag, får du ekstra Boosters på alt, du tjener: 1. plads +50 %, 2. plads +35 %, 3. plads +25 %, 4. plads +15 %, 5. plads +10 %, længere tilbage +5 %. En bedre bil giver op til +15 % ekstra, og hver del, du har monteret, +1 % (op til +10 %). Højst +${BOOST_CAP} % i alt.</p>
+    <p><b>Holdboost:</b> Så længe du ligger på ranglisten og har svaret rigtigt i dag, får du ekstra Boosters på alt, du tjener: 1. plads +50 %, 2. plads +35 %, 3. plads +25 %, 4. plads +15 %, 5. plads +10 %, længere tilbage +5 %. Din bil giver op til +15 % ekstra, og hver monteret del giver +1 % (op til +10 %). Højst +${BOOST_CAP} % i alt.</p>
     <p><b>Ild:</b> Den forreste kører på nitro. Har du ${HOT_STREAK} dage eller flere i træk, brænder din udstødning også, og er du forrest med den streak, går den helt amok.</p></details>`;
-  const privacy = '<p class="team-fine">Dem på holdet kan se dit brugernavn, din bil og dine point i dag. Din e-mail vises aldrig.</p>';
+  const privacy = '<p class="team-fine">Dem på holdet kan se dit brugernavn, din bil og dine point i dag. Din e-mail bliver aldrig vist.</p>';
   const code = cleanCode(pendingCode);
-  // the hero: your own car in front, two others behind it, on the home road's asphalt
+  // heltesektionen: din egen bil forrest, to andre bagved, på hjemvejens asfalt
   const own = garage ? JSON.stringify(publicCar(garage)) : JSON.stringify({ base: 'smallcar' });
   const heroCars = [JSON.stringify({ base: 'scooter' }), JSON.stringify({ base: 'bigcar' }), own];
   const hero = (title, sub) => `<div class="team-hero"><div class="team-hero-text"><p class="team-kicker">Kapløb med dit hold</p><h2>${title}</h2><p>${sub}</p></div>
     <div class="team-hero-road" aria-hidden="true"><span class="team-hero-dash"></span>${heroCars.map((c, i) => `<span class="team-hero-car team-hero-car--${i}">${vehicleLayers(carGarage(c))}</span>`).join('')}</div></div>`;
   const shell = body => `<section class="team" aria-labelledby="team-title">${head}${body}</section>`;
-  if (!account || account.state === 'off' || account.state === 'local') return shell(`<div class="panel"><p>Holdene kræver forbindelse til din konto, og den kan ikke startes her lige nu.</p></div>${how}`);
+  if (!account || account.state === 'off' || account.state === 'local') return shell(`<div class="panel"><p>Holdene kræver en konto, og den kan ikke åbnes her lige nu.</p></div>${how}`);
   if (account.state !== 'user') return shell(`${hero('Kør om kap med din køreskole eller dine venner', code ? `Du er inviteret med koden <b class="team-inline-code">${esc(code)}</b>. Log ind, så kører du med med det samme.` : 'Den, der svarer rigtigt på flest spørgsmål i dag, kører forrest og får mest ekstra Boosters.')}
     <div class="panel team-login"><p>Log ind først, så holdet kan finde dig igen på alle dine enheder.</p><div class="acc-actions acc-actions--stack"><button type="button" class="big-btn" data-account="google">Fortsæt med Google</button><a class="big-btn big-btn--ghost" href="#profil">Log ind med e-mail på din profil</a></div></div>${how}`);
   const err = view.error ? `<p class="acc-error" role="alert">${esc(view.error)}</p>` : '';
   if (view.status === 'loading' || view.status === 'idle') return shell(`<div class="panel"><p class="acc-sync">Henter dit hold … <span class="tb-stripes" aria-hidden="true"></span></p></div>`);
   const busy = view.status === 'busy';
-  // the username lives in the same form as the action, so one tap does both
+  // brugernavnet står i samme formular som handlingen, så ét tryk gør begge dele
   const nameField = id => name ? '' : `<label for="${id}">Dit brugernavn på holdet</label><input id="${id}" name="name" maxlength="16" autocomplete="nickname" required placeholder="fx Kenneth_K">`;
   if (!view.team) {
     return shell(`${hero('Kør om kap med din køreskole eller dine venner', 'Alle kører i deres egen bil. Den, der svarer rigtigt på flest spørgsmål i dag, kører forrest og får mest ekstra Boosters.')}${err}
@@ -353,7 +353,7 @@ export function renderTeamPage({ view, account, me, ranked, boost, name, garage,
     ${how}`);
 }
 
-/* ---------- a stand-in for Firestore (tests, and the local race preview on a development host) ---------- */
+/* En stedfortræder for Firestore (til tests og til den lokale løbsforhåndsvisning på en udviklingsvært) */
 export function memoryFirestore(uid, seed = {}) {
   const docs = new Map(Object.entries(seed)), listeners = new Set();
   const path = (...p) => p.join('/');

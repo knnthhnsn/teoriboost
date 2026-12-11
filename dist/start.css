@@ -1,9 +1,9 @@
-/* Start page + intro. Full-bleed, no app chrome: the first minute should feel like a game's title screen. */
+/* Startside + intro. Fuld bredde, ingen app-krom: det første minut skal føles som et spils titelskærm. */
 body.start-mode .topbar,body.start-mode .sidebar,body.start-mode #mobile-nav,body.start-mode .experience-status{display:none!important}
 body.start-mode #main{padding:0!important;max-width:none}
 body.start-mode{background:#FFFFFF}
 
-/* ---------- hero ---------- */
+/* hero */
 .start-hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:12px 16px 20px;
   background:radial-gradient(120% 60% at 50% 18%,#FFD60A 0,#FEFFED 62%)}
 .start-top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
@@ -19,7 +19,7 @@ body.start-mode{background:#FFFFFF}
 .start-show{position:relative;margin:0 auto;width:min(100%,460px)}
 .start-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;text-align:center;margin-top:-4px}
 
-/* kinetic headline: every word rises into place, then "smil" gets underlined by hand */
+/* kinetisk overskrift: hvert ord stiger på plads, og så får "smil" en understregning tegnet i hånden */
 .start-title{margin:0;font:800 clamp(34px,10.4vw,68px)/1.02 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
 .kl{display:block}
 .kw{display:inline-block;animation:word-rise .8s var(--spring) both;animation-delay:calc(var(--w) * 70ms + 250ms)}
@@ -37,7 +37,7 @@ body.start-mode{background:#FFFFFF}
 .start-chips li:nth-child(1){animation-delay:1.05s}.start-chips li:nth-child(2){animation-delay:1.15s}.start-chips li:nth-child(3){animation-delay:1.25s}
 .start-chips b{font:800 15px var(--font-display)}
 
-/* topic ticker: an endless, quiet conveyor of what you'll learn */
+/* emneticker: et stille, endeløst transportbånd med det, du lærer */
 .start-ticker{overflow:hidden;margin:2px -16px;-webkit-mask:linear-gradient(90deg,transparent,#0F1215 12%,#0F1215 88%,transparent);mask:linear-gradient(90deg,transparent,#0F1215 12%,#0F1215 88%,transparent);animation:fade-up .7s 1.3s var(--out) both}
 .start-ticker > div{display:flex;gap:8px;width:max-content;animation:ticker 36s linear infinite}
 .start-ticker span{padding:5px 11px;border-radius:999px;background:#F4F5F7;color:#3A434C;font:700 13px var(--font-display);white-space:nowrap}
@@ -55,7 +55,7 @@ body.start-mode{background:#FFFFFF}
   color:var(--ink);font:800 16px var(--font-display);text-decoration:none}
 .start-fine{margin:0;color:var(--muted);font-size:13px}
 
-/* ---------- the glow-up machine ---------- */
+/* Glow-up-maskinen */
 .gu{position:relative;width:min(84vw,400px);aspect-ratio:1/1;margin:0 auto;isolation:isolate}
 .gu-rays{position:absolute;inset:-8%;z-index:-2;border-radius:50%;opacity:.8;
   background:repeating-conic-gradient(from 0deg,rgba(255,214,10,.55) 0 9deg,transparent 9deg 24deg);
@@ -100,7 +100,7 @@ body.start-mode{background:#FFFFFF}
 .gu.is-done .gu-to{opacity:1;color:var(--acid-text,#2F6F00);animation:pop-in .5s var(--spring)}
 .gu.is-done .gu-label{border-color:var(--accent-shadow,#C9A200);box-shadow:0 3px 0 var(--accent-shadow,#C9A200)}
 
-/* the cast floats around the machine */
+/* bilerne svæver rundt om maskinen */
 .start-cast{position:absolute;inset:0;pointer-events:none;z-index:3}
 .sc{position:absolute;width:23%;animation:pop-in .6s var(--spring) both}
 .sc .cast{display:block}.sc .cast-img{width:100%!important;filter:drop-shadow(0 6px 6px rgba(31,35,40,.16))}
@@ -110,7 +110,7 @@ body.start-mode{background:#FFFFFF}
 .sc--2 > .cast{animation-duration:3.4s;animation-delay:-1s}.sc--3 > .cast{animation-duration:4.8s;animation-delay:-2s}.sc--4 > .cast{animation-duration:3.8s;animation-delay:-.5s}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 
-/* ---------- intro steps ---------- */
+/* intro steps */
 .start-step{min-height:100svh;display:flex;flex-direction:column;padding:8px 16px 16px;max-width:560px;margin:0 auto;animation:step-in .45s var(--out)}
 @keyframes step-in{from{opacity:0;translate:28px 0}}
 .step-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px}
@@ -145,7 +145,7 @@ body.start-mode{background:#FFFFFF}
 .step-earn strong{display:block;font:800 17px var(--font-display)}.step-earn small{color:var(--muted);font-size:14px}
 .step-earn-icon{animation:bolt-glint 3s 1s var(--in-out) infinite}
 
-/* plan ready: checks draw themselves one after another */
+/* plan klar: flueben tegner sig selv, ét efter ét */
 .plan-hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}
 .plan-hero .cast{justify-content:center}.plan-hero .cast-img{width:150px!important}
 .plan-title{text-align:center}
@@ -159,7 +159,7 @@ body.start-mode{background:#FFFFFF}
 
 .fx-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 
-/* ---------- wide screens: copy left, machine right ---------- */
+/* wide screens: copy left, machine right */
 @media (min-width:900px){
   .start-hero{padding:20px 48px}
   .start-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;column-gap:48px}
@@ -173,8 +173,8 @@ body.start-mode{background:#FFFFFF}
 }
 @media (max-width:360px){.start-title{font-size:32px}.start-lead{font-size:15px}.step-option{min-height:56px}}
 
-/* Min bil: the dream-build button and modal */
-/* the dream-build button: the brand button (yellow in the dark theme, white in the light one) with a sparkle on an ink coin */
+/* Min bil: knappen og modalen til drømmebygning */
+/* drømmebygge-knappen: brandknappen (gul i mørkt tema, hvid i lyst) med en gnist på en blækmønt */
 .mybil-dream{--dream-coin:#1F2328;--dream-spark:#FFD60A;display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;min-height:50px;padding:0 22px 0 7px;border-radius:999px;border:0;
   background:var(--accent,#FFD60A);color:var(--accent-ink,#1F2328);font:800 16px var(--font-display);box-shadow:0 4px 0 var(--accent-shadow,#C9A200);
   transition:translate .12s,box-shadow .12s}
@@ -190,14 +190,14 @@ body.start-mode{background:#FFFFFF}
 .step-first{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:#FFFFFF;border:2px solid #C9A200;box-shadow:0 4px 0 #C9A200;animation:reveal .5s .45s var(--out) backwards}
 .step-first img{width:64px;height:64px;object-fit:contain;flex:none;animation:idle-wobble 3.4s var(--in-out) infinite}
 .step-first strong{display:block;font:800 16px var(--font-display)}.step-first small{color:var(--muted);font-size:14px}
-/* cars drive in and out of the machine: never let that widen the page */
+/* biler kører ind og ud af maskinen: lad det aldrig gøre siden bredere */
 .step-garage,.dream-modal{overflow:hidden}
 .start-step,.start-hero{overflow-x:clip}
 
-/* ---------- v2: a calm showroom instead of yellow rays and blobs ---------- */
+/* v2: et roligt showroom i stedet for gule stråler og klatter */
 .start-hero{background:linear-gradient(180deg,#F4F5F7 0,#F4F5F7 38%,#F4F5F7 64%,#F4F5F7 100%)}
 .start-blob{display:none}
-/* studio floor: a fine perspective grid that fades into the distance, and soft light from above */
+/* studiegulv: et fint perspektivgitter, der toner ud i det fjerne, og blødt lys ovenfra */
 .start-show{isolation:isolate}
 .start-show::before{content:"";position:absolute;left:-40%;right:-40%;bottom:4%;height:46%;z-index:-3;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(31,35,40,.075) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(31,35,40,.075) 0 1px,transparent 1px 44px);
@@ -205,13 +205,13 @@ body.start-mode{background:#FFFFFF}
   -webkit-mask:radial-gradient(60% 90% at 50% 100%,#0F1215 25%,transparent 75%);mask:radial-gradient(60% 90% at 50% 100%,#0F1215 25%,transparent 75%)}
 .start-show::after{content:"";position:absolute;left:5%;right:5%;top:-6%;height:80%;z-index:-2;pointer-events:none;
   background:radial-gradient(55% 60% at 50% 30%,rgba(254,255,237,0.95),rgba(255,255,255,0) 70%)}
-/* the machine: no rays, a neutral turntable with a soft contact shadow */
+/* maskinen: ingen stråler, en neutral drejeskive med en blød kontaktskygge */
 .gu-rays{display:none}
 .gu-ring{background:radial-gradient(closest-side,#FFFFFF 0,#F1F4F7 65%,#E3E8ED 100%);border:2px solid rgba(255,255,255,.9);
   box-shadow:0 8px 0 -2px #D5DCE3,0 22px 34px -8px rgba(31,35,40,.18)}
 .gu-ring::after{border:1.5px solid rgba(31,35,40,.08)}
 .gu.is-done .gu-ring{box-shadow:0 8px 0 -2px #D5DCE3,0 22px 34px -8px rgba(31,35,40,.18),0 0 0 4px rgba(255,214,10,.45)}
-/* the restore: a soft-edged reveal sweeping across, with a brief white glint on the car itself */
+/* genskabelsen: en blødt kantet afsløring, der fejer hen over, med et kort hvidt glimt på selve bilen */
 .gu-scan{display:none!important}
 .gu-after{clip-path:none;-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);
   -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -219,22 +219,22 @@ body.start-mode{background:#FFFFFF}
 @keyframes reveal-soft{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .gu-car.is-restored .gu-after{-webkit-mask-image:none;mask-image:none;animation:glint .7s ease-out}
 @keyframes glint{0%{filter:brightness(1.25) saturate(1.1)}100%{filter:none}}
-/* Keglen keeps the car company on the right */
+/* Keglen holder bilen med selskab til højre */
 .sc--kegle{position:absolute;right:-2%;top:50%;width:22%;animation:pop-in .6s .7s var(--spring) both}
 .sc--kegle > .cast{animation:float 4.4s var(--in-out) infinite}
-/* intro step 3 and the dream modal share the calmer stage */
+/* intro-trin 3 og drømme-modalen deler den roligere scene */
 .step-garage{background:linear-gradient(180deg,#F4F5F7,#F4F5F7 75%)!important}
-/* showroom backdrop: a studio wall meets the floor in a soft horizon, faded at the edges so it never reads as a box */
+/* showroom-baggrund: en studievæg møder gulvet i en blød horisont, toner ud i kanterne, så den aldrig ligner en kasse */
 .gu::before{content:"";position:absolute;inset:-4% -16% 4% -16%;z-index:-3;pointer-events:none;
   background:linear-gradient(180deg,#D9E1E9 0,#E9EEF3 52%,#DCE3EA 61%,#EEF2F5 62%,#F6F8FA 100%);
   -webkit-mask:radial-gradient(52% 54% at 50% 56%,#000 55%,transparent 100%);mask:radial-gradient(52% 54% at 50% 56%,#000 55%,transparent 100%)}
 .start-show::before{background:repeating-linear-gradient(90deg,rgba(31,35,40,.11) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(31,35,40,.11) 0 1px,transparent 1px 44px)}
 .step-garage .gu::before,.dream-modal .gu::before{inset:-2% -8% 2% -8%}
 
-/* ---------- v4: poster style, straight from the style reference ----------
-   A flat, saturated colour field and a flat organic colour blob under the vehicle. No place, no props,
-   no outlines on the background: the vehicle and the type carry the image. Brand colours for every vehicle: a white
-   poster, a grey tone-on-tone workshop and a yellow blob under the vehicle. */
+/* v4: plakatstil, direkte fra stilreferencen
+   En flad, mættet farvefelt og en flad, organisk farveklat under køretøjet. Ingen sted, ingen rekvisitter,
+   ingen konturer på baggrunden: køretøjet og typografien bærer billedet. Brandfarver til hvert køretøj: en hvid
+   plakat, en grå tone-i-tone-værksted og en gul klat under køretøjet. */
 .gu,.start-hero,.step-garage,.dream-modal{--poster:#FFFFFF;--blob:#FFD60A}
 .start-hero{background:var(--poster,#F4F5F7)!important;transition:background-color .7s var(--in-out)}
 body.start-mode{background:#F4F5F7}
@@ -242,13 +242,13 @@ body.start-mode{background:#F4F5F7}
 .step-garage{background:var(--poster,#F4F5F7)!important;border-color:#1F2328!important;box-shadow:0 4px 0 #1F2328!important;transition:background-color .7s var(--in-out)}
 .dream-modal{background:var(--poster,#FEFFED);border-radius:20px;padding:8px 0 4px;transition:background-color .7s var(--in-out)}
 .gu::before,.start-show::before,.start-show::after{display:none!important}
-/* the blob: flat, borderless, slightly irregular, breathing very slowly */
+/* klatten: flad, uden kant, let uregelmæssig, ånder meget langsomt */
 .gu-ring{left:0;right:0;bottom:9%;height:24%;background:var(--blob,#FFD60A)!important;border:0!important;box-shadow:none!important;
   border-radius:46% 54% 41% 59% / 58% 46% 54% 42%;transition:background-color .7s var(--in-out);animation:blob 9s var(--in-out) infinite}
 .gu-ring::after{display:none}
 .gu.is-done .gu-ring{box-shadow:none!important}
 @keyframes blob{50%{border-radius:55% 45% 58% 42% / 44% 58% 42% 56%;scale:1.03 .97}}
-/* type and button speak the same language as the art: ink and a thick black outline */
+/* typografi og knap taler samme sprog som illustrationen: blæk og en tyk sort kant */
 .start-hero .start-lead{color:#1F2328}
 .start-hero .kw-smile{color:#1F2328}
 .start-hero .kw-smile path{stroke:#fff}
@@ -257,7 +257,7 @@ body.start-mode{background:#F4F5F7}
 .start-hero .start-skip{color:#1F2328;text-decoration:underline;text-underline-offset:3px}
 .gu-label{border-color:#1F2328;box-shadow:0 3px 0 #1F2328}
 
-/* ---------- v5: the poster fades to white (Drivly-style), and a tone-on-tone workshop + road sits behind the car ---------- */
+/* v5: plakaten toner ud til hvid (Drivly-stil), og et tone-i-tone-værksted og en vej står bag bilen */
 @property --poster{syntax:'<color>';inherits:true;initial-value:#FFFFFF}
 .start-hero,.step-garage,.dream-modal{transition:--poster .8s var(--in-out)}
 .start-hero{background:linear-gradient(180deg,var(--poster) 0,color-mix(in oklab,var(--poster) 70%,#F4F5F7) 34%,color-mix(in oklab,var(--poster) 22%,#F4F5F7) 56%,#F4F5F7 74%)!important}
@@ -265,7 +265,7 @@ body.start-mode{background:#F4F5F7}
   .start-hero{background:radial-gradient(70% 90% at 72% 42%,var(--poster) 0,color-mix(in oklab,var(--poster) 60%,#F4F5F7) 38%,color-mix(in oklab,var(--poster) 16%,#F4F5F7) 64%,#F4F5F7 86%)!important}
 }
 .step-garage,.dream-modal{background:linear-gradient(180deg,var(--poster) 0,color-mix(in oklab,var(--poster) 88%,#FFFFFF) 100%)!important}
-/* the scene: flat shapes in darker tones of the poster colour, no outlines, faded at the edges */
+/* scenen: flade former i mørkere toner af plakatfarven, uden konturer, og de toner ud i kanterne */
 .gu-scene{position:absolute;inset:-4% -6% 0 -6%;width:112%;height:104%;z-index:-2;pointer-events:none;overflow:visible;
   -webkit-mask:radial-gradient(64% 62% at 50% 52%,#000 58%,transparent 100%);mask:radial-gradient(64% 62% at 50% 52%,#000 58%,transparent 100%)}
 .sc-open{fill:color-mix(in oklab,var(--poster) 82%,#0B1020)}
@@ -276,77 +276,77 @@ body.start-mode{background:#F4F5F7}
 .sc-dashes path:nth-child(2){animation-delay:-.43s}.sc-dashes path:nth-child(3){animation-delay:-.86s}
 @keyframes dash-run{0%{opacity:0;translate:0 -6px}25%{opacity:1}100%{opacity:1;translate:0 10px}}
 .sc-open,.sc-door,.sc-slat,.sc-road,.sc-dashes path{transition:fill .8s var(--in-out),stroke .8s var(--in-out)}
-/* the blob now reads as the vehicle's shadow on the road */
+/* klatten er nu køretøjets skygge på vejen */
 .gu-ring{bottom:10%;height:20%;opacity:.95}
-/* the type now sits on the pale end of the gradient: "smil." is ink with the yellow underline */
+/* typografien står nu på den lyse ende af overgangen: "smil." er blæk med den gule understregning */
 .start-hero .kw-smile{color:#1F2328}
 .start-hero .kw-smile path{stroke:var(--accent,#FFD60A)}
 
 
-/* no coloured blob: just a soft contact shadow so the vehicle stands on the road */
+/* ingen farveklat: kun en blød kontaktskygge, så køretøjet står på vejen */
 .gu-ring{background:radial-gradient(closest-side,rgba(11,16,32,.38),rgba(11,16,32,.16) 55%,rgba(11,16,32,0))!important;
   left:12%;right:12%;bottom:12%;height:9%;border-radius:50%!important;animation:none!important;opacity:1}
-/* same visual size and the same ground line for every vehicle (sizes from manifest bboxes) */
+/* samme visuelle størrelse og samme jordlinje for alle køretøjer (størrelser fra manifestets bboxes) */
 .gu-car[data-base="scooter"] :is(.gu-before,.gu-after){transform-origin:50% 88.3%;scale:0.771;translate:0 -8.3%}
 .gu-car[data-base="smallcar"] :is(.gu-before,.gu-after){transform-origin:50% 78.4%;scale:0.951;translate:0 1.6%}
 .gu-car[data-base="bigcar"] :is(.gu-before,.gu-after){transform-origin:50% 74.4%;scale:1.060;translate:0 5.6%}
 .gu-car[data-base="racecar"] :is(.gu-before,.gu-after){transform-origin:50% 68.7%;scale:1.220;translate:0 11.3%}
 .gu-ring{bottom:15.5%!important}
-/* Keglen stands on the floor in front of the vehicle, with its own little shadow */
+/* Keglen står på gulvet foran køretøjet med sin egen lille skygge */
 .sc--kegle{top:auto!important;bottom:5%;right:6%;width:19%;z-index:4}
 .sc--kegle::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:12%;z-index:-1;border-radius:50%;
   background:radial-gradient(closest-side,rgba(11,16,32,.34),rgba(11,16,32,0))}
 .sc--kegle > .cast{animation:none}
 @media (min-width:900px){.sc--kegle{bottom:7%;right:8%;width:16%}}
-/* the scooter keeps its original size and place; the cars grow to match it on the scooter's ground line */
+/* scooteren beholder sin oprindelige størrelse og plads; bilerne vokser til at matche den på scooterens jordlinje */
 .gu-car[data-base="scooter"] :is(.gu-before,.gu-after){scale:1;translate:0 0}
 .gu-car[data-base="smallcar"] :is(.gu-before,.gu-after){transform-origin:50% 78.4%;scale:1.205;translate:0 9.9%}
 .gu-car[data-base="bigcar"] :is(.gu-before,.gu-after){transform-origin:50% 74.4%;scale:1.213;translate:0 13.9%}
 .gu-car[data-base="racecar"] :is(.gu-before,.gu-after){transform-origin:50% 68.7%;scale:1.349;translate:0 19.6%}
 .gu-ring{bottom:7.5%!important}
-/* phones: breathing room between the vehicle and the title */
+/* telefoner: luft mellem køretøjet og titlen */
 @media (max-width:899px){.start-hero .start-copy{margin-top:26px}}
 @media (max-width:899px) and (max-height:700px){.start-hero .start-copy{margin-top:16px}}
 @media (max-width:899px) and (max-height:620px){.start-hero .gu{width:min(72vw,340px)}}
 
-/* the glow-up label's "from ... to": a drawn chevron in an asphalt disc, not a text arrow */
+/* "fra ... til"-etiketten for glow-up: en tegnet chevron i en asfaltskive, ikke en tekstpil */
 .gu-arrow{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F2328;vertical-align:-4px;margin:0 2px}
 .gu-arrow svg{width:13px;height:13px;fill:none;stroke:#FFD60A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---- The intro after the design manual (Figma: Forside, Knapper, Svarkort, Kort, Fremskridt) ----
-   The first screen is the manual's cover: signal yellow with white signal stripes and grit, the big ExtraBold
-   headline, and the dark button, which the manual keeps for yellow surfaces. The steps are white app pages
-   with the manual's components: a yellow progress bar on a grey track, answer cards, cards and the yellow button. */
+/* Introen efter designmanualen (Figma: Forside, Knapper, Svarkort, Kort, Fremskridt)
+   Første skærm er manualens forside: signalgul med hvide signalstriber og grus, den store ExtraBold-
+   overskrift og den mørke knap, som manualen beholder til gule flader. Trinene er hvide app-sider med
+   manualens komponenter: en gul fremskridtslinje på en grå bane, svarkort, kort og den gule knap. */
 body.start-mode .start-hero{background:repeating-linear-gradient(118deg,rgba(254,255,237,0.24) 0 56px,rgba(255,255,255,0) 56px 132px),var(--grain-ink) 0 0/200px 200px,#FFD60A!important}
 body.start-mode .start-hero .start-cta{background:#1F2328!important;color:#FEFFED!important;border:0!important;box-shadow:0 4px 0 rgba(15,18,21,0.5)!important;font:700 18px var(--font-display)}
 body.start-mode .start-hero .start-cta:active{translate:0 4px;box-shadow:none!important}
 body.start-mode .start-kicker{display:block;width:max-content;max-width:100%;margin:0 auto 10px;padding:6px 12px;border-radius:999px;background:#1F2328;color:#FFD60A;font:800 12px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
-/* the steps: white pages */
+/* trinene: hvide sider */
 body.start-mode .step-bar{height:12px;background:#E3E5E8}
 body.start-mode .step-bar i{background:#FFD60A;box-shadow:inset 0 -3px 0 #E8BC00}
 body.start-mode .step-bar i::after{background:rgba(254,255,237,0.55)}
-/* answer cards (Svarkort): white with a 2 px edge; chosen is light yellow with a yellow edge */
+/* svarkort (Svarkort): hvide med en 2 px kant. Det valgte er lysegult med en gul kant */
 body.start-mode .step-option{background:#FFFFFF;border:2px solid #E3E5E8;box-shadow:0 4px 0 #E3E5E8;border-radius:18px;padding:16px 18px}
 body.start-mode .step-option.is-on{background:#FFD60A;border-color:#E8BC00;box-shadow:0 4px 0 #C9A200}
-/* cards (Kort): 2 px Asfalt 200 edge and a 0 4 0 shadow in the same colour */
+/* kort (Kort): 2 px Asfalt 200-kant og en 0 4 0-skygge i samme farve */
 body.start-mode :is(.step-first,.step-earn,.plan-list li){background:#FFFFFF;border:2px solid #E3E5E8;box-shadow:0 4px 0 #E3E5E8;border-radius:18px}
-/* the steps' button is the primary yellow button */
+/* trinenes knap er den primære gule knap */
 body.start-mode .step-foot .start-cta{background:#FFD60A!important;color:#1F2328!important;border:0!important;box-shadow:0 4px 0 #C9A200!important;font:700 18px var(--font-display)}
 body.start-mode .step-foot .start-cta:active{translate:0 4px;box-shadow:none!important}
 @media (min-width:900px){body.start-mode .start-kicker{margin-left:0}}
 
-/* ---- Min bil: try on before buying, and "Bland min bil" ---- */
-/* the dice: a yellow die with ink pips in the ink coin */
+/* Min bil: prøv før du køber, og "Bland min bil" */
+/* terningen: en gul terning med blækfarvede prikker i blækmønten */
 .mybil-dream-ico svg rect{fill:var(--dream-spark)}
 .mybil-dream-ico svg circle.s{fill:var(--dream-coin);animation:none}
 .mybil-dream[data-mybil-shuffle]:active .mybil-dream-ico svg{animation:dice-roll .5s var(--out)}
 @keyframes dice-roll{from{rotate:-200deg;scale:.7}}
-/* locked: the price under the name, a padlock feel through the muted coin */
+/* låst: prisen under navnet, en fornemmelse af hængelås gennem den dæmpede mønt */
 .mybil-dream.is-locked{min-height:56px;padding-right:24px;text-align:left}
 .mybil-dream.is-locked > span:last-child{display:flex;flex-direction:column;line-height:1.15}
 .mybil-dream.is-locked small{display:flex;align-items:center;gap:4px;margin-top:2px;font:700 12px var(--font-text);opacity:.85}
 .mybil-dream:disabled{opacity:.6;cursor:not-allowed;box-shadow:none;translate:none}
-/* the bar under the car while you try something on */
+/* baren under bilen, mens du prøver noget på */
 .mybil-try{display:flex;align-items:center;gap:10px;margin:12px auto 0;max-width:520px;padding:8px 8px 8px 16px;border-radius:18px;background:#1F2328;color:#FEFFED;box-shadow:0 4px 0 #0F1215;animation:reveal .3s var(--out)}
 .mybil-try-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
 .mybil-try-text small{font:800 11px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:#FFD60A}
@@ -356,14 +356,14 @@ body.start-mode .step-foot .start-cta:active{translate:0 4px;box-shadow:none!imp
 .mybil-try-buy:disabled{background:#3A434C;color:#C2CCD6;box-shadow:none;cursor:not-allowed}
 .mybil-try-off{display:grid;place-items:center;flex:none;width:46px;height:46px;border:0;border-radius:14px;background:#3A434C;color:#FEFFED;cursor:pointer}
 .mybil-try-off svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-/* the part you try on: a dashed yellow edge, so it reads as "not bought yet" */
+/* delen du prøver: en stiplet gul kant, så den læses som "ikke købt endnu" */
 .mybil-item.is-trying{outline:3px dashed #E8BC00;outline-offset:-3px}
-/* the dice roll: the car shakes on its springs */
+/* terningekastet: bilen ryster på sine fjedre */
 .mybil-stage.is-shuffled .mybil-rig{animation:shuffle-shake .8s var(--spring)}
 @keyframes shuffle-shake{15%{translate:-6px 0;rotate:-2deg}30%{translate:6px -4px;rotate:2deg}45%{translate:-4px 0;rotate:-1deg}60%{translate:3px -2px;rotate:.5deg}}
 @media (prefers-reduced-motion:reduce){.mybil-try{animation:none}.mybil-stage.is-shuffled .mybil-rig{animation:none}}
 
-/* Founder test, 13 Nov 2026: steps left, the sign-up step, the plan reveal and the login gate. */
+/* Founder-test, 13. nov. 2026: trinene tilbage, tilmeldingstrinnet, planafsløringen og login-porten. */
 .step-left{margin:0;align-self:flex-start;font:800 13px var(--font-display);letter-spacing:.02em;color:#1F2328;background:#FFD60A;border-radius:999px;padding:4px 12px}
 .step-save-lead{text-align:center}
 .step-login{display:flex;flex-direction:column;gap:10px}
@@ -376,17 +376,17 @@ body.start-mode .step-foot .start-cta:active{translate:0 4px;box-shadow:none!imp
 .login-gate__actions{display:flex;flex-direction:column;gap:10px;text-align:left}
 .login-gate__fine{margin:0;color:var(--muted);font-size:14px}
 html[data-theme="dark"] .step-left{color:#1F2328}
-/* The intro is always light, also in dark theme, so the shared sign-in buttons stay light here. */
+/* Introen er altid lys, også i mørkt tema, så de delte login-knapper forbliver lyse her. */
 body.start-mode .step-login :is(.big-btn--ghost,.acc-row input){background:#FFFFFF;background-image:none;color:#1F2328;border:2px solid #E3E5E8;box-shadow:0 4px 0 #E3E5E8}
 body.start-mode .step-login :is(label,.acc-note,.acc-sync,.acc-link){color:#1F2328}
-/* Intro progress: four separate steps (one pill each) instead of one stripe, readable on both white and the yellow start screen. */
+/* Intro-fremskridt: fire separate trin (én pille hver) i stedet for én stribe, læsbart både på hvid og på den gule startskærm. */
 .step-bar{display:flex;gap:6px;height:12px;background:none!important;overflow:visible}
 .step-bar i,body.start-mode .step-bar i{position:static;flex:1;scale:none;animation:none;border-radius:999px;background:rgba(31,35,40,.16);box-shadow:none}
 .step-bar i.on,body.start-mode .step-bar i.on{background:#1F2328;transition:background .3s var(--spring,ease)}
 .step-bar i::after,body.start-mode .step-bar i::after{display:none}
 body:not(.start-mode) .step-bar i.on{background:var(--good,#58CC02)}
 
-/* Intro screen: night road with a soft street light (picked 14 Nov). The scooter picture sits in a soft card, no outline. */
+/* Introskærm: natlig vej med et blødt gadelys (valgt 14. nov.). Scooterbilledet står i et blødt kort uden kontur. */
 html body.start-mode .start-hero{background:
   conic-gradient(from 180deg at 50% -6%,transparent 0 158deg,rgba(254,255,237,.16) 158deg 202deg,transparent 202deg),
   radial-gradient(120% 70% at 50% 110%,rgba(15,18,21,.8),transparent 60%),

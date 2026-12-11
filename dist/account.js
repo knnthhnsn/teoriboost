@@ -1,9 +1,10 @@
-// Login (Firebase Auth) and keeping progress in sync with Firestore (EU).
-// Guests stay on the device without creating an account. Logging in with Google
-// or an e-mail link merges the device's progress into the account and keeps the two in sync from then on.
-// The anonymous session never holds cloud data, so "upgrading" is a merge, not an account link: that also
-// works when the Google account already exists, and a failed link can't use up a one-time e-mail link.
+// Login (Firebase Auth) og synkronisering af fremskridt med Firestore (EU).
+// Gæster bliver på enheden uden at oprette en konto. Login med Google
+// eller et e-mail-link flettes enhedens fremskridt ind i kontoen, og de holdes synkroniseret fra da af.
+// Gæstesessionen har aldrig skydata, så "opgradering" er en sammenfletning og ikke en kontokobling. Det
+// virker også når Google-kontoen allerede findes, og et mislykket link kan ikke bruge op et engangs-e-maillink.
 import { packProgress, unpackProgress } from './cloud-merge.js';
+import { clearAiUsageForAccount } from './ai-usage.js';
 
 export const SDK_URL = 'https://www.gstatic.com/firebasejs/12.18.0/';
 const EMAIL_KEY = 'teoriboost.emailForSignIn';
@@ -30,8 +31,8 @@ const CANCELLED = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 
 export const friendly = e => MESSAGES[e?.code] || 'Vi kunne ikke gennemføre det lige nu. Prøv igen om lidt.';
 
 /**
- * adapters: read() -> { learning, intro, mybil, order }; merge(remote) folds the account's copy into this
- * device; clear() removes the learner's data from this device (log out, delete account).
+ * adaptere: read() -> { learning, intro, mybil, order }; merge(remote) fletter kontoens kopi ind på
+ * denne enhed; clear() fjerner elevens data fra enheden (log ud, slet konto).
  */
 export function createAccount({ config, adapters, load = loadFirebase, storage = globalThis.localStorage, win = globalThis.window, now = () => Date.now() }) {
   let fb, auth, db, uid = null, timer = 0, lastSent = '', lastPull = 0, paused = false, pendingHref = '';
@@ -40,7 +41,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
   const set = patch => { status = { ...status, ...patch }; subs.forEach(f => f(status)); };
   const userDoc = id => fb.doc(db, 'users', id);
 
-  /* ---------- sync ---------- */
+  /* sync */
   async function pull() {
     const snap = await fb.getDoc(userDoc(uid)); lastPull = now();
     if (snap.exists()) adapters.merge(unpackProgress(snap.data()));
@@ -48,7 +49,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
   async function push(force = false) {
     if (!uid || paused) return;
     const packed = packProgress(adapters.read()), sig = JSON.stringify(packed);
-    if (!force && sig === lastSent) return; // nothing new since the last save
+    if (!force && sig === lastSent) return; // Intet nyt siden sidste gem
     set({ syncing: true });
     try { await fb.setDoc(userDoc(uid), { ...packed, v: 1, updatedAt: fb.serverTimestamp() }); lastSent = sig; set({ syncing: false, syncedAt: now(), error: null }); }
     catch { set({ syncing: false, error: 'Vi kunne ikke gemme i din konto lige nu. Vi prøver igen af os selv.' }); }
@@ -58,7 +59,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
     try { await pull(); await push(true); }
     catch { set({ syncing: false, error: 'Vi kunne ikke hente din fremgang lige nu. Vi prøver igen af os selv.' }); }
     clearInterval(timer); timer = setInterval(() => void push(), PUSH_EVERY);
-    timer?.unref?.(); // (Node, in tests) the save timer must not keep the process alive
+    timer?.unref?.(); // (Node, i tests) gem-timeren må ikke holde processen i live
   }
   function stopSync() { clearInterval(timer); timer = 0; uid = null; lastSent = ''; }
   function onVisibility() {
@@ -67,7 +68,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
     else if (now() - lastPull > PULL_AFTER) pull().then(() => push()).catch(() => {});
   }
 
-  /* ---------- session ---------- */
+  /* session */
   function handle(user) {
     if (!user) { stopSync(); set({ state: 'anon', email: null, provider: null }); return; }
     if (user.isAnonymous) { stopSync(); set({ state: 'anon', email: null, provider: null }); return; }
@@ -75,25 +76,25 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
     set({ state: 'user', email: user.email, provider, ui: '', busy: false, error: null, sentTo: null });
     if (uid !== user.uid) { uid = user.uid; void startSync(); }
   }
-  /** Signs in to a real account and removes the anonymous session it replaces. */
+  /** Logger ind på en rigtig konto og fjerner den anonyme session, den erstatter. */
   async function replaceAnonymous(signIn) {
     const prev = auth.currentUser?.isAnonymous ? auth.currentUser : null;
     await signIn();
     handle(auth.currentUser);
     if (prev && prev.uid !== auth.currentUser?.uid) {
-      // SDK deleteUser would sign out the current user.
+      // SDK'ens deleteUser ville logge den aktuelle bruger ud.
       try {
         const idToken = await prev.getIdToken();
         await win.fetch(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${config.apiKey}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken })
         });
-      } catch {} // cleanup is best effort and must not disrupt sign-in
+      } catch {} // oprydning er best effort og må ikke forstyrre login
     }
   }
   async function finishEmailLink(email) {
     await replaceAnonymous(() => fb.signInWithEmailLink(auth, email, pendingHref));
     storage.removeItem(EMAIL_KEY); pendingHref = '';
-    win.history.replaceState(null, '', win.location.pathname); // drop the one-time code from the address
+    win.history.replaceState(null, '', win.location.pathname); // fjern engangskoden fra adressen
     win.location.hash = 'profil';
   }
 
@@ -110,7 +111,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
         await auth.authStateReady();
         const email = storage.getItem(EMAIL_KEY);
         if (email) await finishEmailLink(email).catch(e => set({ error: friendly(e) }));
-        else { set({ ui: 'finish' }); win.location.hash = 'profil'; } // opened on another device: ask for the address
+        else { set({ ui: 'finish' }); win.location.hash = 'profil'; } // åbnet på en anden enhed: bed om adressen
       }
       fb.onAuthStateChanged(auth, handle);
     } catch (e) {
@@ -118,7 +119,7 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
     }
   }
 
-  /* ---------- actions ---------- */
+  /* actions */
   async function signInGoogle() {
     if (!auth) return; set({ error: null });
     try { await replaceAnonymous(() => fb.signInWithPopup(auth, new fb.GoogleAuthProvider())); }
@@ -144,24 +145,44 @@ export function createAccount({ config, adapters, load = loadFirebase, storage =
   async function deleteAccount() {
     const user = auth?.currentUser; if (!user || user.isAnonymous) return;
     set({ busy: true, error: null }); paused = true; clearInterval(timer);
+    let cleanupToken;
     try {
-      await adapters.beforeDelete?.(); // e.g. leave the team, so nothing of the learner is left behind there
+      await adapters.beforeDelete?.(); // f.eks. forlad holdet, så intet af eleven bliver liggende der
+      try { cleanupToken = await user.getIdToken(); } catch { /* Tillad at Firebase-kontoen slettes. */ }
       await fb.deleteDoc(userDoc(user.uid));
       await fb.deleteUser(user);
-      adapters.clear(); win.location.reload();
-    } catch (e) { set({ busy: false, ui: '', error: friendly(e) }); } // sync stays paused so the document isn't written again
+    } catch (e) {
+      set({ busy: false, ui: '', error: friendly(e) });
+      return; // synkronisering er sat på pause, så dokumentet ikke skrives igen
+    }
+    clearAiUsageForAccount(user.uid, storage);
+    adapters.clear();
+    // BILLING HOOK: brug kun token i hukommelsen, når Firebase har bekræftet sletningen.
+    for (let attempt = 0; cleanupToken && attempt < 2; attempt++) {
+      try {
+        const response = await win.fetch('/api/billing/account-cleanup', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { Authorization: 'Bearer ' + cleanupToken },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (response.ok) { win.location.reload(); return; }
+        if (response.status < 500 && response.status !== 409) break;
+      } catch { /* Prøv igen ved en midlertidig fejl med samme token. */ }
+    }
+    set({ busy: false, ui: '', error: 'Kontoen er slettet. Vi kunne ikke bekræfte, at Sneglen-kvoten blev ryddet. Kontakt TeoriBoost, hvis du vil have det undersøgt.' });
   }
 
   return {
     init, signInGoogle, sendEmailLink, confirmEmail, signOutUser, deleteAccount,
     status: () => status,
     identity: () => auth?.currentUser ? {uid:auth.currentUser.uid,isAnonymous:auth.currentUser.isAnonymous===true} : null,
-    // BILLING HOOK: the existing session token also identifies free, anonymous AI usage.
+    // BILLING HOOK: Den eksisterende session-token identificerer også gratis, anonym AI-brug.
     idToken: async () => { if(!auth)return null; await auth.authStateReady(); return auth.currentUser?.getIdToken() || null; },
     setUi: ui => set({ ui, error: null }),
     subscribe: fn => { subs.add(fn); return () => subs.delete(fn); },
     syncNow: () => push(),
-    /** Firestore for other features (the team race), only while signed in to a real account. */
+    /** Firestore til andre funktioner (holdkapløbet), kun mens der er logget ind på en rigtig konto. */
     firestore: async () => { const u = auth?.currentUser; return u && !u.isAnonymous ? { fb, db, uid: u.uid } : null; },
   };
 }

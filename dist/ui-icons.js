@@ -1,4 +1,4 @@
-// The app's own line icons (24×24, round caps, currentColor). Used everywhere an emoji might have been tempting.
+// Appens egne linjeikoner (24×24, runde ender, currentColor). Bruges overalt, hvor en emoji ellers kunne friste.
 const P = {
   flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.2 2.2-5.3 3.6-7 .4 1.7 1.3 2.9 2.4 3.5C11.3 8 12.4 5 15 3c-.1 2.6 1 4.4 2.3 6 1 1.3 1.7 2.9 1.7 4.9C19 18.2 16.1 21 12 21Z"/><path d="M12 21c-1.7 0-2.8-1.2-2.8-2.8 0-1.7 1.3-2.7 2.3-3.9.3 1.1 1 1.7 1.8 2 .5.2 1.5.9 1.5 2.1 0 1.5-1.2 2.6-2.8 2.6Z"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
@@ -22,11 +22,11 @@ const P = {
   grip: '<circle cx="9" cy="6.5" r="1.2" fill="currentColor"/><circle cx="15" cy="6.5" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="17.5" r="1.2" fill="currentColor"/><circle cx="15" cy="17.5" r="1.2" fill="currentColor"/>',
   list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 5.5h1v2M4.3 11h1.6l-1.6 2h1.6M4.3 16.5h1.5l-.8 1 .8 1H4.3"/>',
 };
-/** The drawn icons in the Common Side Effects style (assets/icons, made by tools/cse-assets.py). Content icons use them;
- *  the small functional glyphs (check, x, arrows, grip, repeat, bolt) stay line icons. */
+/** De tegnede ikoner i Common Side Effects-stilen (assets/icons, lavet af tools/cse-assets.py). Indholdsikoner bruger dem;
+ *  de små funktionelle glyffer (flueben, x, pile, greb, gentag, lyn) forbliver linjeikoner. */
 export const ICON_ART = new Set(['book', 'wheel', 'exam', 'car', 'ai', 'profile', 'target', 'calendar', 'clock', 'trend', 'gauge', 'list', 'stop', 'bike', 'yield', 'light', 'clipboard']);
 const art = (name, cls, label) => `<img class="icon-art ${cls}" src="assets/icons/${name}.webp" ${label ? `alt="${label}"` : 'alt="" aria-hidden="true"'} decoding="async">`;
-/** Icon: the drawn one when there is one, else an inline SVG. Decorative by default (aria-hidden); pass a label to make it meaningful. */
+/** Ikon: det tegnede, hvis der findes et, ellers en inline SVG. Dekorativt som standard (aria-hidden); giv en label, hvis det skal betyde noget. */
 export function ico(name, { cls = '', label = '' } = {}) {
   if (ICON_ART.has(name)) return art(name, `ui-ico ${cls}`, label);
   const body = P[name]; if (!body) return '';
@@ -34,9 +34,9 @@ export function ico(name, { cls = '', label = '' } = {}) {
 }
 export const ICON_NAMES = Object.keys(P);
 
-// Duotone icons for the menu and chips: a soft filled shape (.d) behind a clean outline (.s).
-// The fill takes the same colour at low opacity, so an icon reads as one shape in any tint, and as
-// white-on-colour when its tile is active.
+// Duotone-ikoner til menuen og chips: en blød, udfyldt form (.d) bag en ren kontur (.s).
+// Fyldet får samme farve med lav opacitet, så et ikon virker som én form i enhver nuance, og
+// hvid på farve, når dets flise er aktiv.
 const DUO = {
   book: { d: '<path d="M2.8 5.6c3.4-1 6.4-.6 9.2 1.4V20c-2.8-1.9-5.8-2.4-9.2-1.4Z"/><path d="M21.2 5.6c-3.4-1-6.4-.6-9.2 1.4V20c2.8-1.9 5.8-2.4 9.2-1.4Z"/>',
           s: '<path d="M2.8 5.6c3.4-1 6.4-.6 9.2 1.4 2.8-2 5.8-2.4 9.2-1.4v13c-3.4-1-6.4-.5-9.2 1.4-2.8-1.9-5.8-2.4-9.2-1.4Z"/><path d="M12 7v13"/><path d="M15.6 5.5v5.2l1.7-1.2 1.7 1.2V5.3"/>' },
@@ -59,26 +59,26 @@ const DUO = {
   calendar: { d: '<path d="M3.5 8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v2h-17Z"/>',
               s: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>' },
 };
-/** Menu and chip icon: the drawn one when there is one, else a duotone SVG. */
+/** Ikon til menuen og chips: det tegnede, hvis der findes et, ellers en duotone SVG. */
 export function duo(name, { cls = '' } = {}) {
   if (ICON_ART.has(name)) return art(name, `duo ${cls}`, '');
   const i = DUO[name]; if (!i) return '';
   return `<svg class="duo ${cls}" viewBox="0 0 24 24" aria-hidden="true"><g class="d">${i.d}</g><g class="s">${i.s}</g></svg>`;
 }
 export const DUO_NAMES = Object.keys(DUO);
-/** The streak flame's level: 0 burnt out (no streak), 1 first days, 2 from 3 days, 3 from a week, 4 from 30 days (the
- *  streak medals' steps); 5 is the comeback flame, shown when a broken streak starts again (see mirror-hero.js). */
+/** Stime-flammens niveau: 0 brændt ud (ingen stime), 1 de første dage, 2 fra 3 dage, 3 fra en uge, 4 fra 30 dage (trinene
+ *  for stime-medaljerne); 5 er comeback-flammen, vist når en brudt stime starter igen (se mirror-hero.js). */
 export const flameLevel = streak => streak >= 30 ? 4 : streak >= 7 ? 3 : streak >= 3 ? 2 : streak >= 1 ? 1 : 0;
-/** The streak flame's drawing for a level (assets/flame; the dancing version is flame.riv). Shown until Rive takes
- *  over, and instead of it with reduced motion. */
+/** Stime-flammens tegning for et niveau (assets/flame; den dansende version er flame.riv). Vises, indtil Rive overtager,
+ *  og i stedet for den ved reduceret bevægelse. */
 export function flameArt(level = 2) {
   return `<img class="flame-art" src="assets/flame/L${level}-idle.webp" alt="" decoding="async">`;
 }
 
-/** The menu's icons: a set of their own, drawn as die-cut stickers so they read on white, graphite and the yellow
- *  active tab (assets/nav, made by tools/cse-assets.py). */
+/** Menuens ikoner: et eget sæt, tegnet som stansede klistermærker, så de kan læses på hvid, grafit og den gule
+ *  aktive fane (assets/nav, lavet af tools/cse-assets.py). */
 export const navIcon = name => `<img class="nav-art" src="assets/nav/${name === 'profile' ? `profile-${avatarPref()}` : name}.webp" alt="" aria-hidden="true" decoding="async">`;
-/** The profile pictures the learner picks between (Din profil); the choice is also the menu's profile icon. */
+/** Profilbillederne eleven kan vælge imellem (Din profil); valget er også menuens profilikon. */
 export const AVATARS = Object.freeze([['key', 'Bilnøglen'], ['snail', 'Kørekortet med Sneglen'], ['helmet', 'Racerhjelmen']]);
 const AVATAR_KEY = 'teoriboost.avatar';
 export function avatarPref(store = globalThis.localStorage) {
@@ -86,6 +86,6 @@ export function avatarPref(store = globalThis.localStorage) {
 }
 export function setAvatarPref(id, store = globalThis.localStorage) {
   if (!AVATARS.some(([a]) => a === id)) return false;
-  try { store?.setItem(AVATAR_KEY, id); } catch { /* storage blocked: the choice lasts this visit */ }
+  try { store?.setItem(AVATAR_KEY, id); } catch { /* lagring blokeret: valget gælder kun dette besøg */ }
   return true;
 }

@@ -1,14 +1,14 @@
-// The Firebase web app's config (Firebase console > Project settings > Your apps > TeoriBoost web).
-// It is not a secret: it names the project; access is decided by firebase/firestore.rules.
-// Set it to null to switch login and sync off (the app is then local-only, as before).
+// Firebase-webappens konfiguration (Firebase-konsol > Projektindstillinger > Dine apps > TeoriBoost web).
+// Den er ikke en hemmelighed: den navngiver projektet; adgang styres af firebase/firestore.rules.
+// Sæt den til null for at slå login og synkronisering fra (appen er så kun lokal, som før).
 
-// On the live site, Google's login window runs on our own domain (vercel.json passes /__/auth/ on to
-// teoriboost.firebaseapp.com), so browsers that cut off cross-site windows still let it answer.
-// Firebase always uses https for this, so anywhere else (localhost) keeps the project's own domain.
+// På den live side kører Googles loginvindue på vores eget domæne (vercel.json sender /__/auth/ videre til
+// teoriboost.firebaseapp.com), så browsere, der afbryder vinduer på tværs af sites, stadig lader det svare.
+// Firebase bruger altid https til dette, så andre steder (localhost) beholder projektets eget domæne.
 const OWN_DOMAINS = ['app.teoriboost.dk', 'teoriboost.vercel.app'];
 const here = globalThis.location?.hostname;
 
-// The team's open copies have no login at all (16 Nov 2026): progress stays on the device, and onboarding skips the sign-in step.
+// De åbne kopier af holdet har slet ingen login (16. nov. 2026): fremskridt bliver på enheden, og introduktionen springer loginsiden over.
 const OPEN_HOSTS = ['teoriboost.vercel.app', 'teoriboost-team.web.app', 'teoriboost-team.firebaseapp.com'];
 
 export const FIREBASE_CONFIG = OPEN_HOSTS.includes(here) ? null : {

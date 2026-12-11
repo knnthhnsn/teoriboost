@@ -16,6 +16,7 @@ import {
   getJourneyStep, nextJourneyActionId, JOURNEY_ACTIONS
 } from './journey-session.js';
 import { getDailySummary, getJourneyRecommendations } from './journey-core.js';
+import { LESSON_ANIMS, animEnabled, unlockAnimAudio, mountLessonAnim } from './lesson-anims.js';
 import { renderWhy, toOwnOrder, renderLessonSummary } from './lesson-summary.js';
 
 const CONTENT = { questions: QUESTIONS, lessons: LESSONS };
@@ -31,16 +32,16 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
 const response = value => Array.from({ length: 4 }, (_, index) => (
   typeof value?.[index] === 'boolean' ? value[index] : null
 ));
-// Design manual: bold the words that decide a rule (skal, må, bør) and the negations learners misread.
+// Designmanual: fed de ord, der afgør en regel (skal, må, bør), og de negationer, eleverne ofte læser forkert.
 const KEY_WORDS = /(^|[^\p{L}])(ikke|ingen|aldrig|skal|må|bør)(?=[^\p{L}]|$)/giu;
 const emph = text => esc(text).replace(KEY_WORDS, '$1<strong class="kw-rule">$2</strong>');
-// Long rule cards read as short paragraphs (same words, so the recorded voice still matches).
+// Lange regelkort læses som korte afsnit (de samme ord, så den indspillede stemme stadig passer).
 const paras = text => {
   const value = String(text || '');
   if (value.length < 240) return `<p class="jp-lead">${esc(value)}</p>`;
   const parts = value.split(/(?<=[.!?])\s+(?=[A-ZÆØÅ])/u), out = [];
   for (const part of parts) { if (out.length && (out[out.length - 1] + ' ' + part).length <= 170) out[out.length - 1] += ' ' + part; else out.push(part); }
-  // the first chunk is the lead; the rest are points, with the words before a colon as the point's own heading
+  // det første stykke er indledningen; resten er punkter, og ordene før et kolon er punktets egen overskrift
   return out.map((p, i) => {
     if (i === 0) return `<p class="jp-lead">${esc(p)}</p>`;
     const m = /^([^:.]{3,56}):\s+(.+)$/su.exec(p);
@@ -61,7 +62,7 @@ function firstUnanswered(answers) {
   return index < 0 ? 3 : index;
 }
 
-/** Page-local controller. Factual content stays in the existing source-reviewed bank. */
+/** Sidelokal controller. Det faktiske indhold ligger i den eksisterende, kildegennemgåede bank. */
 export function createJourneyPlayer({
   host, getState, persist, onAssess, onComplete, onExperience = () => {}, onResult = () => {}, narrator, notify = () => {}
 }) {
@@ -69,12 +70,13 @@ export function createJourneyPlayer({
   let ui = null;
   let section = null;
   let visual = null, cardVisual = null;
+  let anim = null, animAutoplay = false, animGeneration = 0; // lektionsanimationen i vend-kortet (pilot)
   let disposed = false;
   let transitionTimer = null;
   let transitionGeneration = 0;
   let activeAnimation = null;
   let choiceLocked = false;
-  let streak = 0; // right statements in a row, for the rising pitch
+  let streak = 0; // rigtige udsagn i træk, til den stigende tonehøjde
   let lastProgressPercent = null;
   let lastRenderedStage = null;
 
@@ -181,7 +183,7 @@ export function createJourneyPlayer({
       <div class="journey-step-intro journey-step-intro--compact"><span class="journey-kicker">KORT ${currentIndex + 1} AF 3</span>${voiceButton('lesson', 'Lyt til alle tre kort')}</div>
       ${audioView}
       <article class="journey-focus-card"><span class="lesson-number">${currentIndex + 1}</span><div>${(() => { const sq = lessonScene(QUESTIONS, section.id, currentIndex, card.title + ' ' + card.body); return sq ? `<div class="jp-card-scene">${renderQuestionVisual(sq)}</div>` : ''; })()}<h2>${esc(card.title)}</h2><div class="jp-card-text">${paras(card.body)}</div>${refs(card.sourceIds, card.sourceLocator)}</div></article>
-      <div class="journey-control-dock"><p>${session.kind === 'review' ? 'Prøv selv først. Forklaringen kommer bagefter.' : 'Ét kort ad gangen.'}</p><button class="btn btn-primary" type="button" data-journey-card="${currentIndex}">${currentIndex === 2 ? 'Brug reglen' : 'Næste kort'}</button></div>
+      <div class="journey-control-dock"><p>${session.kind === 'review' ? 'Læs forklaringen, når du har svaret.' : 'Ét kort ad gangen.'}</p><button class="btn btn-primary" type="button" data-journey-card="${currentIndex}">${currentIndex === 2 ? 'Brug reglen' : 'Næste kort'}</button></div>
     </section>`;
   }
 
@@ -204,7 +206,7 @@ export function createJourneyPlayer({
   function assessmentDock() {
     const completed = ui.answers.every(value => value !== null);
     const statements = currentQuestion()?.statements ?? [];
-    // each dot shows its verdict as an icon and in its label: right, wrong, or the number while it is open
+    // hver prik viser sin dom som et ikon og i sin label: rigtig, forkert, eller tallet, mens den er åben
     const dot = (answer, index) => {
       const mark = answer === null ? '' : answer === statements[index]?.correct ? 'right' : 'wrong';
       return `<button type="button" data-journey-statement="${index}" class="${index === ui.statementIndex ? 'current' : ''} ${answer !== null ? 'answered' : ''} ${mark}" aria-label="Gå til udsagn ${index + 1}${mark ? (mark === 'right' ? ', rigtigt' : ', forkert') : ''}" ${index === ui.statementIndex ? 'aria-current="step"' : ''}>${mark ? ico(mark === 'right' ? 'check' : 'x') : index + 1}</button>`;
@@ -251,7 +253,7 @@ export function createJourneyPlayer({
       : '';
     return `<section class="journey-assessment">
       ${notice}
-      <header class="journey-exercise-context"><span class="journey-kicker">${session.kind === 'review' && (currentStep.stage === 'apply' || feedback?.stage === 'apply') ? 'PRØV SELV <span class="tb-stripes" aria-hidden="true"></span> FØR KORTENE' : 'VURDÉR FIRE UDSAGN'}</span><h2>${esc(question.prompt)}</h2><p class="question-context">${esc(question.context)}</p>${voiceButton('question', 'Læs situationen op')}</header>
+      <header class="journey-exercise-context"><span class="journey-kicker">${session.kind === 'review' && (currentStep.stage === 'apply' || feedback?.stage === 'apply') ? 'HENT REGLEN FREM, FØR DU SER KORTENE' : 'VURDÉR FIRE UDSAGN'}</span><h2>${esc(question.prompt)}</h2><p class="question-context">${esc(question.context)}</p>${voiceButton('question', 'Læs situationen op')}</header>
       ${renderQuestionVisual(question)}
       <section class="journey-statement-panel"><div class="journey-statement-head"><span>UDSAGN</span><b><span data-journey-statement-count aria-hidden="true">${ui.statementIndex + 1} / 4</span><span class="journey-sr-only" data-journey-statement-announcement aria-live="polite" aria-atomic="true">Udsagn ${ui.statementIndex + 1} af 4</span></b></div><div class="journey-statement-stage">${statementMarkup(question, ui.statementIndex, { disabled: Boolean(feedback) })}</div></section>
       ${feedback ? feedbackTray(question) : assessmentDock()}
@@ -260,20 +262,21 @@ export function createJourneyPlayer({
 
   function writingForm(stage, label, placeholder) {
     const draft = stage === 'transfer' ? ui.transferDraft : ui.recallDraft;
-    return `<div class="journey-writing-form"><label for="journey-open-answer">${label}</label><textarea id="journey-open-answer" maxlength="${RESPONSE_LIMIT}" rows="4" placeholder="${esc(placeholder)}">${esc(draft)}</textarea><div class="journey-writing-actions"><button type="button" class="btn btn-secondary" data-journey-cancel-writing>Svar i hovedet i stedet</button><button type="button" class="btn btn-primary" data-journey-open-submit ${draft.trim() ? '' : 'disabled'}>Sammenlign</button></div></div>`;
+    return `<div class="journey-writing-form"><label for="journey-open-answer">${label}</label><textarea id="journey-open-answer" maxlength="${RESPONSE_LIMIT}" rows="4" placeholder="${esc(placeholder)}">${esc(draft)}</textarea><div class="journey-writing-actions"><button type="button" class="btn btn-secondary" data-journey-cancel-writing>Tilbage</button><button type="button" class="btn btn-primary" data-journey-open-submit ${draft.trim() ? '' : 'disabled'}>Sammenlign</button></div></div>`;
   }
 
   function responseDock(stage, currentStep) {
     if (currentStep.revealed) {
       if (stage === 'recall') {
-        return `<div class="journey-control-dock journey-self-check"><p>Vurdér selv. Ingen bedømmer dine ord automatisk.</p><button class="btn btn-secondary" type="button" data-journey-self-check="needs-review">Øv den igen senere</button><button class="btn btn-primary" type="button" data-journey-self-check="remembered">Jeg havde det vigtigste med</button></div>`;
+        return `<div class="journey-control-dock journey-self-check"><p>Vidste du det, før du vendte kortet?</p><button class="btn btn-secondary" type="button" data-journey-self-check="needs-review">Øv den igen senere</button><button class="btn btn-primary" type="button" data-journey-self-check="remembered">Det vidste jeg</button></div>`;
       }
-      return `<div class="journey-control-dock"><p>Sammenlign handling og begrundelse.</p><button class="btn btn-primary" type="button" data-journey-transfer-next>Forklar med egne ord</button></div>`;
+      return `<div class="journey-control-dock"><button class="btn btn-primary" type="button" data-journey-transfer-next>Videre</button></div>`;
     }
     if (currentStep.committed) {
-      return `<div class="journey-control-dock"><p>Se svaret, og sammenlign med dit eget.</p><button class="btn btn-primary" type="button" data-journey-reveal="${stage}">Vis svaret</button></div>`;
+      return `<div class="journey-control-dock"><button class="btn btn-primary" type="button" data-journey-reveal="${stage}">Vend kortet</button></div>`;
     }
-    return `<div class="journey-control-dock journey-response-choice"><p>Hvordan vil du svare?</p><button class="btn btn-secondary" type="button" data-journey-write="${stage}">Skriv med egne ord</button><button class="btn btn-primary" type="button" data-journey-mental="${stage}">Jeg har mit svar</button></div>`;
+    // Kortet vendes med ét tryk: man tænker svaret selv og ser det bagefter, ingen skrivefelt
+    return `<div class="journey-control-dock"><p>Tænk over svaret, og vend så kortet.</p><button class="btn btn-primary" type="button" data-journey-flip="${stage}">${stage === 'transfer' ? 'Vis hvad du gør' : 'Vis svaret'}</button></div>`;
   }
 
   function openStepView(currentStep) {
@@ -282,12 +285,15 @@ export function createJourneyPlayer({
     const voiceKind = isTransfer ? 'case' : 'recall';
     const answer = currentStep.answer;
     const ownAnswer = currentStep.responseMode === 'written'
-      ? `<div class="journey-own-answer"><span>DIT SKRIFTLIGE SVAR</span><p>${esc(answer)}</p></div>`
+      ? `<div class="journey-own-answer"><span>DIT SVAR</span><p>${esc(answer)}</p></div>`
       : '';
     const modelAnswer = currentStep.revealed
       ? (isTransfer
         ? `<div class="journey-model-answer"><h3>Handlingen</h3><p>${esc(currentStep.modelAnswer.action)}</p><h3>Derfor</h3><p>${esc(currentStep.modelAnswer.why)}</p>${voiceButton('answer', 'Lyt til handlingen')}${refs(currentStep.case.sourceIds, currentStep.case.sourceLocator)}</div>`
-        : `<div class="journey-model-answer"><h3>Sammenlign med forklaringen</h3><p>${esc(currentStep.modelAnswer)}</p>${voiceButton('recall-answer', 'Lyt til svaret')}</div>`)
+        : `<div class="journey-model-answer"><h3>Svaret</h3><p>${esc(currentStep.modelAnswer)}</p>${voiceButton('recall-answer', 'Lyt til svaret')}</div>`)
+      : '';
+    const animBox = isTransfer && currentStep.revealed && animEnabled() && LESSON_ANIMS[session.sectionId]
+      ? '<div class="journey-anim"><div class="journey-anim-stage" data-journey-anim aria-label="Animation af den rigtige handling"></div><button type="button" class="btn btn-secondary journey-anim-replay" data-journey-anim-replay>Se animationen igen</button></div>'
       : '';
     const writing = ui.writingStage === stage && !currentStep.committed
       ? writingForm(stage, isTransfer ? 'Hvad gør du, og hvorfor?' : 'Forklar reglen uden at kigge i kortene', isTransfer ? 'Hvad ville du gøre?' : 'Hvad husker du?')
@@ -297,7 +303,7 @@ export function createJourneyPlayer({
       <h2>${isTransfer ? 'Hvad ville du gøre?' : esc(currentStep.prompt)}</h2>
       ${isTransfer ? `<p class="journey-case-context">${esc(currentStep.case.context)}</p>` : ''}
       ${voiceButton(voiceKind, isTransfer ? 'Lyt til situationen' : 'Lyt til spørgsmålet')}
-      ${writing}${ownAnswer}${modelAnswer}${ui.writingStage === stage && !currentStep.committed ? '' : responseDock(stage, currentStep)}
+      ${writing}${ownAnswer}${animBox}${modelAnswer}${ui.writingStage === stage && !currentStep.committed ? '' : responseDock(stage, currentStep)}
     </section>`;
   }
 
@@ -324,7 +330,7 @@ export function createJourneyPlayer({
         ? `<a class="btn btn-secondary" href="${nextLink}">${next ? nextLabel : 'Åbn min rute'}</a><a class="btn btn-primary" href="#home">Til min rute</a>`
         : `<a class="btn btn-secondary" href="#home">Til min rute</a><a class="btn btn-primary" href="${nextLink}">${nextLabel}</a>`)
       : '<button class="btn btn-primary" type="button" data-journey-finish>Gem lektionen</button>';
-    // Boosters come once per lesson per day: before saving, this lesson earns them if it has no event today yet
+    // Boostere kommer én gang pr. lektion pr. dag: før der gemmes, får denne lektion dem, hvis den ikke har en hændelse i dag endnu
     const todays = (currentState.journey?.events || []).filter(e => e.kind === 'lesson' && e.sectionId === section.id && e.day === daily.day).length;
     const earns = session.finalizedAt ? todays === 1 : todays === 0;
     const firstTry = [evidence.apply, evidence.checkpoint].filter(x => x && !x.hadWrong).length;
@@ -351,6 +357,22 @@ export function createJourneyPlayer({
     if (cardScene) { const sq = QUESTIONS.find(q => q.id === cardScene.dataset.visualQuestion); if (sq) cardVisual = mountQuestionVisual(cardScene, sq, { onOpen: () => narrator?.stop() }); }
   }
 
+  // Animationen monteres efter hver tegning. Den spiller med lyd lige efter, at kortet er vendt; ellers vises slutbilledet stille.
+  async function mountAnim() {
+    const stage = host.querySelector('[data-journey-anim]'); if (!stage) return;
+    const autoplay = animAutoplay, gen = animGeneration; animAutoplay = false;
+    let voiceSrc = '';
+    try {
+      const [{ VOICE_PACK }, { voiceKey }] = await Promise.all([import('./voice-pack.js'), import('./voice-key.js')]);
+      const text = lessonAnswerVoiceParts(LESSONS[session.sectionId])[0];
+      voiceSrc = (text && VOICE_PACK.clips[voiceKey(text)]?.src) || '';
+    } catch { voiceSrc = ''; }
+    const handle = await mountLessonAnim(stage, session.sectionId, { autoplay, sound: state()?.settings?.sound !== false, voice: true, voiceSrc, reduced: reducedMotion() });
+    if (gen !== animGeneration || disposed) { handle?.dispose(); return; }
+    anim = handle;
+    if (!handle) stage.closest('.journey-anim')?.remove();
+  }
+
   function setProgress(percent, { animate = true } = {}) {
     const progress = host.querySelector('.journey-progress');
     const fill = progress?.querySelector('i');
@@ -374,6 +396,7 @@ export function createJourneyPlayer({
     visual = null;
     cardVisual?.dispose();
     cardVisual = null;
+    anim?.dispose(); anim = null; animGeneration++;
     narrator?.stop();
     const currentStep = step();
     const lesson = LESSONS[session.sectionId];
@@ -401,6 +424,7 @@ export function createJourneyPlayer({
       });
     }
     mountVisual();
+    mountAnim();
     if(currentStep.stage==='done' && session.finalizedAt)onResult(host.querySelector('.journey-lesson-done'),session);
     if (stageChanged) globalThis.scrollTo?.({ top: 0, behavior: 'instant' });
     lastRenderedStage = shownStage;
@@ -465,8 +489,8 @@ export function createJourneyPlayer({
     } else replace();
   }
 
-  // After the verdict has been on screen for `hold` ms: on to the next open statement, or check the situation
-  // when all four are answered. The hold is reading time, so it stays with reduced motion.
+  // Når dommen har været på skærmen i `hold` ms: videre til næste åbne udsagn, eller tjek situationen
+  // når alle fire er besvaret. Holdetiden er læsetid, så den bliver også ved med reduceret bevægelse.
   function scheduleNextStatement(index, hold) {
     const generation = ++transitionGeneration;
     choiceLocked = true;
@@ -492,7 +516,7 @@ export function createJourneyPlayer({
       button = host.querySelector('[data-journey-voice="lesson"]');
     }
     const getters = {
-      question: () => { const all = questionVoiceParts(question), i = ui.statementIndex; return ui.feedback ? all : [all[0], all[1 + 2 * i], all[2 + 2 * i]].filter(Boolean); }, // the situation and the statement on screen; the next one is read when it is asked for
+      question: () => { const all = questionVoiceParts(question), i = ui.statementIndex; return ui.feedback ? all : [all[0], all[1 + 2 * i], all[2 + 2 * i]].filter(Boolean); }, // situationen og udsagnet på skærmen; det næste læses, når det bliver bedt om
       feedback: () => questionFeedbackParts(question, { humor: state()?.settings?.humor === true, correct: ui.feedback?.correct === true }),
       lesson: () => lessonVoiceParts(lesson),
       case: () => lessonCaseVoiceParts(lesson),
@@ -527,7 +551,7 @@ export function createJourneyPlayer({
     onAssess?.(question, answers);
     const attempts = stage === 'apply' ? session.apply.attempts : session.checkpoint.attempts;
     const hadWrong = attempts.slice(0, -1).some(attempt => attempt.correct === false);
-    // a wrong statement already got its own sound when it was answered; only the whole situation right is new
+    // et forkert udsagn fik sin egen lyd, da det blev besvaret; kun at hele situationen er rigtig er nyt
     if (result.correct) experience('correct', { assessment: stage, hadWrong });
     save();
     render();
@@ -557,7 +581,7 @@ export function createJourneyPlayer({
         choice.classList.toggle('selected', selected);
         choice.setAttribute('aria-pressed', String(selected));
       });
-      // Right or wrong at once, in words and an icon (not colour alone). A run of right answers raises the pitch.
+      // Rigtigt eller forkert med det samme, i ord og et ikon (ikke kun farve). En række rigtige svar hæver tonehøjden.
       const right = value === currentQuestion()?.statements[index]?.correct;
       streak = right ? streak + 1 : 0;
       const card = button.closest('.journey-statement');
@@ -633,6 +657,14 @@ export function createJourneyPlayer({
       }
       return;
     }
+    if (button.hasAttribute('data-journey-flip')) {
+      const transfer = button.dataset.journeyFlip === 'transfer';
+      if (transfer && animEnabled() && LESSON_ANIMS[session.sectionId]) { unlockAnimAudio(); animAutoplay = true; }
+      if (runAction(transfer ? JOURNEY_ACTIONS.COMMIT_TRANSFER_MENTAL : JOURNEY_ACTIONS.COMMIT_RECALL_MENTAL)
+        && runAction(transfer ? JOURNEY_ACTIONS.REVEAL_TRANSFER : JOURNEY_ACTIONS.REVEAL_RECALL)) { save(); render(); }
+      return;
+    }
+    if (button.hasAttribute('data-journey-anim-replay')) { narrator?.stop(); void anim?.replay(); return; }
     if (button.hasAttribute('data-journey-mental')) {
       const type = button.dataset.journeyMental === 'transfer' ? JOURNEY_ACTIONS.COMMIT_TRANSFER_MENTAL : JOURNEY_ACTIONS.COMMIT_RECALL_MENTAL;
       if (runAction(type)) { save(); render(); }
@@ -740,6 +772,7 @@ export function createJourneyPlayer({
       disposed = true;
       cancelTransition();
       narrator?.stop();
+      anim?.dispose(); anim = null; animGeneration++;
       visual?.dispose();
       host.removeEventListener('click', click);
       host.removeEventListener('input', input);

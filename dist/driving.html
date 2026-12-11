@@ -297,7 +297,7 @@ button { font: inherit; color: inherit; }
       <h2 id="inc-title"></h2>
       <p class="lede" id="inc-lede"></p>
       <div class="rule"><p id="inc-rule"></p><small id="inc-source"></small></div>
-      <span class="penalty">NY START <span class="tb-stripes" aria-hidden="true"></span> SAMME REGEL</span>
+      <span class="penalty">PRØV IGEN MED SAMME REGEL</span>
       <button class="go" id="inc-btn" type="button">Kør videre</button>
     </section>
   </div>
@@ -1080,7 +1080,7 @@ import {loadGarage} from './mybil.js';
   function finish() { S.mode = 'result'; input.gas = input.brake = false; pedalClass(); for(const s of Object.values(S.sit))if(s.status==='pending')s.status='clean'; const all=Object.values(S.sit),total=all.length,clean = all.filter(s => s.status === 'clean').length;
     $('res-title').textContent = S.errors === 0 ? 'Rent kørt.' : 'Du kom frem. Øv fejlene nu.';
     $('res-lede').textContent = S.errors === 0 ? 'Ingen fejl. Kørelæreren har ingen bemærkninger.'
-      : clean === 0 ? 'Fejl i alle situationer. Vi tager dem én ad gangen.' : 'Gennemgå fejlene, og øv reglerne igen.';
+      : clean === 0 ? 'Det blev til fejl i alle situationer. Læs reglerne, og prøv igen.' : 'Det gjorde reglerne ikke alle sammen.';
     const rows = [['Rene situationer', clean + ' af ' + total, clean === total ? 'ok' : 'bad'], ['Fejl at øve', String(S.errors), S.errors ? 'bad' : 'ok'], ...(quizRun.asked?[['Spørgsmål rigtige', quizRun.right + ' af ' + quizRun.asked, quizRun.right===quizRun.asked ? 'ok' : 'bad']]:[]), ['Fartgrænse', '50 km/t', '']];
     $('res-sheet').innerHTML = rows.map(([k, v, c]) => `<div class="${c}"><dt>${k}</dt><dd>${v}</dd></div>`).join(''); $('result').hidden = false; $('res-btn').focus(); }
   const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;

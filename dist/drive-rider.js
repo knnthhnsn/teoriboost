@@ -1,10 +1,10 @@
-// The cyclist on the road in the driving lesson: the approved character as a card that always faces the
-// camera. The picture follows the side the camera is on, because the rider is seen from the front in the
-// mirrors and from behind once they have passed the car.
+// Cyklisten på vejen i kørselslektionen: den godkendte figur som et kort, der altid vender mod
+// kameraet. Billedet følger den side kameraet står på, fordi cyklisten ses forfra i
+// spejlene og bagfra, når de er kørt forbi bilen.
 const FRONT_URL = new URL('./assets/people-cse/a_cyclist.png', import.meta.url).href;
 const REAR_URL = new URL('./assets/people-cse/a_cyclist_rear.webp', import.meta.url).href;
 
-// The rider rides towards -z, so a camera at lower z is ahead of them and sees them from the front.
+// Cyklisten kører mod -z, så et kamera med lavere z står foran dem og ser dem forfra.
 export const riderViewFor = (cameraZ, riderZ) => cameraZ < riderZ ? 'front' : 'rear';
 
 export async function createRoadRider(THREE, attachBillboard, { height = 1.7 } = {}) {

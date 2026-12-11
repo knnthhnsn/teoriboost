@@ -6,8 +6,8 @@
 [data-grain="paper"]{background-image:linear-gradient(180deg,rgba(255,240,200,.05),rgba(255,240,200,0)),var(--tex-fine),var(--bg-prev,none)!important;background-size:auto,90px 90px,var(--bg-size,auto)!important;background-repeat:no-repeat,repeat,var(--bg-rep,repeat)!important}
 [data-grain="cel"]{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.16)),var(--bg-prev,none)!important;background-size:auto,var(--bg-size,auto)!important;background-repeat:no-repeat,var(--bg-rep,repeat)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
 
-/* big yellow tiles: smooth, the speckle only stays on small buttons */
+/* store gule fliser: glatte, prikkerne bliver kun på små knapper */
 [data-yellow][data-big][data-grain]{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%,rgba(0,0,0,.1))!important;background-size:auto!important;background-repeat:no-repeat!important}
 
-/* dark ink only on text that sits directly on bright yellow (marked by texture.js) */
+/* mørk tekst kun på tekst, der sidder direkte på klar gul (markeret af texture.js) */
 [data-ink-dark]{color:#1F2328!important}

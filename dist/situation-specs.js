@@ -1,25 +1,25 @@
-// joke: true on an actor hides it in the Prøve (exam mode), where the picture must stay neutral.
-// One entry per question that has a 3D situation. x: across the road (right = +), z: along it (ahead = -). Metres.
-// The learner's car is always yellow and drives forwards (-z) in the right-hand lane.
+// joke: true på en aktør skjuler den i Prøven (eksamenstilstand), hvor billedet skal være neutralt.
+// En post pr. spørgsmål, der har en 3D-situation. x: tværs over vejen (højre = +), z: langs vejen (fremad = -). Meter.
+// Køreskolebilen er altid gul og kører fremad (-z) i højre vognbane.
 const learner = (z = 0, x = 1.7) => ({ t: 'car', learner: true, x, z });
 export const SITUATIONS = Object.freeze({
-  // Landevej: one lane each way, cyclist and parked cars on the right, an oncoming car.
+  // Landevej: én vognbane hver vej, cyklist og parkerede biler til højre, en modkørende bil.
   'q-084': { road: 'country', actors: [learner(2), { t: 'cyclist', x: 3.2, z: -7 }, { t: 'parked', x: 4.7, z: -5, color: '#7C8FA0' }, { t: 'parked', kind: 'hatch', x: 4.7, z: -10, color: '#B5543A' }, { t: 'car', kind: 'hatch', x: -1.7, z: -26, dir: 'toward', color: '#5F7F6B' }] },
-  // Hovedvej krydset af sidevej: a slower car ahead, yield triangle on the side road.
+  // Hovedvej, der krydses af en sidevej: en langsommere bil forude, vigetrekant på sidevejen.
   'q-127': { road: 'junction', jz: -6, actors: [learner(6), { t: 'car', kind: 'hatch', x: 1.7, z: -0.5, color: '#B5543A' }, { t: 'car', x: 8.4, z: -7.6, dir: 'side', color: '#7C8FA0' }], extras: { yieldSign: true }, cam: { pos: [4.2, 12.5, 19], look: [2.8, 0, -2.5] } },
   // Cyklist lige før krydset, plads og frit udsyn.
   'q-131': { road: 'junction', jz: -22, actors: [learner(4), { t: 'cyclist', x: 3.2, z: -4.5 }] },
   // Jernbaneoverkoersel: roede lys, bomme aabne, tog langt vaek.
-  // 22 Nov 2026: the e-cyclist comes from BEHIND on the cycle path while you indicate for the right turn ahead (the auto scene put it in front).
+  // 22. nov. 2026: el-cyklisten kommer BAGFRA på cykelstien, mens du blinker til højresvinget forude (den automatiske scene satte den foran).
   'q-405': { road: 'junction', jz: -16, actors: [{ ...learner(-2), signal: 'R' }, { t: 'cyclist', x: 4.9, z: 2.6 }], extras: { cyclePath: true } },
-  'q-099': { road: 'rail', rz: -16, actors: [learner(2)], extras: { redLights: true, barrier: 'up', train: true }, cam: { pos: [2.6, 5.4, 14.5], look: [0.5, 1.7, -1.5] } }, /* 22 Nov 2026: lower and flatter than the default view, so the painted sky shows above the crossing */
+  'q-099': { road: 'rail', rz: -16, actors: [learner(2)], extras: { redLights: true, barrier: 'up', train: true }, cam: { pos: [2.6, 5.4, 14.5], look: [0.5, 1.7, -1.5] } }, /* 22. nov. 2026: lavere og fladere end standardvisningen, så den malede himmel ses over krydset */
   // Hilse med hornet: vennen paa fortovet, og en anden fodgaenger der ikke er imponeret over dyttet.
   'q-212': { road: 'country', actors: [learner(3), { t: 'person', p: 'phone-walker', x: 5.4, z: -9 }, { t: 'person', p: 'wheelchair-finger', x: 4.7, z: -2.5, joke: true }], extras: { town: true } },
   // Sidevind forbi en lastbil.
   'q-176': { road: 'highway', actors: [learner(1, 1.9), { t: 'car', kind: 'lorry', x: -1.7, z: -3, color: '#C2CCD6' }], extras: { wind: true } },
-  // ===== 24 Nov 2026: the photo questions q-001 to q-083 get their own 3D situations (Lær and Øv; the AI photo stays in the Prøve). =====
-  // Only the ones the automatic scene got wrong are written out here; the rest come from composeSpec like every other question.
-  // view: 'outside' forces the chase camera where the subject is the learner's own car or traffic behind it.
+  // 24. nov. 2026: fotospørgsmålene q-001 til q-083 får deres egne 3D-situationer (Lær og Øv; AI-fotoet bliver i Prøven).
+  // Kun dem den automatiske scene fik forkert er skrevet ud her. Resten kommer fra composeSpec, ligesom alle andre spørgsmål.
+  // view: 'outside' tvinger det bagudrettede kamera, hvor motivet er køreskolebilen selv eller trafik bagved den.
   'q-002': { road: 'country', actors: [learner(2), { t: 'person', p: 'road-worker', x: -3.0, z: -10 }], extras: { roadworks: true, signs: ['C 55:50'] } },
   'q-003': { road: 'country', actors: [learner(2, 3.2)], extras: { town: true }, cam: { pos: [8.4, 1.5, 6.2], look: [3.8, 0.45, 2.6] }, mark: [4.2, 0.4, 3.53] },
   'q-006': { road: 'country', actors: [{ ...learner(2, 3.4), signal: 'L' }, { t: 'cyclist', x: 2.0, z: 10, rear: true }], extras: { town: true }, view: 'driver', mirrors: ['rear', 'left'] },
@@ -78,21 +78,21 @@ export const SITUATIONS = Object.freeze({
   'q-083': { road: 'country', actors: [learner(2, 3.3)], extras: {}, view: 'outside', cam: { pos: [-1.2, 2.8, 10.5], look: [3.6, 0.3, 1.2] } },
 });
 
-// Every other schematic question gets a scene from its own context sentence: a road kind plus only the road users the sentence names.
-// No road word, no scene: the old schematic stays. Order matters: the first matching road kind wins.
+// Ethvert andet skematisk spørgsmål får en scene ud fra sin egen kontekstsætning: en vejtype plus kun de trafikanter, sætningen nævner.
+// Intet vejord, ingen scene: det gamle skema bliver. Rækkefølgen betyder noget: den første matchende vejtype vinder.
 const ROADS = [[/rødt kryds|lysende kryds|vognbaneskift|skifte vognbane|to vognbaner|tre vognbaner|vognbaner løber/i, 'country'], [/jernbane|andreaskors|hvidt kryds|A 7[0-9]|overkørsel|\btog\b|togbane/i, 'rail'], [/motorvej|motortrafikvej/i, 'highway'], [/kryds|vigepligt|sidevej|tilkørsel|rundkørsel|fodgængerovergang|lyskryds/i, 'junction'], [/landevej|vej\b|vejen|gade|bane\b|vognbane|kørebane|spor\b|by\b|byen|bolig/i, 'country']];
-// Which road-side person a sentence names; anyone else gets a different everyday walker chosen from the question id, so the same face does not repeat.
+// Hvilken fodgænger i vejsiden en sætning nævner. Alle andre får en anden hverdagsgående valgt ud fra spørgsmålets id, så samme ansigt ikke gentages.
 const PEOPLE_BY_WORD = [[/børnehave|børnegruppe|skolebørn|tur med børn/i, 'kindergarten-group'], [/kørestol|handicap/i, 'wheelchair-cheer'], [/blind|hvid stok|synshandicap/i, 'white-cane'], [/rollator|ældre|gangbesvær/i, 'granny-rollator'], [/vejarbejde|vejarbejder|flagmand/i, 'road-worker'], [/løbehjul|el-løbehjul/i, 'scooter-teen'], [/klapvogn|barnevogn/i, 'pram-mum'], [/jogger|motionist/i, 'jogger-headphones'], [/barn\b|dreng|pige|bold/i, 'kid-ball']];
 const DEER = ['deer-startled', 'deer-fawn'], DOGS = ['dog-stick', 'dog-dachshund'];
 const EVERYDAY = ['phone-walker', 'dad-shoulders', 'pram-mum', 'jogger-headphones'];
 const personFor = (text, id = '') => PEOPLE_BY_WORD.find(([re]) => re.test(text))?.[1] || EVERYDAY[[...id].reduce((n, c) => n + c.charCodeAt(0), 0) % EVERYDAY.length];
 export function autoSpec(q) {
   const t = `${q.context || ''} ${q.prompt || ''}`;
-  const road = ROADS.find(([re]) => re.test(q.context || ''))?.[1] || 'country'; // no road word: a plain country road, the road users named still appear
+  const road = ROADS.find(([re]) => re.test(q.context || ''))?.[1] || 'country'; // intet vejord: en almindelig landevej, og de nævnte trafikanter optræder stadig
   const has = re => re.test(q.context || '');
   const actors = [learner(road === 'junction' ? 4 : 2)];
   const seed = [...q.id].reduce((n, c) => n + c.charCodeAt(0), 0);
-  // Other traffic: mostly the Nordic GT in other colours, sometimes the Rally Hatch; scooters for mopeds and motorbikes. (There is no 3D race car yet.)
+  // Anden trafik: mest den nordiske GT i andre farver, nogle gange Rally Hatch, og scootere til knallerter og motorcykler. (Der findes endnu ingen 3D-racerbil.)
   const KINDS = ['sedan', 'hatch', 'sedan', 'hatch', 'sedan'], pick = i => KINDS[(seed + i) % KINDS.length];
   if (has(/cyklist|cykel/i)) actors.push({ t: 'cyclist', x: 3.2, z: -6 });
   if (has(/knallert|scooter|motorcykel|\bmc\b/i)) actors.push({ t: 'car', kind: 'scooter', x: 3.0, z: -7, color: '#3F5F73' });
@@ -102,7 +102,7 @@ export function autoSpec(q) {
   if (has(/lastbil|sættevogn/i) && !actors.some(x => x.kind === 'lorry')) actors.push(has(/bag (en |den )?(tom |tung )?lastbil|kører bag/i) ? { t: 'car', kind: 'lorry', x: 1.7, z: -12, color: '#C2CCD6' } : { t: 'car', kind: 'lorry', x: -1.7, z: -4, color: '#C2CCD6' });
   if (has(/bus\b|busser|bussen/i)) {
     const stopped = has(/holder|holde|standset|stoppested|vejkanten|blinklys|skolebus/i);
-    // A bus that is stopped stands on the verge with its hazard lights; otherwise it comes the other way.
+    // En bus, der er stoppet, står på rabatten med nødblinklys. Ellers kommer den den modsatte vej.
     actors.push(stopped ? { t: 'car', kind: 'bus', x: 4.9, z: -9, blink: true, color: '#B5543A' } : has(/minibus/i) ? { t: 'car', kind: 'bus', x: 1.7, z: -10, color: '#B5543A' } : { t: 'car', kind: 'bus', x: -1.2, z: -8, dir: 'toward', color: '#B5543A' });
     if (has(/skolebus|børn|skole/i)) actors.push({ t: 'person', p: 'kindergarten-group', x: 6.8, z: -2.5 });
   }
@@ -115,7 +115,7 @@ export function autoSpec(q) {
   if (!/passager|bagsæde|forsæde/i.test(t) && has(/(?<![a-zæøå])(fodgænger[a-zæøå]*|gående|barn|børn[a-zæøå]*|kørestol[a-zæøå]*|handicap[a-zæøå]*|blind(?!e vinkel)[a-zæøå]*|rollator|ældre|(?:el)?løbehjul|klapvogn|jogger[a-zæøå]*|motionist[a-zæøå]*)(?![a-zæøå])/i)) actors.push({ t: 'person', p: personFor(q.context || '', q.id), x: 5.2, z: -9 });
   if (has(/rådyr|vildt|hjort|vildtvarsl|dyr på vejen|dyr krydser/i)) actors.push({ t: 'person', p: DEER[[...q.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2], x: 0.9, z: -11 });
   else if (has(/\bhund|kæledyr|hunde\b/i)) actors.push({ t: 'person', p: DOGS[[...q.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2], x: 5.0, z: -7 });
-  // Animals appear only when the question names them (rådyr, hund ...): the picture must never add anything the learner could take for part of the situation.
+  // Dyr vises kun, når spørgsmålet nævner dem (rådyr, hund ...). Billedet må aldrig tilføje noget, som eleven kunne tage for en del af situationen.
   const extras = {};
   if (road === 'rail') Object.assign(extras, { redLights: has(/røde lys|blinker/i), barrier: has(/bomme.*nede|sænk/i) ? null : 'up', train: has(/tog/i) });
   if (road === 'junction' && has(/ubetinget vigepligt/i)) extras.yieldSign = true;
@@ -123,24 +123,24 @@ export function autoSpec(q) {
   if (has(/\bby\b|byen|bolig|gade\b/i)) extras.town = true;
   return { road, jz: -16, rz: -16, actors, extras };
 }
-// Every schematic question gets a scene. autoSpec gives the road situation when the sentence names a road; otherwise the learner's car stands in a
-// plain setting, and the words in the sentence add what they name: weather and light, a trailer or caravan, cargo, a breakdown, parked cars.
+// Alle skematiske spørgsmål får en scene. autoSpec giver vejsituationen, når sætningen nævner en vej. Ellers står køreskolebilen i en
+// neutral omgivelse, og ordene i sætningen tilføjer det, de nævner: vejr og lys, en trailer eller campingvogn, last, et nedbrud, parkerede biler.
 const ENV_WORDS = [[/mørke|mørkt|(?<![a-zæøå])mørk(?![a-zæøå])|uoplyst|gadelys|\bnat\b|natten|aften|dæmring|nærlys|fjernlys|blænd/i, 'night'], [/tåge|\bdis\b|tågelys/i, 'fog'], [/\bsne\b|sneen|sneet|\bis\b|glat|rim\b|slud|isslag/i, 'snow'], [/regn|byge|vådt|(?<![a-zæøå])våd(?![a-zæøå])|våde|aquaplan|oversvøm/i, 'rain'], [/lav sol|solen|solskin|stærk sol/i, 'sun']];
 export function composeSpec(q) {
   const t = q.context || '';
   const base = autoSpec(q) || { road: 'country', jz: -16, rz: -16, actors: [learner(2)], extras: {} };
   const has = re => re.test(t), ex = { ...base.extras };
-  // weather words that the sentence denies ("uden tåge", "ingen regn") do not count
+  // vejrord, som sætningen benægter ("uden tåge", "ingen regn"), tæller ikke
   const tEnv = t.replace(/(uden|ingen|ikke|hverken)\s+(?:(?:tåge|dis|regn|sne|mørke|glat|is)(?![a-zæøå])(?:,\s*|\s+eller\s+|\s+og\s+)?)+/gi, ' ');
   const env = ENV_WORDS.find(([re]) => re.test(tEnv))?.[1];
-  // Ambient animals belong in clear daylight only: not in snow, fog, rain or the dark.
+  // Ambiente dyr hører kun til i klart dagslys: ikke i sne, tåge, regn eller mørke.
   const actors = base.actors.filter(a => !a.ambient || !env || env === 'sun');
   const tTr = t.replace(/(?:bag|efter|overhale|møder|foran)[^.]{0,30}?(?:bil|personbil|varebil|traktor|lastbil)\s+med\s+(?:(?:en|et|to|tre|stor|lille)\s+)*(?:trailer|campingvogn|anhænger|påhæng)/gi, ' ').replace(/(uden|ingen|intet|ikke)\s+(?:en\s+|et\s+)?(?:campingvogn|trailer|anhænger|påhæng)/gi, ' ');
   if (/campingvogn/i.test(tTr)) ex.trailer = 'caravan'; else if (/trailer|anhænger|påhæng/i.test(tTr)) ex.trailer = 'trailer';
   const tCg = t.replace(/(?:traktor|knallert\w*|motorcykel|lastbil|cyklist|varebil)\s+med\s+[^.,]{0,30}/gi, ' ');
   if (/bagagerum|tagboks|cykelstativ|\blæs(?![a-zæøå])|læsset|læsning|\blast\b|fragt|havemøbler|sofa|værktøjskasse/i.test(tCg)) ex.cargo = true;
   if (/(?<![a-zæøå])(?:trafik|færdsels)?ulykke(?![a-zæøå])|uheld(?![a-zæøå])|forulykket|alarmcentral|(?<![0-9])112(?![0-9])|(?<![a-zæøå])brand(?![a-zæøå])/i.test(t) && !/ulykkesmønster|ulykkestype|ulykkesrisiko|ulykkestal|ulykkesstatistik/i.test(t)) {
-    // A crash scene: two wrecks across the road with smoke, your car parked on the verge with hazard lights, a warning triangle in front of you and help on the way.
+    // En ulykkesscene: to vrag tværs over vejen med røg, din bil parkeret på rabatten med nødblinklys, en advarselstrekant foran dig og hjælp på vej.
     ex.accident = true;
     actors.length = 0;
     const lorryCrash = /lastbil/i.test(t), fireOnly = /(?<![a-zæøå])brand(?![a-zæøå])/i.test(t) && !/ulykke|uheld|forulykket/i.test(t);
@@ -152,9 +152,9 @@ export function composeSpec(q) {
     ex.triangle = { x: 1.6, z: 0.5 };
     if (/tunnel/i.test(t)) ex.tunnel = true;
   } else if (/havari(?!blink)|motorstop|advarselstrekant|nødspor|nødsituation|(du|bilen|dækket) (er|har) punkteret|blevet punkteret|er punkteret på (motorvejen|landevejen)/i.test(t)) {
-    // A breakdown: your car stopped with hazard lights and a warning triangle behind it; no wreck, no help.
+    // Et nedbrud: din bil står stoppet med nødblinklys og en advarselstrekant bag sig. Intet vrag, ingen hjælp.
     ex.triangle = { x: 3.2, z: 9.5 };
-    for (const x of actors) if (x.learner) { x.blink = true; x.x = /nødspor/i.test(t) ? 4.9 /* on the hard shoulder, wholly right of the edge line */ : 3.4; x.z = 4; }
+    for (const x of actors) if (x.learner) { x.blink = true; x.x = /nødspor/i.test(t) ? 4.9 /* på nødsporet, helt til højre for kantlinjen */ : 3.4; x.z = 4; }
     if (/nødspor/i.test(t)) ex.cam = { pos: [4.6, 8.4, 16.5], look: [2.6, 0.2, 0.5] };
     if (/nødspor|motorvej/i.test(t)) base.road = 'highway';
   }
@@ -175,7 +175,7 @@ export function composeSpec(q) {
   if (/svingbane/i.test(t)) { ex.lanes = 2; ex.turnLane = true; }
   if (/krybespor/i.test(t)) { ex.lanes = 2; if (!actors.some(x => x.kind === 'lorry' || x.kind === 'tractor')) actors.push({ t: 'car', kind: 'lorry', x: 4.1, z: -9, color: '#C2CCD6' }); }
   if (/overhaler dig|overhale dig|overhalet dig|overhaler mig|overhalet af/i.test(t)) {
-    // Being overtaken: you keep your lane, the other car passes on your left.
+    // Du bliver overhalet: du holder din vognbane, og den anden bil kører forbi til din venstre side.
     ex.overtaken = true;
     actors.push({ t: 'car', kind: 'hatch', x: -1.7, z: 4.2, color: '#B5543A' });
   } else if (/overhal/i.test(t) && !ex.roadworks) {
@@ -184,7 +184,7 @@ export function composeSpec(q) {
     if (!actors.some(x => x.t === 'car' && !x.learner && x.dir !== 'toward')) actors.push({ t: 'car', kind: 'hatch', x: 1.7, z: 0, color: '#B5543A' });
     if (!actors.some(x => x.dir === 'toward')) actors.push({ t: 'car', kind: 'sedan', x: -1.7, z: -28, dir: 'toward', color: '#5F7F6B' });
   }
-  // Bends and hills, bridges, gravel, leaves, shiny asphalt, footbridge, school.
+  // Kurver og bakker, broer, grus, blade, blank asfalt, gangbro, skole.
   if (/sving|kurve|bue|skridning/i.test(t) && base.road === 'country' && !ex.lanes) ex.bend = /skarpt|pludselig/i.test(t) ? (/venstre/i.test(t) ? 'sharpLeft' : 'sharpRight') : /venstre/i.test(t) ? 'left' : 'right';
   if (/bakketop/i.test(t)) ex.hill = 'crest'; else if (/ned ad|nedkørsel|nedad/i.test(t) && /bakke/i.test(t)) ex.hill = 'down'; else if (/bakke|stigning|stejl/i.test(t)) ex.hill = 'up';
   if (ex.bend && ex.hill) delete ex.hill;
@@ -197,13 +197,13 @@ export function composeSpec(q) {
   if (/skolepatrulje|skole(?![a-zæøå])|elever/i.test(t)) { ex.school = true; if (!actors.some(x => x.t === 'person')) actors.push({ t: 'person', p: /skolepatrulje/i.test(t) ? 'road-worker' : 'kid-ball', x: 4.6, z: -5 }); }
   if (/landsby/i.test(t)) { ex.town = true; if (!actors.some(x => x.t === 'person')) actors.push({ t: 'person', p: 'phone-walker', x: 4.8, z: -6 }, { t: 'person', p: 'granny-rollator', x: 6.1, z: -7 }); }
   if (/kontrol(?![a-zæøå])/i.test(t) && /standset|standser|bliver standset/i.test(t)) { actors.push({ t: 'car', kind: 'police', x: 3.9, z: -8, blink: true, color: '#F4F5F7' }, { t: 'person', p: 'road-worker', x: 2.2, z: -4 }); }
-  // Technical and cargo questions: a close view of the part with a marker ring (the learner's car stands at x 1.7, z 2, nose towards -z).
+  // Tekniske og lastspørgsmål: et nært billede af delen med en markeringsring (køreskolebilen står på x 1,7, z 2, næsen mod -z).
   const L = actors.find(x => x.learner);
   if (L && !ex.accident && actors.every(x => x.learner) && !Object.keys(ex).some(k => !['cargo', 'trailer', 'town', 'wind'].includes(k))) {
     const cx = L.x, cz = L.z;
     const NOFOCUS = /kørekort|førerret|totalvægt|kode 96|prøve(?![a-zæøå])|prøven|promille|sammenligner|klip|forsikring|MitID|app(?![a-zæøå])/i.test(t);
-    if (NOFOCUS) { /* a law or licence question: no part to point at */ }
-    else if (/(?<![a-zæøå])(abs|esp)(?![a-zæøå])|nødbremse|bremser|opbremsning|hjulblokering|skrid/i.test(t)) { ex.lampsOn = true; /* braking: tail lights burn, no part to point at */ }
+    if (NOFOCUS) { /* et lov- eller kørekortspørgsmål: ingen del at pege på */ }
+    else if (/(?<![a-zæøå])(abs|esp)(?![a-zæøå])|nødbremse|bremser|opbremsning|hjulblokering|skrid/i.test(t)) { ex.lampsOn = true; /* bremsning: baglygterne lyser, ingen del at pege på */ }
     else if (/dæk(?![a-zæøå]*ket)|dæktryk|ser på dækket|mønsterdybde|reservehjul|forhjul|baghjul/i.test(t)) { ex.cam = { pos: [cx + 5.2, 1.5, cz + 4.2], look: [cx + 0.6, 0.45, cz + 0.6] }; ex.mark = [cx + 1.0, 0.4, cz + 1.53]; }
     else if (/nærlys|fjernlys|tågelys|tågebaglygte|havariblink|baglygte|bremselys|kørelys|parkeringslys|stoplygter|lygter|pære|lygteglas/i.test(t)) { ex.lampsOn = true; ex.cam = { pos: [cx - 4.2, 1.6, cz - 6.5], look: [cx, 0.8, cz - 1.2] }; ex.mark = [cx - 0.8, 0.72, cz - 2.15]; }
     else if (/spejl(?!l)|blinde vinkel|hættetrøje/i.test(t)) { ex.cam = { pos: [cx + 4.8, 2.2, cz + 3.8], look: [cx + 0.9, 1.1, cz - 0.6] }; ex.mark = [cx + 1.1, 1.2, cz - 0.6]; }
@@ -212,13 +212,13 @@ export function composeSpec(q) {
     else if (/bremsen før kørsel|bremsepedal|bremserne ved lav fart|bremsen\b/i.test(t) && !/bremsevæske|bremsesystem|bremseklodser/i.test(t)) { ex.cam = { pos: [cx + 5.2, 1.5, cz + 4.2], look: [cx + 0.6, 0.45, cz + 0.6] }; ex.mark = [cx + 1.0, 0.4, cz + 1.53]; }
     else if (/forlygte|blinklys/i.test(t) && !/venstre|højre|skifte vognbane|skifte kørefelt|overhale|vognbane/i.test(t)) { ex.lampsOn = true; ex.cam = { pos: [cx - 4.2, 1.6, cz - 6.5], look: [cx, 0.8, cz - 1.2] }; ex.mark = [cx - 0.8, 0.72, cz - 2.15]; }
     else if (/vinduesvisker|viskere|forruden|duggede|bagruden/i.test(t)) { ex.cam = { pos: [cx - 3.4, 3.2, cz - 5.2], look: [cx, 1.0, cz - 0.9] }; ex.mark = [cx, 1.3, cz - 0.9]; }
-    else if (/reflekser|advarselstrekant|sikkerhedsudstyr|krævede udstyr|bagklappen|reol|udstyr i bilen/i.test(t)) { ex.cargo = /bagklappen|reol/i.test(t); ex.cam = { pos: [cx + 3.4, 2.6, cz + 7.0], look: [cx, 0.9, cz + 1.4] }; /* 16 Nov 2026: the ring sat on the plate and logo for every equipment card; now only on a visible part */ if (/reflekser/i.test(t)) ex.mark = [cx + 0.87, 0.42, cz + 2.1]; else if (ex.cargo) ex.mark = [cx, 1.35, cz + 2.0]; }
+    else if (/reflekser|advarselstrekant|sikkerhedsudstyr|krævede udstyr|bagklappen|reol|udstyr i bilen/i.test(t)) { ex.cargo = /bagklappen|reol/i.test(t); ex.cam = { pos: [cx + 3.4, 2.6, cz + 7.0], look: [cx, 0.9, cz + 1.4] }; /* 16. nov. 2026: ringen sad på pladen og logoet for hvert udstyrskort; nu kun på en synlig del */ if (/reflekser/i.test(t)) ex.mark = [cx + 0.87, 0.42, cz + 2.1]; else if (ex.cargo) ex.mark = [cx, 1.35, cz + 2.0]; }
     else if (/hornet|(?<![a-zæøå])horn(?![a-zæøå])|instrument|kontrollampe|advarselslampe|servostyring|ratbevægelse|styringen/i.test(t)) { ex.cam = { pos: [cx - 3.0, 3.4, cz - 4.2], look: [cx, 0.9, cz - 0.2] }; ex.mark = [cx - 0.38, 1.0, cz - 0.5]; }
     else if (/olie|motorrum|motorlampe|kølevæske|batteri|bremsevæske|bremseklodser|bremseskiver|bremsesystem|ruderens|vinduesvisker|instrument|kontrollampe|advarselslampe|servostyring/i.test(t)) { ex.cam = { pos: [cx - 3.6, 3.0, cz - 5.4], look: [cx, 0.8, cz - 1.0] }; ex.mark = [cx, 0.95, cz - 1.7]; }
   }
   // Traffic lights: lyskryds / rødt lys / grønt lys / gult lys / signal.
   if (/lyskryds|lyssignal|rødt lys|grønt lys|gult lys|lyset skifter|lyset er (?:rødt|grønt|gult)|signalet|(?<![a-zæøå])signal(?![a-zæøå])/i.test(t) && !/ingen signal|uden signal|uden lyssignal|uden lyskryds|ikke signalreguleret|ingen lyssignal/i.test(t) && (base.road === 'junction' || /kryds|lyset (?:skifter|er )/i.test(t))) { ex.trafficLight = /slukket|ude af drift|strømsvigt/i.test(t) ? 'off' : /grønt/i.test(t) ? 'green' : /gult/i.test(t) ? 'yellow' : 'red'; if (base.road === 'country') { base.road = 'junction'; base.jz = -14; } }
-  // Painted marks before a junction (arrows, STOP, big triangle).
+  // Malede markeringer før et kryds (pile, STOP, stor trekant).
   if (base.road === 'junction' || /kryds/i.test(t)) {
     const paint = [];
     if (/stop malet|STOP malet|malet.{0,12}stop/i.test(t)) paint.push('stop');
@@ -231,28 +231,28 @@ export function composeSpec(q) {
   if (/rundkørsel/i.test(t)) { base.road = 'roundabout'; base.rz = -14; ex.cam = { pos: [3.4, 12.5, 21], look: [1.8, 0, -8] }; }
   if (/cykelsti/i.test(t)) ex.cyclePath = true; else if (/cykelbane|cykelstribe/i.test(t)) ex.cycleLane = true;
   if (ex.cyclePath || ex.cycleLane) for (const x of actors) if (x.t === 'cyclist') x.x = ex.cyclePath ? 4.9 : 2.9;
-  // Road markings and lanes named by the sentence, and the official signs listed on the question.
+  // Vejmarkeringer og vognbaner nævnt i sætningen, og de officielle skilte, der er listet på spørgsmålet.
   if (/ubrudt midterlinje|spærrelinje|ubrudt linje i midten/i.test(t)) ex.centre = 'solid';
   else if (/dobbelt.*(linje|midterlinje)/i.test(t)) ex.centre = 'double';
   else if (/varslingslinje|lange streger med korte mellemrum/i.test(t)) ex.centre = 'warning';
   else if (/punkteret (midter)?linje|stiplet|punkteret/i.test(t)) ex.centre = 'dashed';
   if (/punkteret kantlinje|punkteret linje.*kant/i.test(t)) ex.edge = 'dashed'; else if (/kantlinje/i.test(t)) ex.edge = 'solid';
   if (/gul[a-zæøå]*\s+(?:ubrudt\s+)?(?:linje|kantsten|streg)|kantsten[^.]*\bgul/i.test(t)) ex.kerbYellow = true;
-  // 16 Nov 2026: a bare "spor" also matched jernbanesporet, nødsporet and særtransport and drew 4 lanes on those roads.
+  // 16. nov. 2026: et bart "spor" passede også på jernbanesporet, nødsporet og særtransport og tegnede 4 vognbaner på de veje.
   if (/to vognbaner|tre vognbaner|flere vognbaner|vognbaner|skifte vognbane|vognbaneskift|kørespor/i.test(t) && !/(en|én) vognbane/i.test(t)) ex.lanes = 2;
   const signs = EXAM_SCHEMATICS[q.id]?.officialSigns || [];
   if (signs.length) ex.signs = signs.slice(0, 3);
-  // Snow: a snowman by the road (unless the road already has a person there).
+  // Sne: en snemand ved vejen (medmindre vejen allerede har en person der).
   if (env === 'snow' && /(?<![a-zæøå])sne(?![a-zæøå])|sneen|sneet|sner(?![a-zæøå])/i.test(t)) actors.push({ t: 'person', p: ['snowman-cool', 'snowman-melting'][[...q.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2], x: [5.4, -5.4][[...q.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2], z: -2 });
-  // generic: nothing but your own car on a plain road. Such a picture says less than the old schematic, so the app keeps the schematic for it.
-  // Things the diorama cannot show yet keep the old schematic: roundabouts, tunnels, car parks, bus lanes, cycle paths, lane-narrowing and other lane layouts.
-  // Two lanes becoming one: a third lane is drawn and the right one ends in a wedge. Your own lane ends when the sentence says so.
+  // generelt: kun din egen bil på en almindelig vej. Sådan et billede siger mindre end det gamle skema, så appen bruger skemaet til det.
+  // Ting diorama'et endnu ikke kan vise, beholder det gamle skema: rundkørsler, tunneler, parkeringspladser, busbaner, cykelstier, indsnævringer og andre vognbanelayouts.
+  // To vognbaner, der bliver til én: en tredje vognbane tegnes, og den højre ender i en kile. Din egen vognbane ender, når sætningen siger det.
   if (/sammenflet|løber sammen|bliver til én|flette ind|vognbane ophører|vognbanen ophører|sammenløb/i.test(t) && !/hovedvej ophører|motorvej ophører|krybespor|tilkørselsbane/i.test(t)) {
     ex.lanes = ex.lanes || 3; ex.merge = true; ex.centre = 'dashed';
     for (const x of actors) if (x.learner) x.x = /din vognbane|dit spor/i.test(t) ? 3.7 : 0;
   }
   if (/øvelsesplads|øvelsesbane|øvelsesstrækning/i.test(t) && !ex.lanes) ex.yard = /u-vending|vende(?![a-zæøå])/i.test(t) ? 'uturn' : /bakke ligeud|ligeud/i.test(t) ? 'straight' : /parker|lomme/i.test(t) ? 'bay' : 'corner';
-  // Details for the questions that had only a plain road: ramp, overhanging load, tow rope, narrowing, car close behind, side road, other drivers' gear.
+  // Detaljer til spørgsmålene, der kun havde en almindelig vej: rampe, overhængende last, slæbeline, indsnævring, bil tæt bagved, sidevej og andre bilisters udstyr.
   {
     const Lr = actors.find(x => x.learner), lx = Lr ? Lr.x : 3.4, lz = Lr ? Lr.z : 4;
     if (base.road === 'rail' && /i stå på (?:en )?jernbaneoverkørsel|holder på (?:en )?jernbaneoverkørsel|står på sporet/i.test(t) && Lr) { Lr.z = base.rz ?? -16; Lr.x = 1.7; ex.redLights = true; ex.barrier = 'up'; }
@@ -268,7 +268,7 @@ export function composeSpec(q) {
       } else { const lorry = actors.find(x => x.kind === 'lorry' && !x.learner); if (lorry) { lorry.x = 5.3; lorry.z = -4; lorry.rot = Math.PI / 2; delete lorry.dir; } else actors.push({ t: 'car', kind: 'hatch', x: 5.3, z: -3, rot: Math.PI / 2, color: '#B5543A' }); }
     }
     if (/rager\s+(?:\d[\d,.]*\s*(?:meter|m)\s+)?ud over|fastgjort (?:stige|bræt)|stige\s+\d/i.test(t) && !/sofa/i.test(t)) ex.overhang = true;
-    if (/slæb|(?<![a-zæøå])tov(?![a-zæøå])/i.test(t) && /bil/i.test(t) && !ex.tow) /* 24 Nov 2026: whole word only, "fortov" drew a tow rope */ { ex.tow = { x: lx, z1: lz - 2.4, z2: lz - 6.4 }; actors.push({ t: 'car', kind: 'sedan', x: lx, z: lz - 9, color: '#7C8FA0', blink: true }); }
+    if (/slæb|(?<![a-zæøå])tov(?![a-zæøå])/i.test(t) && /bil/i.test(t) && !ex.tow) /* 24. nov. 2026: kun hele ordet, "fortov" tegnede en slæbeline */ { ex.tow = { x: lx, z1: lz - 2.4, z2: lz - 6.4 }; actors.push({ t: 'car', kind: 'sedan', x: lx, z: lz - 9, color: '#7C8FA0', blink: true }); }
     if (/(?:rød )?trekant bagpå/i.test(t) && !actors.some(x => x.kind === 'tractor')) actors.push({ t: 'car', kind: 'tractor', x: 1.7, z: -8, color: '#4F7A47' });
     if (/pludseligt? smallere/i.test(t)) { ex.narrow = true; actors.push({ t: 'car', kind: 'sedan', x: -1.4, z: -10, dir: 'toward', color: '#7C8FA0' }); }
     if (/tæt bag bilen foran/i.test(t) && !actors.some(x => !x.learner && x.t === 'car')) actors.push({ t: 'car', x: lx, z: lz - 7.5, color: '#B5543A' });
@@ -281,16 +281,16 @@ export function composeSpec(q) {
     if (/vognbaneassistent|tre baner i din retning|skifte fra højre til venstre vognbane/i.test(t) && !ex.lanes) { ex.lanes = 3; if (Lr) Lr.x = base.road === 'highway' ? 3.3 : 3.7; if (/skifte fra højre til venstre/i.test(t) && Lr) Lr.signal = 'L'; }
   }
   if (/nødtelefon/i.test(t)) { ex.sos = true; base.road = 'highway'; }
-  /* 24 Nov 2026: shark teeth belong at a junction (they were painted across a straight road), and "uden ... hajtænder" means none */
+  /* 24. nov. 2026: hajtænder hører til i et kryds (de blev malet hen over en lige vej), og "uden ... hajtænder" betyder ingen */
   if (/hvide vinkler|hajtænder|hajtand/i.test(t) && !/(uden|ingen|ikke)[^.]{0,60}(hajtænder|hajtand|hvide vinkler)/i.test(t)) { ex.sharkTeeth = true; delete ex.signs; if (base.road === 'country') { base.road = 'junction'; base.jz = -14; } }
-  const unsupported = false; // every layout the questions name now has a scene
+  const unsupported = false; // hver layout, som spørgsmålene nævner, har nu en scene
   const generic = unsupported || ((base.road === 'country' || base.road === 'highway') && actors.every(x => x.learner) && !Object.keys(ex).length && (!env || env === 'day'));
-  // Studio props for the abstract questions (licence, exam, drink, pills, tiredness, electric car ...), only when nothing else shows the situation.
+  // Studierekvisitter til de abstrakte spørgsmål (kørekort, prøve, alkohol, piller, træthed, elbil ...), kun når intet andet viser situationen.
   const STUDIO = [[/kørekort|førerret|kode 96|udstedelse|dispensation|ansøg/i, 'licence'], [/ved hvert billede|ordblind|specialprøve|teoriprøve|(?<![a-zæøå])teori(?![a-zæøå])|digitale/i, 'laptop'], [/modul|køreundervisning|udstyr til prøven|praktisk|køreprøve|prøvesagkyndig|køretime|kørelærer|skolevogn/i, 'clipboard'], [/(?<![a-zæøå])mobil|(?<![a-zæøå])telefon|mitid|besked|skærm|musik|(?<![a-zæøå])app(?![a-zæøå])/i, 'phone'], [/alkohol|promille|(?<![a-zæøå])øl(?![a-zæøå])|vin(?![a-zæøå])|genstand|spiritus|drukket|fest/i, 'drinks'], [/medicin|piller|stof|narkotika|kokain|cannabis|amfetamin|sovemedicin|hash/i, 'pills'], [/træt|søvn|sovet|nattevagt|influenza|ked af|dårlig besked|køre længe|lang tur/i, 'coffee-clock'], [/elbil|el-godsbil|batteri|opladning|plug-in|rækkevidde|one pedal/i, 'charger'], [/bøde|sanktion|(?<![a-zæøå])dom(?![a-zæøå])|klip|kørselsforbud|frakend/i, 'fine'], [/forsikring|regres|registrering|papirer|(?<![a-zæøå])ejer(?![a-zæøå])/i, 'documents'], [/låne|lånt|køber|nøglestyret|aldrig (?:har )?kørt før/i, 'keys'], [/manuelt gear|(?<![a-zæøå])gear|servostyring|styring|(?<![a-zæøå])ratt/i, 'steering']];
   const studio = []; for (const [re, name] of STUDIO) if (re.test(t) && !studio.includes(name) && studio.length < 3) studio.push(name);
   const plainRoad = generic && studio.length === 0 && /motorvej|landevej|tilkørsel|vogntog|dagslys|livreddende/i.test(t) && !/sammenlign|risikotal|risiko|ulykkestype/i.test(t);
   const useStudio = generic && studio.length > 0;
-  // Indicators: the road user the sentence says is signalling gets one amber lamp on that side only.
+  // Blinklys: den trafikant, sætningen siger blinker, får én gul lampe på den side og ingen andre.
   if (/blinklys/i.test(t) && /skifte vognbane|skifte kørefelt/i.test(t) && !/venstre|højre/i.test(t)) { ex.lanes = ex.lanes || 2; const L0 = actors.find(x => x.learner); if (L0) L0.signal = 'L'; }
   const sig = /(?<![a-zæøå])blinker (?:med )?(?:til )?(venstre|højre)|blinklys(?:et)? (?:til )?(venstre|højre)|(venstre|højre)\s*blinklys/i.exec(t);
   if (sig) { const side = (sig[1] || sig[2] || sig[3]).toLowerCase() === 'venstre' ? 'L' : 'R'; const own = /(dit|mit) blinklys|du blinker|(?<![a-zæøå])(venstre|højre) blinklys/i.test(t); const tgt = own ? actors.find(x => x.learner) : actors.find(x => x.t === 'car' && !x.learner); if (tgt) { tgt.signal = side; if (tgt.blink) tgt.blink = false; } }
@@ -299,35 +299,35 @@ export function composeSpec(q) {
 }
 import { EXAM_SCHEMATICS } from './exam-schematics.js';
 
-/* ===== Camera: driver's view or outside view (17 Nov 2026) =====
-   view 'driver': the camera sits in the learner's seat (eye 1.2 m, a little of the bonnet in the bottom of the picture) and
-   looks along the road, with a small head turn towards whatever the question is about. view 'outside': the old chase camera
-   (spec.cam, else the default one behind and above) or, for a car part, the close-up on spec.mark.
-   OUTSIDE when one of these rules hits (first match is reported in viewWhy), DRIVER otherwise:
-     1 mark      the question is about a part of the car (tyre, lamp, mirror, seat, bonnet, cargo): close-up on the part
-     2 studio    no road in the picture (licence, exam, drink, tiredness ...)
-     3 load      trailer, caravan, overhang, roof or boot cargo, tow rope: length and load are only visible from outside
-     4 own-car   the learner's own car is the subject: hazards or breakdown (blink outside a crash), own indicator, u-turn, yard,
-                 acceleration lane (needs the overview of the lane and the traffic beside it)
-     5 train     a train crossing from the side is not in the windscreen
-     6 not-ahead a road user is behind the seat or more than 25 degrees off the line of sight even after the head turn (overtaken ...)
-   Every other traffic situation is a driver view: junctions, roundabouts, overtaking, motorway, pedestrians, cyclists, signs,
-   lights, weather, night, hills, bends, tunnels, crash scenes. Both takes of a question (V) stay driver views. */
-export const POV_EYE = Object.freeze({ x: 0.1, y: 1.28, z: -0.43 }); /* in the learner car's own frame: nose +x, right +z, x measured from the model's middle */
+/* Kamera: førerens synsvinkel eller udefra-synsvinkel (17. nov. 2026)
+   view 'driver': kameraet sidder på køreskolebilens sæde (øje 1,2 m, lidt af motorhjelmen nederst i billedet) og
+   kigger langs vejen, med et lille hovedvip mod det, spørgsmålet handler om. view 'outside': det gamle jagtkamera
+   (spec.cam, ellers standarden bag og over) eller, for en bildel, nærbilledet af spec.mark.
+   UDEFRA, når en af disse regler rammer (første match rapporteres i viewWhy), ellers FØRER:
+     1 mark      spørgsmålet handler om en del af bilen (dæk, lygte, spejl, sæde, motorhjelm, last): nærbillede af delen
+     2 studio    ingen vej i billedet (kørekort, prøve, alkohol, træthed ...)
+     3 load      trailer, campingvogn, overhæng, tag- eller bagagerumslast, slæbeline: længde og last ses kun udefra
+     4 own-car   køreskolebilen selv er motivet: nødblink og nedbrud (blink udefra ved et vrag), eget blinklys, U-vending, plads,
+                 accelerationsbane (kræver overblik over banen og trafikken ved siden)
+     5 train     et tog, der krydser fra siden, er ikke i forruden
+     6 not-ahead en trafikant er bag sædet eller mere end 25 grader fra synslinjen, selv efter hovedvippet (overhalet ...)
+   Al anden trafiksituation er en førers synsvinkel: kryds, rundkørsler, overhaling, motorvej, fodgængere, cyklister, skilte,
+   lys, vejr, nat, bakker, sving, tunneler, ulykkesscener. Begge takes af et spørgsmål (V) forbliver førersynsvinkler. */
+export const POV_EYE = Object.freeze({ x: 0.1, y: 1.28, z: -0.43 }); /* i køreskolebilens eget koordinatsystem: næse +x, højre +z, x målt fra modellens midte */
 const DECOR_PEOPLE = /^(snowman|deer-fawn)/;
 const roadWidth = s => { const ex = s.extras || {}; return s.road === 'highway' && !s.studio ? (ex.lanes >= 3 ? 10.5 : 7) : ex.lanes ? 11.2 : 7; };
-/* Where the eye is and where it looks, for take V (0 or 1). Pure maths, so the check script can use it too. */
+/* Hvor øjet er, og hvor det kigger, for take V (0 eller 1). Ren matematik, så kontroltjekket også kan bruge den. */
 export function povPose(spec, V = 0) {
   const L = (spec.actors || []).find(a => a.learner); if (!L) return null;
   const ex = spec.extras || {}, rot = L.rot ?? Math.PI / 2, c = Math.cos(rot), sn = Math.sin(rot);
-  const f = [c, -sn], r = [sn, c]; /* forward and right on the ground */
-  const back = V && !ex.accident && spec.road !== 'rail' ? 2.5 : 0; /* take 2: the car stands 2.5 m further back on the road (not where the question fixes the spot) */
+  const f = [c, -sn], r = [sn, c]; /* forlæns og til højre på jorden */
+  const back = V && !ex.accident && spec.road !== 'rail' ? 2.5 : 0; /* take 2: bilen står 2,5 m længere tilbage på vejen (ikke der, hvor spørgsmålet fastlægger stedet) */
   const lx = L.x - f[0] * back, lz = L.z - f[1] * back;
   const eye = [lx + POV_EYE.x * f[0] + POV_EYE.z * r[0], (V ? POV_EYE.y - 0.07 : POV_EYE.y), lz + POV_EYE.x * f[1] + POV_EYE.z * r[1]];
-  /* the things the question is about, as ground points: other road users, people, the signs and the light */
+  /* det, spørgsmålet handler om, som punkter på jorden: andre trafikanter, personer, skiltene og lyset */
   const W = roadWidth(spec), pts = [];
   for (const a of spec.actors || []) {
-    if (a.learner || a.rear || a.t === 'parked' || (a.t === 'person' && (ex.accident || DECOR_PEOPLE.test(a.p || '')))) continue; /* at a crash the bystander is beside the car: the wrecks and the triangle are the subject */
+    if (a.learner || a.rear || a.t === 'parked' || (a.t === 'person' && (ex.accident || DECOR_PEOPLE.test(a.p || '')))) continue; /* ved et styrt står tilskueren ved siden af bilen: vragene og trekanten er motivet */
     if (typeof a.x === 'number' && typeof a.z === 'number') pts.push([a.x, a.z]);
   }
   if (ex.signs) ex.signs.slice(0, 3).forEach((_, i) => pts.push([W / 2 + 1.5, eye[2] - 11 - i * 6.5]));
@@ -340,7 +340,7 @@ export function povPose(spec, V = 0) {
     bearings.push(Math.atan2(side, ahead));
   }
   let yaw = bearings.length ? Math.max(-0.38, Math.min(0.38, 0.8 * bearings.reduce((s, b) => s + b, 0) / bearings.length)) : 0;
-  if (V) yaw += yaw > 0.04 ? -0.07 : 0.07; /* take 2: the head is turned a little the other way */
+  if (V) yaw += yaw > 0.04 ? -0.07 : 0.07; /* take 2: hovedet er drejet lidt den anden vej */
   const worst = bearings.reduce((m, b) => Math.max(m, Math.abs(b - yaw)), 0);
   return { eye, yaw, f, r, back, behind, worst, pitch: 0 };
 }
@@ -354,14 +354,14 @@ export function viewFor(s) {
     : null;
   return why ? { view: 'outside', viewWhy: why } : { view: 'driver', viewWhy: 'traffic situation' };
 }
-/* ===== Rear-view mirror (17 Nov 2026) =====
-   Only driver views where the traffic behind you is part of the answer get the mirror (and its extra render); every other scene has none.
-   First match wins; each rule also puts the road user it talks about behind you (actor.rear: seen only in the mirror, left out of povPose):
-     followed   a car close behind you ("tæt bag dig", "tæt bagved", "bagvedkørende"): a car 7.5 m behind, same lane
-     emergency  an ambulance coming from behind: the ambulance moves from in front of you to 11 m behind, same lane
-     lane-chg   you change lane with a car behind in the lane you want (multi-lane roads only): a car 8 m behind in that lane
-   Not covered: reversing (no reversing scene is a driver view with traffic behind), cyclists or motorcycles from behind (their
-   pictures are drawn from the back only), being overtaken (outside view, rule 6). */
+/* Bakspejl (17. nov. 2026)
+   Kun førersynsvinkler, hvor trafikken bagved er en del af svaret, får spejlet (og dets ekstra gengivelse). Alle andre scener har intet.
+   Første match vinder. Hver regel sætter også den trafikant, den taler om, bag dig (actor.rear: kun set i spejlet, udeladt fra povPose):
+     followed   en bil tæt bag dig ("tæt bag dig", "tæt bagved", "bagvedkørende"): en bil 7,5 m bagved, samme vognbane
+     emergency  en ambulance, der kommer bagfra: ambulancen flytter sig fra foran dig til 11 m bagved, samme vognbane
+     lane-chg   du skifter vognbane med en bil bagved i den bane, du vil over i (kun på flerbanede veje): en bil 8 m bagved i den bane
+   Ikke dækket: bakning (ingen bakningsscene er en førersynsvinkel med trafik bagved), cyklister eller motorcykler bagfra (deres
+   billeder tegnes kun bagfra) og at blive overhalet (udefra-regel 6). */
 const REAR_RULES = [
   ['followed', /tæt bag dig|tæt bagved|bagvedkørende/i, /ingen kører tæt bag dig/i],
   ['emergency', /(?:ambulance|brandbil|politibil|udrykning)[^.]*bagfra/i],
@@ -372,7 +372,7 @@ export function withRearMirror(s, t) {
   const L = s.actors.find(a => a.learner), ex = s.extras || {};
   for (const [why, re, not] of REAR_RULES) {
     if (!re.test(t) || (not && not.test(t))) continue;
-    const rot = L.rot ?? Math.PI / 2, f = [Math.cos(rot), -Math.sin(rot)], r = [Math.sin(rot), Math.cos(rot)], at = (back, side) => ({ x: L.x - f[0] * back + r[0] * side, z: L.z - f[1] * back + r[1] * side, ...(L.rot === undefined ? {} : { rot }) }); /* no rot when the learner has none: the renderer then also applies the model's nose flip */
+    const rot = L.rot ?? Math.PI / 2, f = [Math.cos(rot), -Math.sin(rot)], r = [Math.sin(rot), Math.cos(rot)], at = (back, side) => ({ x: L.x - f[0] * back + r[0] * side, z: L.z - f[1] * back + r[1] * side, ...(L.rot === undefined ? {} : { rot }) }); /* ingen rotation, når føreren ikke har nogen: renderen anvender så også modellens næse-vending */
     let actors = s.actors;
     if (why === 'followed') actors = [...actors, { t: 'car', kind: 'hatch', color: '#B5543A', rear: true, ...at(7.5, 0) }];
     else if (why === 'emergency') actors = [...actors.filter(a => a.kind !== 'ambulance'), { t: 'car', kind: 'ambulance', color: '#F4F5F7', rear: true, ...at(11, 0) }];
@@ -381,4 +381,4 @@ export function withRearMirror(s, t) {
   }
   return s;
 }
-export const situationFor = q => { const s = SITUATIONS[q.id] ? { ...SITUATIONS[q.id], generic: false } : composeSpec(q); return withRearMirror({ ...s, ...viewFor(s), ...(s.view ? { view: s.view, viewWhy: 'set by hand' } : {}) }, q.context || ''); }; /* 24 Nov 2026: a hand-written spec may fix the view */
+export const situationFor = q => { const s = SITUATIONS[q.id] ? { ...SITUATIONS[q.id], generic: false } : composeSpec(q); return withRearMirror({ ...s, ...viewFor(s), ...(s.view ? { view: s.view, viewWhy: 'set by hand' } : {}) }, q.context || ''); }; /* 24. nov. 2026: en håndskrevet specifikation må fastlægge visningen */

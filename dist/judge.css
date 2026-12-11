@@ -353,21 +353,21 @@
 .judge__mobile-legend { display:none; }
 .judge--feedback .judge__description { display:none; }
 
-/* Preserve the whole clip and the active task together on a phone. */
+/* Bevar hele klippet og den aktive opgave sammen på en telefon. */
 @media (max-width: 640px) {
-  /* Scene height follows the screen so the answers fit below it; the rule step has no markers and gives way most. */
+  /* Scenehøjden følger skærmen, så svarene passer under den; regeltrinnet har ingen markører og giver mest plads. */
   .judge.judge.judge--started .judge__stage { min-height:0; height:clamp(220px, calc(100dvh - 410px), 308px); padding-top:48px; box-sizing:border-box; aspect-ratio:auto; }
   .judge.judge.judge--started[data-phase="2"] .judge__stage { height:clamp(150px, calc(100dvh - 490px), 270px); }
   .judge.judge.judge--started .judge__eyebrow { display:none; }
   .judge.judge.judge--started[data-phase="3"] .judge__setup { display:none; }
-  /* short phones: the rule step keeps the answers on screen; the setup stays in the text description and the voice */
+  /* korte telefoner: regeltrinnet holder svarene på skærmen; opsætningen bliver i tekstbeskrivelsen og stemmen */
   @media (max-height:700px) { .judge.judge.judge--started[data-phase="2"] .judge__setup { display:none; } }
-  /* The end of the shift is the celebration, not the last clip. */
+  /* Vagtens afslutning er fejringen, ikke det sidste klip. */
   .judge.judge.judge--done .judge__stage, .judge.judge.judge--done .judge__mobile-legend, .judge.judge.judge--done .judge__description { display:none !important; }
   .judge.judge.judge--started .judge__hotspots { top:48px; }
   .judge.judge.judge--started .judge__clip-label { top:7px; left:8px; }
   .judge.judge.judge--started .judge__replay { top:2px; right:6px; min-height:44px; }
-  /* The matching numbered answer rows and aria-labels identify each marker. */
+  /* De matchende nummererede svarrækker og aria-labels identificerer hver markør. */
   .judge.judge.judge .judge__hotspot span { display:none !important; }
   .judge.judge.judge .judge__legend { display:none !important; }
   .judge.judge.judge .judge__mobile-legend:not([hidden]) { display:block; margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.3; }
@@ -382,12 +382,12 @@
     position:fixed; z-index:30; left:20px; right:20px;
     bottom:max(12px, env(safe-area-inset-bottom)); width:calc(100% - 40px); min-height:54px;
   }
-  /* below the top bar, so the progress stays readable */
+  /* under topbjælken, så fremskridtet forbliver læsbart */
   body:has(.judge--started) .toast { top:60px; bottom:auto; }
   .judge.judge.judge .judge__answers { gap:7px; }
   .judge.judge.judge .judge__answer { min-height:48px; padding:9px 11px; font-size:15px; line-height:1.3; }
 }
-/* Keep the exercise beside the scene on short landscape screens. */
+/* Hold øvelsen ved siden af scenen på korte liggende skærme. */
 @media (orientation:landscape) and (max-height:500px) and (min-width:641px) {
  #main .judge.judge.judge--started { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:8px; }
  #main .judge.judge.judge--started .game-top,.judge.judge--started .judge__header,.judge.judge--started .judge__meta { grid-column:1 / -1; }
@@ -408,7 +408,7 @@
  #main .judge.judge.judge--started .judge__prompt { margin:5px 0; font-size:16px; line-height:1.15; }
  #main .judge.judge.judge--started .judge__voice { min-height:40px; margin-bottom:4px; }
 }
-/* Short landscape: focus the active exercise on the full viewport. */
+/* Korte liggende skærme: sæt fokus på den aktive øvelse i hele viewporten. */
 @media (orientation:landscape) and (max-height:500px) and (min-width:641px) {
  #main .judge.judge.judge--started {position:fixed;inset:0;z-index:1000;width:100%;height:100dvh;max-width:none;margin:0;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-radius:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);grid-template-rows:44px minmax(0,1fr);gap:5px 8px;background:var(--panel);}
  #main .judge.judge.judge--started .game-top {grid-column:1 / -1;grid-row:1;margin:0;}
@@ -424,7 +424,7 @@
  #main .judge.judge.judge--started .judge__answer {min-height:44px;padding:5px 8px;}
 }
 
-/* The receipt is a light paper surface in either theme. */
+/* Kvitteringen er en lys papirflade i begge temaer. */
 html[data-theme] #main .judge.judge .judge__receipt{background:#FFFFFF;color:#1F2328}
 html[data-theme] #main .judge.judge .judge__receipt-head{flex-wrap:wrap;gap:4px 10px}
 html[data-theme] #main .judge.judge .judge__receipt-head strong,html[data-theme] #main .judge.judge .judge__receipt-head span,html[data-theme] #main .judge.judge .judge__receipt p,html[data-theme] #main .judge.judge .judge__receipt small{color:#1F2328;overflow-wrap:anywhere}

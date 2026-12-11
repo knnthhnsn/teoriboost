@@ -37,7 +37,7 @@
 @media(max-width:700px){.scene-lightbox-stage{height:calc(68.75vw - 12.375px);aspect-ratio:auto}.scene-lightbox h2{font-size:15px}.scene-lightbox-controls{gap:6px}.scene-lightbox-zoom{font-size:12px;min-width:85px;padding:8px}}
 @media(max-width:359px){.scene-photo-bottom{flex-wrap:wrap}.scene-photo-bottom p{min-width:100%}.scene-expand{width:100%;justify-content:center}}
 
-/* Read the complete authored situation before its illustration on a narrow screen. */
+/* Læs hele den skrevne situation, før illustrationen, på en smal skærm. */
 @media(max-width:950px){
   .exam-active .question-layout{display:flex;flex-direction:column;gap:12px}
   .exam-active .question-panel{display:contents}
@@ -56,7 +56,7 @@
   .exam-active .question-panel>.answer-note{margin:8px 0 0}
   .exam-active .question-panel>.exam-selection-note{margin:0}
 }
-/* Keep the statement readable; answer choices occupy their own row on phones. */
+/* Hold udsagnet læsbart; svarmulighederne får hver sin række på telefoner. */
 @media(max-width:600px){
   body.exam-active .statement{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px 6px;align-items:start}
   body.exam-active .statement-index{position:static;grid-column:1;grid-row:1;width:auto;padding:0;font-size:12px}
@@ -64,12 +64,12 @@
   body.exam-active .yes-no{grid-column:2;grid-row:2;margin:2px 0 0;gap:10px}
   body.exam-active .yes-no .choice-btn{min-width:82px;width:82px;height:48px;font-size:16px}
 }
-/* A question met before: no picture until the learner has answered. */
+/* Et spørgsmål, man har set før: intet billede, før eleven har svaret. */
 .scene-held{display:grid;place-items:center;min-height:120px;padding:20px;text-align:center}
 .scene-held p{margin:0;max-width:34ch;font:15px/1.45 DM,sans-serif;color:inherit}
 
-/* ---------- phone, practice missions: the statement gets the full width with two big answer buttons under it.
-   The check button only shows when it can be pressed: missions check themselves after the fourth answer. ---------- */
+/* Telefon, øvemissioner: udsagnet får hele bredden, med to store svarknapper under sig.
+   Kontrolknappen vises kun, når den kan trykkes: missionerne tjekker selv efter det fjerde svar. */
 .question-actions [data-action=check][data-auto]{display:none}
 @media(max-width:700px){
   body.focus-mode:not(.exam-active) .statement{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px}

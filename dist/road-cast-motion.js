@@ -1,5 +1,5 @@
-// The approved registered Sneglen: the image remains visible while the compact
-// rig loads, if it fails, and whenever motion is disabled.
+// Den godkendte registrerede Sneglen: billedet forbliver synligt, mens det kompakte rig
+// indlæses, hvis det fejler, og når bevægelse er slået fra.
 import { loadRiveRuntime, loadRiveFile } from './rive-fx.js';
 
 export function mountRoadCast(host) {
@@ -29,9 +29,9 @@ export function mountRoadCast(host) {
       x = p.right - root.left - 10 - width * 72 / 1407;
       y = p.top - root.top + p.height * .5 - height * .5;
     } else {
-      // Phone: its own composition. Sneglen leans on the road panel's right edge at the height of the learner's
-      // next step (cropped by the edge, mirrored to look at the road, as in the approved layout) and never
-      // covers the road or the vertical title.
+      // Telefon: sin egen komposition. Sneglen hælder mod vejpanelets højre kant i højde med den lærendes
+      // næste trin (beskåret af kanten, spejlvendt så den kigger mod vejen, som i den godkendte layout) og dækker aldrig
+      // vejen eller den lodrette titel.
       const title = panel.querySelector('.learn-poster-word'), t = title?.getBoundingClientRect();
       const node = panel.querySelector('.pn--next') || panel.querySelector('.pn');
       const edge = p.right - root.left, bleed = width * .36;
@@ -41,7 +41,7 @@ export function mountRoadCast(host) {
       y = centre - height * .55 - root.top;
       if (t) y = Math.max(y, t.bottom - root.top + 10);
       const over = Math.max(0, x + width - edge);
-      pose.style.clipPath = `polygon(${over}px 0, 100% 0, 100% 100%, ${over}px 100%)`; // mirrored, so the figure's local left is the visual right
+      pose.style.clipPath = `polygon(${over}px 0, 100% 0, 100% 100%, ${over}px 100%)`; // spejlvendt, så figurens lokale venstre er den visuelle højre
     }
     pose.style.width = width + 'px'; pose.style.left = x + 'px'; pose.style.top = y + 'px';
     pose.style.pointerEvents = desktop ? 'none' : 'auto'; pose.style.cursor = desktop ? '' : 'pointer';
@@ -99,8 +99,8 @@ export function mountRoadCast(host) {
   intersection.observe(pose);
   const resize = new ResizeObserver(() => { layout(); fit(); });
   resize.observe(panel); resize.observe(pose);
-  /* The rig only moves the pupils 3-5 artboard px (a quarter of a screen px), so the eyes looked frozen.
-     The look target now drives the pupil nodes directly, right before every draw, with a much longer travel. */
+  /* Riggen flytter kun pupillerne 3-5 artboard-px (en fjerdedel af en skærm-px), så øjnene så frosne ud.
+     Blikmålet styrer nu pupilknuderne direkte, lige før hver tegning, med en meget længere bevægelse. */
   /* 28. nov. 2026: hvert øje sigter fra sit eget midtpunkt (øjnene sidder nederst til højre i figuren, ikke midt i den),
      udslaget er rundt i stedet for firkantet, så pupillen ikke skyder ud i hjørnerne, og bevægelsen er blødere. */
   const EYE_TRAVEL = 30, EYE_REACH = 260, EYES = [[.82, .655], [.894, .83]], looks = EYES.map(() => ({tx:0, ty:0, x:0, y:0}));
@@ -143,8 +143,8 @@ export function mountRoadCast(host) {
     }
     instance.stateMachineInputs('Guide')?.find(input => input.name === 'react')?.fire();
   };
-  // Give a touch reaction a moment to render before navigating. Mouse,
-  // keyboard, modified clicks, disabled motion and the fallback remain native.
+  // Giv en touch-reaktion et øjeblik til at blive tegnet, før der navigeres. Mus,
+  // tastatur, modificerede klik, slået fra bevægelse og fallback forbliver native.
   const onLessonClick = event => {
     const link = event.target.closest('.pn-btn');
     if (!touchTarget || touchTarget.link !== link || performance.now() > touchTarget.until || event.detail === 0 || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented || still()) return;

@@ -1,5 +1,5 @@
-// Keep a vertical +Z-facing card aligned against the camera view for each render pass.
-// The card's parent retains its own route/position and any separate ground shadow.
+// Hold et lodret kort, der vender mod +Z, rettet mod kameraets udsyn for hver renderingsgang.
+// Kortets forælder beholder sin egen rute, position og en eventuel separat jordskygge.
 export function attachCylindricalBillboard(THREE, mesh) {
   if (!mesh?.isObject3D || mesh.userData.cylindricalBillboard) return mesh;
   const direction=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);

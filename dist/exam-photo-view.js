@@ -2,15 +2,15 @@ import {EXAM_PHOTOS} from './exam-photos.js';
 import {EXAM_SCHEMATICS} from './exam-schematics.js';
 import {situationFor} from './situation-specs.js';
 import {mountSchematic} from './schematic-view.js';
-// diagrams.js is 1.8 MB (730 kB sent) and only the schematic questions use it, so it is fetched after the app has
-// started, not before its first screen. A question that comes before it has arrived draws its diagram when it does.
+// diagrams.js er 1.8 MB (730 kB sendt), og kun de skematiske spørgsmål bruger den, så den hentes, efter appen er
+// startet, ikke før første skærm. Et spørgsmål, der kommer før den er ankommet, tegner sit diagram, når den gør.
 let diagrams=null,diagramsLoad=null;
 export function loadDiagrams(){return diagramsLoad||=import('./diagrams.js').then(m=>diagrams=m,e=>{diagramsLoad=null;throw e;});}
 const idle=globalThis.requestIdleCallback||(f=>setTimeout(f,1200));
 const preload=()=>idle(()=>loadDiagrams().catch(()=>{}),{timeout:4000});
 if(typeof document!=='undefined'){if(document.readyState==='complete')preload();else addEventListener('load',preload,{once:true});}
-// A situation picture for a lesson card: the n-th 3D scene among this section's questions (or none).
-// 16 Nov 2026: with the card text as hint it picks the question that shares the card's rarest words (a tyre card gets a tyre scene), and falls back to the n-th one.
+// Et situationsbillede til et lektionskort: den n-te 3D-scene blandt denne sektions spørgsmål (eller ingen).
+// 16. nov. 2026: med kortets tekst som hint vælger den spørgsmålet, der deler kortets sjældneste ord (et dækkort får en dækscene), og falder tilbage til det n-te.
 export function lessonScene(questions,sectionId,n,hint=''){const list=questions.filter(q=>q.sectionId===sectionId&&EXAM_SCHEMATICS[q.id]&&!situationFor(q).generic);if(!list.length)return null;const words=[...new Set(String(hint).toLowerCase().match(/[a-zæøå]{5,}/g)||[])].map(w=>w.slice(0,6)),texts=list.map(q=>[q.context,q.prompt,...(q.statements||[]).map(s=>s.text)].join(' ').toLowerCase());let best=-1,score=0;texts.forEach((t,i)=>{let s=0;for(const w of words)if(t.includes(w))s+=1/texts.filter(x=>x.includes(w)).length;if(s>score){score=s;best=i;}});return best>=0&&score>=0.5?list[best]:list[n%list.length];}
 export const VISUAL_SCENE_IDS=Object.freeze([...Object.keys(EXAM_PHOTOS),...Object.keys(EXAM_SCHEMATICS)]);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,7 +57,7 @@ function mountBase(host,q,{onOpen=()=>{}}={}){
 // i stedet for at genkende ét bestemt billede. peek=true læser tælleren uden at tælle op: øveprøven holder det samme billede,
 // mens eleven går frem og tilbage i den.
 function nextSceneCount(id,peek=false){try{const k='teoriboost.scenevar.v1',m=JSON.parse(localStorage.getItem(k)||'{}'),n=(m[id]|0)+(peek?0:1);if(!peek){m[id]=n;localStorage.setItem(k,JSON.stringify(m));}return n;}catch{return 0;}}
-// The 3D diorama (situation-3d.js) is drawn over the schematic stage when the browser can do WebGL; otherwise the schematic stays.
+// 3D-dioramaet (situation-3d.js) tegnes oven på det skematiske billede, når browseren kan WebGL; ellers bliver det skematiske billede stående.
 export function mountQuestionVisual(host,q,opts){
   const base=mountBase(host,q,opts);const exam=!!(host?.matches?.('[data-exam-mode]')||host?.querySelector?.('[data-exam-mode]'));
   /* 26. nov. 2026: spørgsmål q-001 til q-083 har både en tegnet illustration og en 3D-situation i to vinkler. De skiftes efter tur,
@@ -66,7 +66,7 @@ export function mountQuestionVisual(host,q,opts){
   const n=nextSceneCount(q.id,exam);if(EXAM_PHOTOS[q.id]&&n%3===0)return base;
   const spec={...spec0,variant:EXAM_PHOTOS[q.id]?(n%3)-1:n%2};
   let gone=false,three=null;
-  // 16 Nov 2026: a loading skeleton while the 3D scene loads; the schematic only shows when 3D cannot be drawn (no WebGL, error).
+  // 16. nov. 2026: en indlæsningsskeleton, mens 3D-scenen indlæses; det skematiske billede vises kun, når 3D ikke kan tegnes (ingen WebGL, fejl).
   const stage=host.querySelector('.scene-photo-stage'),settle=()=>stage?.classList.remove('is-sit3d-loading');stage?.classList.add('is-sit3d-loading');
   import('./situation-3d.js').then(m=>m.mountSituation3d(stage,host.hasAttribute('data-exam-mode')?{...spec,actors:spec.actors.filter(a=>!a.joke)}:spec)).then(h=>{settle();if(gone){h?.dispose();return;}three=h;if(h){host.querySelector('.scene-photo-top span:last-child')?.replaceChildren('3D-situation');host.querySelector('[data-scene-expand]')?.setAttribute('hidden','');}},settle);
   return {...(base||{}),dispose(){gone=true;three?.dispose();base?.dispose?.();}};

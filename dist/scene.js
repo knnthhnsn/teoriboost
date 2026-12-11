@@ -1,5 +1,5 @@
-// Original procedural street. All geometry, signs and textures are made locally.
-// This is a supporting illustration; the question text supplies the scenario.
+// Oprindelig procedural gade. Al geometri, skilte og teksturer er lavet lokalt.
+// Dette er en støtteillustration; spørgsmålsteksten leverer scenariet.
 export function createNightWorld(canvas, { hero=false, motion=true, kind='stop',question=null }={}) {
   const T=window.THREE;
   if(!T)return null;
@@ -46,7 +46,7 @@ export function createNightWorld(canvas, { hero=false, motion=true, kind='stop',
   };
   const signMaterial=new T.MeshBasicMaterial({map:signTx.stop,transparent:true,side:T.DoubleSide});
   attach(new T.Mesh(new T.PlaneGeometry(1.25,1.25),signMaterial),5.05,2.3,5.43,signGroup);
-  // Sodium pools and cyan / pink shop light reflected on the road.
+  // Natriumlys-pletter og cyan/pink butikslys reflekteret på vejen.
   const poolTx=makeTexture(g=>{const gr=g.createRadialGradient(128,128,1,128,128,126);gr.addColorStop(0,'rgba(255,255,255,.5)');gr.addColorStop(.4,'rgba(255,255,255,.12)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);},256,256);
   function pool(x,z,color,w=12,d=12){const m=new T.MeshBasicMaterial({map:poolTx,color,transparent:true,opacity:.18,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false});ground(w,d,m,x,z,.065);}
   function lamp(x,z){box(.13,5.3,.13,0x566471,x,2.65,z);box(2,.1,.15,0x71858a,x-Math.sign(x)*.95,5.25,z);box(.7,.06,.36,glow(0xffd490),x-Math.sign(x)*1.45,5.19,z);pool(x-Math.sign(x)*1.45,z,0xe1bc76,14,14);}
@@ -62,7 +62,7 @@ export function createNightWorld(canvas, { hero=false, motion=true, kind='stop',
     for(let k=0;k<2;k++){const tx=x-side*(w/2+.5),tz=z-2.5+k*5;box(.17,1.4,.17,0x465543,tx,.7,tz,g);const tree=attach(new T.Mesh(new T.IcosahedronGeometry(1.3,1),mat(0x285f52)),tx,2.1,tz,g);tree.scale.y=1.35;}
   }
   for(let i=0;i<11;i++){const z=27-i*14;if(Math.abs(z)<11)continue;building(-1,z,i);if(z<10||!hero)building(1,z-2,i);}
-  // Distant blocks give the street depth without external models or images.
+  // Fjerne blokke giver gaden dybde uden eksterne modeller eller billeder.
   for(let i=0;i<25;i++){const x=(rng()-.5)*120,z=-95-rng()*65,h=10+rng()*26;box(6,h,6,0x263a50,x,h/2,z);for(let y=3;y<h;y+=4)box(4,.25,.01,glow(0x668e95),x,y,z+3.01);}
   function car(color){const g=new T.Group();box(1.82,.64,4.05,color,0,.68,0,g);box(1.62,.65,2.0,mat(0x163140,{roughness:.2,metalness:.4}),0,1.26,.06,g);box(1.66,.1,2.05,color,0,1.6,.06,g);
     for(const x of [-.96,.96])for(const z of [-1.3,1.3]){const m=new T.Mesh(new T.CylinderGeometry(.36,.36,.22,16),mat(0x10181d));m.rotation.z=Math.PI/2;attach(m,x,.4,z,g);const hub=new T.Mesh(new T.CylinderGeometry(.2,.2,.225,12),mat(0xa3b7b7,{metalness:.8}));hub.rotation.z=Math.PI/2;attach(hub,x,.4,z,g);}

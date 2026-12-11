@@ -1,8 +1,8 @@
 import {loadRiveRuntime} from './rive-fx.js';
 
 const root = 'assets/approved-cast/';
-// src is the registered PNG (scripts/art-provenance.mjs checks it). The app shows display, a WebP made from that PNG
-// (quality 95, lossless alpha, about a fifth of the size; tools/art/cast-display-webp.py).
+// src er den registrerede PNG (scripts/art-provenance.mjs tjekker den). Appen viser display, en WebP lavet af den PNG
+// (kvalitet 95, tabsfri alfa, ca. en femtedel af størrelsen; tools/art/cast-display-webp.py).
 export const APPROVED_CAST_ART = Object.freeze({
   sneglen: Object.freeze({src: root+'sneglen.png', width:1407, height:1118, riv:root+'sneglen.riv', artboard:'RegisteredGuide', stateMachine:'Guide', provenance:'registered-guide/source/registered-source-composite.png'}),
   krabbe: Object.freeze({src: root+'krabbe.png', display: root+'krabbe.webp', width:512, height:512, riv:root+'krabbe.riv', artboard:'Registered-krabbe', stateMachine:'Cast', provenance:'registered-cast/krabbe/frozen-composite.png'}),
@@ -23,8 +23,8 @@ export function renderApprovedCast(id,{variant='reaction',label='',state='idle',
   return `<span data-approved-cast="${esc(id)}" data-approved-state="${safeState}" style="display:inline-block;position:relative;line-height:0;max-width:100%"${humorOnly?' data-humor-only="true"':''}><img class="${classes}" src="${asset.display||asset.src}" width="${asset.width}" height="${asset.height}" alt="${esc(label)}"${label?'':' aria-hidden="true"'} decoding="async"${priority?' fetchpriority="high"':' loading="lazy"'}></span>`;
 }
 
-// A failed, offscreen, paused or reduced-motion animation always leaves the
-// exact registered image available. Call dispose when replacing a view.
+// En animation der fejler, er uden for skærmen, sat på pause eller har reduceret bevægelse, viser altid det
+// præcise registrerede billede. Kald dispose når en visning erstattes.
 export function mountApprovedCast(host) {
   if(!host?.querySelectorAll)return {dispose(){}};
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');

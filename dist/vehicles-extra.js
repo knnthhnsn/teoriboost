@@ -1,5 +1,5 @@
-// Vehicles we have no 3D model of yet, built from boxes in the same flat look with ink edges: bus, lorry, ambulance, plus the police
-// markings for the Nordic GT. Same convention as the models: nose points +x, middle at the origin, y up, ground at y = 0.
+// Køretøjer, vi endnu ikke har en 3D-model af, bygget af bokse i samme flade look med tusjkanter: bus, lastbil, ambulance og politi
+// markeringerne på den nordiske GT. Samme konvention som modellerne: forenden peger på +x, midten i origo, y op, jorden ved y = 0.
 const GLASS = '#243542', INK = '#0F1215';
 
 export function buildExtra(T, kind, color = '#C2CCD6') {
@@ -44,7 +44,7 @@ export function buildExtra(T, kind, color = '#C2CCD6') {
   return g;
 }
 
-// Police: the Nordic GT in white with a blue-and-yellow check band along the doors and a blue light bar on the roof.
+// Politi: den nordiske GT i hvid med et blåt-gult ternet bånd langs dørene og en blå lyslinje på taget.
 export function addPoliceMarkings(T, g) {
   const edge = new T.LineBasicMaterial({ color: INK });
   const mk = (w, h, d, c, x, y, z) => { const geo = new T.BoxGeometry(w, h, d), m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); m.add(new T.LineSegments(new T.EdgesGeometry(geo), edge)); g.add(m); };

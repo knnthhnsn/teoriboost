@@ -1,8 +1,8 @@
 import {APPROVED_CAST_ART} from './approved-cast.js';
 /**
- * TeoriBoost cast: six original 2D characters (generated with Codex image_gen from our own briefs,
- * see docs/redesign/characters-v4). Each character has one job in the learning loop, and its
- * line always supports the explanation; it never replaces it.
+ * TeoriBoost-rollebesætning: seks originale 2D-figurer (lavet med Codex image_gen ud fra vores egne briefs,
+ * se docs/redesign/characters-v4). Hver figur har én opgave i læringsloopet, og dens replik
+ * støtter altid forklaringen; den erstatter den aldrig.
  */
 const ROOT = 'assets/cast/';
 
@@ -18,16 +18,16 @@ export const CAST_SIZE = 512;
 
 const LINES = Object.freeze({
   home: ['Én regel ad gangen, så sidder den.', 'Roligt nu. Vi tager næste stræk sammen.', '5 minutter i dag slår en hel aften før prøven.'],
-  comeback: ['Nå, du er tilbage. Jeg er lige flyttet ind igen.', 'Velkommen tilbage. Vi starter, hvor du slap.'],
+  comeback: ['Godt at se dig igen. Vi tager det stille og roligt.', 'Velkommen tilbage. Vi starter, hvor du slap.'],
   correct: ['Du blinkede i god tid. Præcis rigtigt.', 'Sådan, den sidder.', 'Du så det, før det blev farligt.'],
   wrong: ['Det var ikke helt rigtigt. Kig på reglen, så prøver du igen.', 'Tæt på. Kig på reglen, så tager vi den igen.', 'Den her regel er værd at øve før prøven.'],
-  missions: ['Korte runder. Regler, der sidder.'],
+  missions: ['Korte øvelser, der bliver siddende.'],
   exam: ['25 situationer, én ad gangen. Du må gerne gå tilbage og ændre svar.'],
   pass: ['Inden for grænsen. Det er godt kørt.'],
   fail: ['Vi kører en tur mere. Forklaringerne viser vejen.'],
 });
 
-/** Pick a stable line for a moment, so re-renders don't shuffle the text under the reader. */
+/** Vælg en fast replik for et øjeblik, så re-renderinger ikke flytter teksten under læseren. */
 export function castLine(moment, seed = '') {
   const lines = LINES[moment] || LINES.home;
   let hash = 0;
@@ -39,8 +39,8 @@ const SIZES = new Set(['xs', 'sm', 'md', 'lg']);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 
 /**
- * A character with an optional speech bubble. The image is decorative (empty alt); the line is real
- * text, so screen readers get the words without a description of a cartoon.
+ * En figur med en valgfri snakkeboble. Billedet er dekorativt (tom alt); replikken er rigtig
+ * tekst, så skærmlæsere får ordene uden en beskrivelse af en tegneserie.
  */
 export function renderCast(id, { size = 'md', line = '', mood = '', priority = false } = {}) {
   const member = Object.hasOwn(CAST, id) ? CAST[id] : null;

@@ -1,5 +1,5 @@
 import {SDK_URL, friendly} from './account.js';
-// Auth-only view of the existing Firebase account. It never syncs an empty progress document.
+// Kun login-visning af den eksisterende Firebase-konto. Den synkroniserer aldrig et tomt fremskridtsdokument.
 export function createPaymentAccount({config,load=()=>Promise.all(['app','auth'].map(m=>import(SDK_URL+'firebase-'+m+'.js'))).then(mods=>Object.assign({},...mods))}){
   let fb,auth,state={state:config?'loading':'off',email:null,error:null};
   const listeners=new Set();

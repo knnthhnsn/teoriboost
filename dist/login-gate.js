@@ -1,17 +1,17 @@
-// Login before exercises (Founder test, 13 Nov 2026): onboarding first, then sign-up, then the first answer.
-// Only blocks when a real login is possible. Without Firebase (state 'off') or when it failed ('local'),
-// everything stays open, so a broken config never locks learners out.
+// Login før øvelserne (Founder-test, 13. nov. 2026): først introduktionen, så oprettelse, og så første svar.
+// Blokerer kun når et rigtigt login er muligt. Uden Firebase (tilstand 'off') eller når det fejlede ('local'),
+// er alt åbent, så en defekt konfiguration aldrig låser lærende ude.
 import { renderAccountActions } from './screens.js';
 import { renderCast } from './cast.js';
 
-// Routes that record answers. Hubs (home, practice, theory, profil, garage, chat, start) stay open.
+// Ruter der registrerer svar. Hubs (home, practice, theory, profil, garage, chat, start) forbliver åbne.
 export const LOGIN_ROUTES = ['journey', 'learn', 'lesson', 'mission', 'review', 'exam', 'exam-result', 'drive', 'trafiklab', 'judge'];
-// The team's open copies (16 Nov 2026): login works there but is never required.
+// Teamets åbne kopier (16. nov. 2026): login virker dér, men er aldrig påkrævet.
 const OPEN_HOST = ['teoriboost.vercel.app', 'teoriboost-team.web.app', 'teoriboost-team.firebaseapp.com'].includes(globalThis.location?.hostname);
 const RETURN_KEY = 'teoriboost.loginReturn.v1';
 const RETURN_TTL = 24 * 60 * 60 * 1000;
 
-// "Fortsæt som gæst" (2 Dec 2026): progress stays on this device only. Buying still needs a login.
+// "Fortsæt som gæst" (2. dec. 2026): fremskridt gemmes kun på denne enhed. Køb kræver stadig et login.
 const GUEST_KEY = 'teoriboost.guest.v1';
 const isGuest = () => { try { return globalThis.localStorage?.getItem(GUEST_KEY) === '1'; } catch { return false; } };
 
@@ -47,7 +47,7 @@ export function createLoginGate({ account, route, doc = globalThis.document, win
     if (s.state === last) return;
     const was = last; last = s.state;
     if (s.state !== 'user') { if (onGate()) route(); return; }
-    // The e-mail link lands on #profil after its own redirect, so wait one tick before going back.
+    // E-mail-linket lander på #profil efter sin egen omdirigering, så vent et øjeblik før man går tilbage.
     const target = takeReturn();
     win.setTimeout(() => {
       if (target && win.location.hash !== target) win.location.hash = target;

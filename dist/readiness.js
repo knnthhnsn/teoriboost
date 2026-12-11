@@ -1,20 +1,20 @@
-// "Er jeg klar?": Sneglen's honest read of the answers already stored in state.records (one record per topic).
-// Pure and client side. Never shows a percentage: it shows counts ("4 af 5 rigtige") and plain words.
+// "Er jeg klar?": Sneglens ærlige læsning af svarene der allerede er gemt i state.records (én post pr. emne).
+// Ren logik på klientsiden. Viser aldrig en procent, men tal ("4 af 5 rigtige") og enkle ord.
 import { renderCast } from './cast.js';
 import { getJourneyRecommendations } from './journey-core.js';
 import { contentAccess } from './entitlements.js';
 
 const DAY = 86400000;
-/** Tunable limits, all in one place so the wording below stays true. */
+/** Grænser der kan justeres, samlet ét sted, så teksten nedenfor altid passer. */
 export const LIMITS = Object.freeze({
-  minAnswers: 3,        // fewer finished answers in a topic: "for lidt data"
+  minAnswers: 3,        // færre besvarelser i et emne: "for lidt data"
   readyAccuracy: 0.8,   // share right for "Klar"
-  weakAccuracy: 0.6,    // below this share right: "Øv mere"
-  readyStreak: 2,       // right in a row, newest last
-  staleDays: 21,        // an old "Klar" drops to "Næsten"
-  minTopicsForVerdict: 6, // topics with enough data before Sneglen gives a verdict at all
-  coverage: 0.7,        // share of topics with enough data before "Næsten" or "Klar" can be said
-  readyShare: 0.8,      // share of all topics that must be "Klar" for the overall "Klar"
+  weakAccuracy: 0.6,    // under denne andel rigtige: "Øv mere"
+  readyStreak: 2,       // rigtige i træk, nyeste til sidst
+  staleDays: 21,        // et gammelt "Klar" falder til "Næsten"
+  minTopicsForVerdict: 6, // emner med nok data, før Sneglen giver en dom overhovedet
+  coverage: 0.7,        // andel af emner med nok data, før "Næsten" eller "Klar" kan siges
+  readyShare: 0.8,      // andel af alle emner der skal være "Klar" for samlet "Klar"
   examLimit: 5
 });
 
@@ -38,7 +38,7 @@ export function ago(at, now = Date.now()) {
   return `for ${Math.floor(days / 30)} måneder siden`;
 }
 
-/** Status of one topic from its record, or "lidt" when the record is too thin to judge. */
+/** Status for ét emne ud fra posten, eller "lidt" når posten er for tynd til at vurdere. */
 export function topicStatus(record, now = Date.now()) {
   const n = record?.assessments ?? 0;
   if (!record || n < LIMITS.minAnswers) return { status: 'lidt', n, right: record?.correct ?? 0, last: record?.last ?? 0 };
@@ -54,7 +54,7 @@ export function topicStatus(record, now = Date.now()) {
 }
 
 /**
- * @param state       the stored profile ({records, history, journey})
+ * @param state       den gemte profil ({records, history, journey})
  * @param chapters    CHAPTERS
  * @param lessons     LESSONS
  * @param questions   QUESTIONS
@@ -107,11 +107,11 @@ const LEVEL = {
   lidt: { label: 'Øv lidt mere først', tone: 'lidt' }
 };
 
-/** Sneglen's line: one or two short sentences, built only from numbers that are on the screen. */
+/** Sneglens besked: en eller to korte sætninger, kun bygget af tal der står på skærmen. */
 export function sneglenLine(vm) {
   const { level, counts, next, examOk, exams, lastOk } = vm;
   const t = next.title ? `»${next.title}«` : '';
-  const good = lastOk && level !== 'klar'; // the exam signal above this card says "Klar" after one good exam; say why this card still waits
+  const good = lastOk && level !== 'klar'; // Prøvesignalet over dette kort siger "Klar" efter én god prøve; forklar hvorfor dette kort stadig venter.
   if (level === 'lidt') return good ? 'Din seneste øveprøve gik godt. Men jeg har ikke nok svar fra dig endnu til at sige, om du er klar.' : 'Jeg har ikke nok svar fra dig endnu. Øv nogle flere emner, så kan jeg sige noget, der holder.';
   if (level === 'klar') return 'Dine svar og dine prøver peger samme vej. Det er en øvning og ingen garanti, så hold reglerne varme.';
   if (level === 'naesten') {
@@ -141,7 +141,7 @@ function detail(t, now) {
 
 const row = (t, now) => `<li class="rd-row"><a href="#mission:${esc(t.id)}"><span class="rd-row-main"><strong>${esc(t.title)}</strong><small>${esc(detail(t, now))}</small></span>${pill(t.status)}</a></li>`;
 
-/** The card. Everything inside is plain HTML, native <details> for the full list, no script needed. */
+/** Kortet. Alt indeni er almindelig HTML, en native <details> til hele listen, så der er ikke brug for script. */
 export function renderReadiness(vm, now = Date.now()) {
   const { counts, total, judged, level, weak, next } = vm;
   const lv = LEVEL[level];
@@ -164,12 +164,12 @@ export function renderReadiness(vm, now = Date.now()) {
   </section>`;
 }
 
-/** Hook for app.js: put the card under the start button, above "DINE PRØVER". Falls back to the end. */
+/** Hook til app.js: læg kortet under startknappen, over "DINE PRØVER". Falder tilbage til slutningen. */
 export function injectReadiness(examHtml, args) {
   let card = '';
   try {
     const { premium, ...rest } = args;
-    // chapters the free plan cannot open are not offered as the next step (reading the config only, no paywall side effects)
+    // kapitler gratisplanen ikke kan åbne, tilbydes ikke som næste trin (læser kun konfigurationen, uden paywall-bivirkninger)
     const open = n => { try { return contentAccess(premium?.config?.(), premium?.client?.view?.().premium, 'chapter', n); } catch { return true; } };
     card = renderReadiness(computeReadiness({ ...rest, open }), args.now);
   } catch { return examHtml; }

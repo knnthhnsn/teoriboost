@@ -1,8 +1,8 @@
 import {createStreetKit, PEOPLE_CSE, STREET_STUDY_SHA256} from './street-kit.js';
 import {attachCylindricalBillboard} from './cylindrical-billboard.js';
-// The first playable junction uses the approved study in its original metres.
-// This adapter makes only the documented gameplay changes in memory; the GLB
-// itself and the frozen Blender study remain untouched.
+// Det første spilbare kryds bruger den godkendte studie i dens oprindelige meter.
+// Denne adapter laver kun de dokumenterede spilændringer i hukommelsen. GLB-filen
+// selv og det frosne Blender-studie forbliver urørte.
 export const JUNCTION_STUDY_SHA256 = '8c21857248bd10487df9305d0f948b0e4b547c6a6297c4676105aa0eb14faa00';
 const URL_OF_STUDY = new URL('./assets/environments/study-town-dusk-comparison.glb', import.meta.url).href;
 const RELOCATED_RIDERS = Object.freeze([{ id: 'b_cyclist', from: -2, to: -30 }, { id: 'c_cyclist', from: -22, to: -33 }]);
@@ -20,7 +20,7 @@ export function junctionCyclePose(z) {
   return { height: (front + rear) / 2, pitch: Math.atan2(front - rear, 1.3) };
 }
 
-// Raised grey track, lowered smoothly at the T-junction crossing.
+// Hævet grå bane, sænket jævnt ved krydsningen i T-krydset.
 export function transferCycleHeight(variant,z) {
   if(variant!=='review')return .18;
   if(z<=-19.1||z>=-10.9)return .18;
@@ -100,8 +100,8 @@ function convertMaterials(T, root) {
   return { materials: converted.size, missingMaps };
 }
 
-// Copy only referenced vertices so repeated frontage keeps the study's UVs,
-// baked vertex colours and roof/detail geometry without duplicating whole meshes.
+// Kopiér kun de vertices, der bruges, så gentagne facader beholder studiets UV'er,
+// indbagte vertexfarver og tag- og detaljegeometri uden at duplikere hele meshes.
 function compactWorldSubset(T, object, selected) {
   const source = object.geometry, remap = new Map(), originals = [], indices = [];
   for (const id of selected) {
@@ -119,10 +119,10 @@ function compactWorldSubset(T, object, selected) {
   return geometry;
 }
 
-// Batch only opaque, unskinned study meshes with the *same material object*
-// and rendering flags. Transparency/cutouts retain their original draw order.
-// Rear instances are expanded in near-first order; their existing shoulder
-// selection becomes an index draw range and overhead keeps every instance.
+// Batch kun uigennemsigtige, ikke-skinnede studie-meshes med *det samme materialeobjekt*
+// og renderingsflag. Transparens og udskæringer beholder deres oprindelige tegnerækkefølge.
+// Bagerste instanser udvides i nærmest-først-rækkefølge; deres eksisterende skulder
+// udvalget bliver et indeks-tegneområde, og overhead beholder hver instans.
 function batchOpaque(T, parent, candidates, rear = false) {
   parent.updateWorldMatrix(true,true);
   const groups=new Map(),inverse=new T.Matrix4().copy(parent.matrixWorld).invert(),removed=new Set(),metrics=[];
@@ -132,12 +132,12 @@ function batchOpaque(T, parent, candidates, rear = false) {
       ||material.transparent||material.alphaTest>0||material.opacity!==1||!material.depthWrite||material.blending!==T.NormalBlending
       ||Object.keys(geometry.morphAttributes||{}).length||geometry.attributes.position.isInterleavedBufferAttribute)continue;
     // These source transforms produced measurable edge-pixel differences in
-    // matched-view QA. Leave them as the original drawables.
+    // kvalitetstjek i samme visning. Lad dem være de oprindelige tegneobjekter.
     if((!rear&&material.name==='WEB_BAKED_TONE_APPROX')
       ||(!rear&&material.name==='WEB_FIGMA_ASPHALT_APPROX'&&object.name==='WEB_GROUP_001')
       ||(rear&&material.name==='WEB_BAKED_TONE_APPROX'&&object.name.startsWith('FUNCTIONAL_REAR_CREAM_'))
-      // The small symbol has many triangles but is often outside the camera.
-      // Keeping it separate retains its own frustum culling.
+      // Det lille symbol har mange trekanter, men er ofte uden for kameraet.
+      // Holder vi det adskilt, beholder det sin egen frustum-culling.
       ||(rear&&object.name==='FUNCTIONAL_REAR_CYCLE_SYMBOL'))continue;
     const key=[material.uuid,object.renderOrder,object.castShadow,object.receiveShadow,object.layers.mask].join(':');
     if(!groups.has(key))groups.set(key,[]);groups.get(key).push(object);
@@ -165,7 +165,7 @@ function batchOpaque(T, parent, candidates, rear = false) {
     for(const p of parts){vertices+=p.attributes.position.count;indices+=p.index.count;
       for(const [name,a] of Object.entries(p.attributes)){const s=specs.get(name),next={size:a.itemSize,normalized:a.normalized,ctor:a.array.constructor};
         if(s&&(s.size!==next.size||s.normalized!==next.normalized||s.ctor!==next.ctor))throw new Error('Incompatible attribute formats');if(!s)specs.set(name,next);}}
-    // Avoid requiring the optional WebGL1 32-bit-index extension on phones.
+    // Undgå at kræve den valgfrie WebGL1-udvidelse for 32-bit-indeks på telefoner.
     if(vertices>65535)throw new Error('Batch would need 32-bit indices');
     const geometry=new T.BufferGeometry();
     for(const [name,s] of specs){const values=new s.ctor(vertices*s.size);let offset=0;
@@ -270,8 +270,8 @@ function createRearStreet(T, root, asphalt) {
   const pavers = new T.InstancedMesh(pavingGeometry, pavingMaterial, pavingPlacements.length);
   pavingPlacements.forEach((p,i) => pavers.setMatrixAt(i,placement(p.x,p.z))); pavers.instanceMatrix.needsUpdate = true; pavers.frustumCulled = false; pavers.name = 'FUNCTIONAL_REAR_PAVEMENT'; group.add(pavers);
   pavers.userData.fullCount=pavingPlacements.length;pavers.userData.shoulderCount=4;
-  // A short paved forecourt starts behind the driver so the parked bikes are
-  // grounded without repainting the approved forward-facing junction.
+  // En kort belagt forplads starter bag føreren, så de parkerede cykler er
+  // forankret til jorden uden at male det godkendte kryds, der vender fremad, om.
   const nearForecourt = pavingGeometry.clone(), pp = nearForecourt.attributes.position;
   for (let i=0;i<pp.count;i+=1) pp.setZ(i, pp.getZ(i)<8 ? 13 : 20);
   pp.needsUpdate = true; nearForecourt.computeBoundingSphere();
@@ -285,15 +285,15 @@ function createRearStreet(T, root, asphalt) {
   for(let i=0;i<19;i+=1){const tile=new T.Object3D();tile.position.set(9.15,.204,13.7+i*3);tile.updateMatrix();joints.setMatrixAt(i,tile.matrix);}
   joints.instanceMatrix.needsUpdate=true;joints.frustumCulled=false;joints.name='FUNCTIONAL_REAR_PAVER_JOINTS';group.add(joints);
   joints.userData.fullCount=19;joints.userData.shoulderCount=5;
-  // In the side view, retain the same painted asphalt but lift its tone so the
-  // raised path is distinguishable from the adjacent motor-vehicle road.
+  // I sidevisningen beholder vi den samme malede asfalt, men lyser tonen op, så
+  // den hævede sti kan skelnes fra den tilstødende vej for motorkøretøjer.
   const cycleGeometry=new T.BufferGeometry(),cyclePoints=[4.2,.283,-4,5.8,.283,-4,5.8,.283,68,4.2,.283,68],cycleUv=[];
   for(let i=0;i<cyclePoints.length;i+=3)cycleUv.push(cyclePoints[i]*.76,1+cyclePoints[i+2]*.76);
   cycleGeometry.setAttribute('position',new T.Float32BufferAttribute(cyclePoints,3));cycleGeometry.setAttribute('uv',new T.Float32BufferAttribute(cycleUv,2));cycleGeometry.setIndex([0,1,2,0,2,3]);
   const cycleMaterial=asphalt.clone();cycleMaterial.name='FUNCTIONAL_RAISED_TRACK_ASPHALT';cycleMaterial.color.setHex(0x667374);
   const cycleTone=new T.Mesh(cycleGeometry,cycleMaterial);cycleTone.name='FUNCTIONAL_RAISED_TRACK_TONE';group.add(cycleTone);
 
-  // The same alpha-cut painted hedge as the approved study fronts a low core.
+  // Den samme malede hæk med alfa-udskæring som i den godkendte studie står foran en lav kerne.
   const hedgeZ = [12.5,22,33,40,50,59], hedgeX = [9.4,11.0,9.4,9.4,9.4,9.4], hedgeCore = new T.MeshBasicMaterial({color:0x253a2c});
   const hedges = new T.InstancedMesh(new T.BoxGeometry(.5,.75,3.1),hedgeCore,hedgeZ.length);
   const hedgeGeometry=new T.PlaneGeometry(3.25,1.0),huv=hedgeGeometry.attributes.uv;
@@ -346,8 +346,8 @@ function adaptGeometry(T, root) {
       const quad=(x0,x1,y0,y1,u0,u1,v0,v1)=>{const geometry=new T.BufferGeometry();
         geometry.setAttribute('position',new T.Float32BufferAttribute([x0,y0,a.p.z,x1,y0,a.p.z,x1,y1,a.p.z,x0,y1,a.p.z],3));
         geometry.setAttribute('uv',new T.Float32BufferAttribute([u0,v0,u1,v0,u1,v1,u0,v1],2));geometry.setIndex([0,1,2,0,2,3]);skyExtension.add(new T.Mesh(geometry,mats[0]));};
-      // Extend only the image's own boundary pixels. The original sky plane,
-      // and hence its exact forward composition, remains unchanged.
+      // Forlæng kun billedets egne kantpixels. Det oprindelige himmelplan
+      // og dermed dets præcise komposition forude, forbliver uændret.
       quad(-600,a.p.x,c.p.y,a.p.y,a.u,a.u,c.v,a.v);quad(b.p.x,600,d.p.y,b.p.y,b.u,b.u,d.v,b.v);
       quad(a.p.x,b.p.x,a.p.y,120,a.u,b.u,a.v,b.v);quad(-600,a.p.x,a.p.y,120,a.u,a.u,a.v,a.v);quad(b.p.x,600,b.p.y,120,b.u,b.u,b.v,b.v);
     }
@@ -355,10 +355,10 @@ function adaptGeometry(T, root) {
       const parent = o.parent, a = parent.worldToLocal(new T.Vector3(0, 0, 0)), b = parent.worldToLocal(new T.Vector3(0, 0, rider.to - rider.from));
       o.position.add(b.sub(a)); actorCounts[rider.id] += 1;
     }
-    // The six study people are individual planes whose vertices were exported in
-    // scene coordinates. Recenter each on its feet and undo its baked yaw before
+    // De seks studie-personer er enkeltplaner, hvis vertices blev eksporteret i
+    // scenekoordinater. Centrér hver enkelt på fødderne og fjern den indbagte yaw, før
     // enabling camera-facing rotation. Their independently baked ground shadows
-    // remain in the original, unmoving geometry.
+    // bliver i den oprindelige, ubevægelige geometri.
     if (mats.some(m => m?.name?.startsWith('approved CSE person '))) {
       const source=o.geometry, clone=source.clone(), pos=clone.attributes.position;
       clone.computeBoundingBox();const bounds=clone.boundingBox, pivot=new T.Vector3((bounds.min.x+bounds.max.x)/2,bounds.min.y,(bounds.min.z+bounds.max.z)/2);
@@ -370,8 +370,8 @@ function adaptGeometry(T, root) {
       if(best<1e-8)throw new Error('Approved person card has no horizontal width');
       let yaw=Math.atan2(-dz,dx);
       clone.translate(-pivot.x,-pivot.y,-pivot.z);clone.rotateY(-yaw);
-      // Match the helper's +Z front to the original triangle winding without
-      // changing UVs: a half-turn of geometry and pivot cancels in world space.
+      // Tilpas hjælperens +Z-forside til den oprindelige trekantvikling uden
+      // at ændre UV'erne: et halvt omdrej af geometri og drejepunkt ophæver hinanden i verdensrummet.
       const index=clone.index,attribute=clone.attributes.position;
       const a=new T.Vector3().fromBufferAttribute(attribute,index?index.getX(0):0);
       const b=new T.Vector3().fromBufferAttribute(attribute,index?index.getX(1):1);
@@ -411,8 +411,8 @@ function adaptGeometry(T, root) {
   if (removedTrackTriangles !== 12 || !asphalt || RELOCATED_RIDERS.some(r => actorCounts[r.id] !== 1 || shadowCounts[r.id] !== 12)) {
     throw new Error('Unexpected study layout: ' + JSON.stringify({ removedTrackTriangles, actorCounts, shadowCounts }));
   }
-  // Top of each small replacement surface follows the same world-projected
-  // asphalt texture as the study. The side faces give the raised path depth.
+  // Toppen af hver lille erstatningsflade følger den samme verdensprojicerede
+  // asfaltstruktur som studiet. Sidefladerne giver den hævede sti dybde.
   function trackSurface(zA, yA, zB, yB) {
     const points = [4.2,yA,zA, 5.8,yA,zA, 5.8,yB,zB, 4.2,yB,zB,
       4.2,.1,zA, 5.8,.1,zA, 5.8,.1,zB, 4.2,.1,zB];
@@ -470,8 +470,8 @@ export function createJunctionEnvironment(T, scene, { onChange = () => {} } = {}
       if (disposed || currentToken !== token) { disposeGraph(candidate); return; }
       const materialMetrics = convertMaterials(T, candidate), geometryMetrics = adaptGeometry(T, candidate);
       candidate.traverse(o => { if (o.isMesh && o.material?.name === 'illustrated texture sky') {
-        // glTF maps use flipY=false on meshes; a scene background needs the
-        // opposite orientation so the horizon remains below the blue sky.
+        // glTF-maps bruger flipY=false på meshes; en scenebaggrund skal bruge den
+        // modsatte orientering, så horisonten forbliver under den blå himmel.
         const source = o.material.map.image, canvas = document.createElement('canvas');
         canvas.width = source.naturalWidth || source.width; canvas.height = source.naturalHeight || source.height;
         const context=canvas.getContext('2d'), horizon=canvas.height*.72;

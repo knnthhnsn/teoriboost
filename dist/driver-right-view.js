@@ -1,5 +1,5 @@
-// A driver's right-side observation view. This module deliberately installs
-// no input listeners or animation loop: the lesson owns interaction and render.
+// Førerens udsyn mod højre. Dette modul installerer bevidst
+// ingen inputlyttere eller animationsløkke: lektionen står for interaktion og tegning.
 const MODES = new Set(['window', 'mirror', 'shoulder']);
 
 export function createDriverRightView({ T, scene, camera, renderer, getPose, getCyclist,
@@ -15,8 +15,8 @@ export function createDriverRightView({ T, scene, camera, renderer, getPose, get
   const overlay = new T.Group(); overlay.name = 'DRIVER_RIGHT_WINDOW_FRAME'; overlay.visible = false; camera.add(overlay);
   const mirror = new T.Group(); mirror.name = 'DRIVER_RIGHT_WING_MIRROR'; overlay.add(mirror);
   const color = value => new T.Color(value).convertSRGBToLinear();
-  // Rally-hatch placeholder: oxide-red exterior, cream interior and dark seals.
-  // A future vehicle can supply matching colours without changing geometry.
+  // Rally-hatchback-placeholder: oxidrød udvendig, cremefarvet interiør og mørke tætninger.
+  // En fremtidig bil kan levere matchende farver uden at ændre geometrien.
   const flat = value => new T.MeshBasicMaterial({color:color(value),transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
   const shellMat=flat(palette.body??0x8f493f),highlightMat=flat(palette.bodyHighlight??0xbb7462),edgeMat=flat(palette.edge??0x172124),
     trimMat=flat(palette.trim??0xc0b299),trimShadowMat=flat(palette.trimShadow??0x8d8271),headrestMat=flat(palette.headrest??0x827b6c);

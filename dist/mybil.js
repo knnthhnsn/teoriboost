@@ -1,18 +1,18 @@
 /**
- * "Min bil": personal vehicle customisation paid with Boosters.
- * Boosters are earned only by learning and are derived from the progress the app already stores
- * (journey events and exam history), so they cannot be farmed or bought. Only spending is stored here.
- * A vehicle is a base image plus transparent part layers on one shared canvas (generated with Codex, see
- * docs/redesign/garage-v5). Paint, stripes and window tint are white masks the app colours freely.
+ * "Min bil": personlig bil-tilpasning betalt med Boostere.
+ * Boostere tjenes kun ved at lære og udledes af de fremskridt appen allerede gemmer
+ * (journalhændelser og prøvehistorik), så de ikke kan farmes eller købes. Kun forbruget gemmes her.
+ * En bil er et basisbillede plus gennemsigtige delelag på ét fælles lærred (genereret med Codex, se
+ * docs/redesign/garage-v5). Maling, striber og ruderyk er hvide masker, som appen farver frit.
  */
 import { ico } from './ui-icons.js';
 import { SLOTS, PARTS, BASES } from './mybil-catalog.js';
 
 export { SLOTS, PARTS, BASES };
 export const BOOSTER_RATES = Object.freeze({ lesson: 1000, dailyGoal: 1500, examPass: 5000 });
-// Extras that are not image parts: unlocked once per vehicle, then free to change.
+// Ekstraer, der ikke er billeddele: låses op én gang pr. bil, derefter frit at skifte.
 export const EXTRAS = Object.freeze({ neon: { name: 'Neon under bilen', price: 4000 }, lower: { name: 'Sænkning', price: 5000 } });
-/** "Bland min bil": rolls a new look from what you already own. Bought once, for every vehicle. */
+/** "Bland min bil": slår et nyt udseende op ud fra det du allerede ejer. Købes én gang, og gælder for alle biler. */
 export const SHUFFLE = Object.freeze({ key: 'garage:shuffle', name: 'Bland min bil', price: 3000 });
 export const COLOR_PRESETS = Object.freeze(['#FF3CC8', '#14E0F0', '#D5FF62', '#FF4B4B', '#FF9600', '#FFD23F', '#58CC02', '#1CB0F6', '#8A5CF6', '#1F2328', '#FFFFFF', '#9AA3AD']);
 const DEFAULT_COLORS = { paint: '#FF3CC8', stripe: '#FFFFFF', windows: '#1F2328', neon: '#B66DFF' };
@@ -26,7 +26,7 @@ export const partSrc = (baseId, partId) => `${ROOT}${baseId}/${partId}.webp`;
 export const baseSrc = baseId => `${ROOT}${baseId}/base.webp`;
 export const partsFor = baseId => (baseById(baseId)?.parts || []).map(partById).filter(Boolean);
 
-/** Boosters earned from stored progress. */
+/** Boostere optjent ud fra det gemte fremskridt. */
 export function boostersEarned({ journey, history } = {}) {
   const events = Array.isArray(journey?.events) ? journey.events : [];
   const goal = Math.max(1, Number(journey?.dailyGoal) || 1);
@@ -39,7 +39,7 @@ export function boostersEarned({ journey, history } = {}) {
     counted.add(key);perDay[e.day]=(perDay[e.day]||0)+1;
   }
   const goalDays = Object.values(perDay).filter(count => count >= goal).length;
-  // Exam entries count unanswered situations as errors; within the app's limit means at most 5.
+  // Eksamensforsøg tæller ubesvarede situationer som fejl; inden for appens grænse betyder det højst 5.
   const passes = new Set((Array.isArray(history) ? history : []).filter(h => Number.isFinite(h?.errors) && h.errors <= 5).map(h => h.id)).size;
   return lessons * BOOSTER_RATES.lesson + goalDays * BOOSTER_RATES.dailyGoal + passes * BOOSTER_RATES.examPass;
 }
@@ -54,7 +54,7 @@ export function loadGarage(storage = globalThis.localStorage) {
     const g = emptyGarage();
     g.spent = Math.max(0, Number(raw.spent) || 0);
     g.earnedSeen = Math.max(0, Number(raw.earnedSeen) || 0);
-    // the team race's boost (team.js): extra Boosters on top of what learning earns, and how far it has been counted
+    // holdløbets boost (team.js): ekstra Boostere oven i det læring giver, og hvor langt det er talt med
     if (Number.isFinite(raw.boostBase)) g.boostBase = Math.max(0, raw.boostBase);
     g.bonus = Math.max(0, Math.round(Number(raw.bonus) || 0));
     if (raw.lastBonus > 0) g.lastBonus = Math.round(raw.lastBonus);
@@ -70,15 +70,15 @@ export function saveGarage(garage, storage = globalThis.localStorage) {
   try { storage?.setItem(STORE_KEY, JSON.stringify(garage)); } catch { /* storage full or blocked: keep in memory */ }
 }
 
-// The app keeps only the last 30 exams, so earnings are remembered as a high-water mark: never lost.
+// Appen gemmer kun de sidste 30 prøver, så optjeningen huskes som et højvandsmærke: den går aldrig tabt.
 export const totalEarned = (progress, garage) => Math.max(boostersEarned(progress), garage?.earnedSeen || 0);
-// REFERRAL HOOK: runtime-only credits from the authenticated referral service. loadGarage ignores persisted copies.
+// REFERRAL-HOOK: kun runtime-kreditter fra den godkendte henvisningstjeneste. loadGarage ignorerer gemte kopier.
 export const balance = (progress, garage) => Math.max(0, totalEarned(progress, garage) + (garage?.bonus || 0) + (garage?.referralBonus || 0) - (garage?.spent || 0));
 export const withEarnings = (garage, progress) => ({ ...garage, earnedSeen: totalEarned(progress, garage) });
 const owns = (garage, key) => garage.owned.includes(`${garage.active}:${key}`);
 const styleOf = garage => ({ ...DEFAULT_COLORS, plate: '', neonOn: false, lowered: false, ...(garage.style?.[garage.active] || {}) });
 
-/** Pure state transitions; each returns { garage, ok, message }. */
+/** Rene tilstandsovergange; hver returnerer { garage, ok, message }. */
 export function buyBase(garage, progress, baseId) {
   const base = baseById(baseId);
   if (!base) return { garage, ok: false, message: 'Vi kunne ikke finde køretøjet lige nu. Prøv igen.' };
@@ -100,7 +100,7 @@ export function buyOrEquipPart(garage, progress, partId) {
   equipped[slotKey][part.slot] = partId;
   return { garage: { ...garage, spent: garage.spent + part.price, owned: [...garage.owned, `${slotKey}:${partId}`], equipped }, ok: true, message: `${part.name} er købt og monteret! Det har du fortjent.` };
 }
-/** Take one part off. It stays owned, so putting it back on is free. */
+/** Tag én del af. Den forbliver ejet, så den er gratis at sætte tilbage. */
 export function unequipSlot(garage, slot) {
   const eq = { ...(garage.equipped?.[garage.active] || {}) };
   const id = eq[slot];
@@ -108,7 +108,7 @@ export function unequipSlot(garage, slot) {
   delete eq[slot];
   return { garage: { ...garage, equipped: { ...garage.equipped, [garage.active]: eq } }, ok: true, message: `${partById(id)?.name || 'Delen'} er taget af. Den ligger klar i garagen.` };
 }
-/** Back to stock: every part off, neon off, raised again. Parts and colours are kept. */
+/** Tilbage til lager: alle dele af, neon af, sænket igen. Dele og farver beholdes. */
 export function unequipAll(garage) {
   const style = { ...(garage.style?.[garage.active] || {}), neonOn: false, lowered: false };
   return { garage: { ...garage, equipped: { ...garage.equipped, [garage.active]: {} }, style: { ...garage.style, [garage.active]: style } }, ok: true, message: 'Al tuning er taget af. Dine dele og farver ligger klar i garagen.' };
@@ -129,7 +129,7 @@ export function buyOrToggleExtra(garage, progress, extraId) {
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
-/** Free colour choice for paint, stripes, windows and neon. Changing colour is free once unlocked. */
+/** Frit farvevalg til maling, striber, ruder og neon. Farveskift er gratis, når det er låst op. */
 export function setColor(garage, kind, color) {
   if (!['paint', 'stripe', 'windows', 'neon'].includes(kind) || !HEX.test(color)) return { garage, ok: false, message: 'Den farve kan ikke bruges. Vælg en anden.' };
   const style = { ...styleOf(garage), [kind]: color.toUpperCase() };
@@ -137,8 +137,8 @@ export function setColor(garage, kind, color) {
 }
 
 const BLOCKED = ['FUCK', 'KUSSE', 'PIK', 'LUDER', 'NAZI', 'NEGER', 'HORE', 'SEX', 'PORNO', 'SS'];
-/** Try-on: what the vehicle would look like with a part or an extra you do not own yet. Nothing is bought or saved;
- *  returns the garage to draw, or the garage itself when there is nothing to try. */
+/** Prøvevisning: hvordan bilen ser ud med en del eller ekstra, du endnu ikke ejer. Intet købes eller gemmes;
+ *  returnerer det garage der skal tegnes, eller garagen selv når der ikke er noget at prøve. */
 export function withTryOn(garage, tryOn) {
   if (!tryOn || tryOn.base !== garage.active) return garage;
   if (tryOn.extra) {
@@ -155,8 +155,8 @@ export function buyShuffle(garage, progress) {
   if (balance(progress, garage) < SHUFFLE.price) return { garage, ok: false, message: 'Du mangler Boosters til det. Tag en lektion, så tjener du flere.' };
   return { garage: { ...garage, spent: garage.spent + SHUFFLE.price, owned: [...garage.owned, SHUFFLE.key] }, ok: true, message: 'Bland min bil er låst op. Tryk igen for at slå terningerne.' };
 }
-/** A random new look from the parts, colours and extras you own for the active vehicle (free once unlocked). Each slot
- *  you own something for gets one of your parts, or now and then stock; colours come from the presets. */
+/** Et tilfældigt nyt udseende ud fra de dele, farver og ekstraer du ejer til den aktive bil (gratis når det er låst op). Hver plads
+ *  du ejer noget til, får en af dine dele, eller nu og da lagerdele; farverne kommer fra forvalgene. */
 export function shuffleLook(garage, random = Math.random) {
   if (!ownsShuffle(garage)) return { garage, ok: false, message: 'Lås Bland min bil op først.' };
   const base = garage.active, mine = partsFor(base).filter(p => owns(garage, p.id));
@@ -178,7 +178,7 @@ export function shuffleLook(garage, random = Math.random) {
   return { garage: { ...garage, equipped: { ...garage.equipped, [base]: look.equipped }, style: { ...garage.style, [base]: look.style } }, ok: true, message: 'Nyt udseende. Tryk igen for et andet.' };
 }
 
-/** Licence plate text: letters, digits and space, max 7, a small list of words not allowed. */
+/** Nummerpladetekst: bogstaver, tal og mellemrum, højst 7, og en lille liste med ord der ikke er tilladt. */
 export function cleanPlate(text) {
   const t = String(text || '').toUpperCase().replace(/[^A-ZÆØÅ0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 7);
   return BLOCKED.some(w => t.replace(/ /g, '').includes(w)) ? '' : t;
@@ -193,7 +193,7 @@ export function setPlate(garage, text) {
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => new Intl.NumberFormat('da-DK').format(n);
 
-/** The Booster icon: a lime coin with a bolt. Only the icon and the count are ever shown. */
+/** Booster-ikonet: en limegrøn mønt med et lyn. Kun ikonet og antallet vises. */
 export function boosterIcon(size = 20) {
   return `<svg class="booster-icon" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#FFD60A" stroke="#1F2328" stroke-width="2"/><path d="M13.5 4.5 7.5 13h4l-1 6.5 6-8.5h-4z" fill="#1F2328"/></svg>`;
 }
@@ -201,7 +201,7 @@ export function boosterCount(amount, rive = '') {
   return `${rive ? `<span class="bolt-rive" data-rive="${rive}">${boosterIcon()}</span>` : boosterIcon()}<b>${fmt(amount)}</b><span class="sr-only"> Boosters</span>`;
 }
 
-/** Layers of the active vehicle, in stacking order. Masks are tinted: a coloured shape plus the grey shading multiplied on top. */
+/** Lagene på den aktive bil, i stablerækkefølge. Masker farves: en farvet form plus den grå skygge multipliceret ovenpå. */
 export function vehicleLayers(garage, baseId = garage.active) {
   const base = baseById(baseId);
   const style = { ...styleOf(garage), ...(garage.style?.[baseId] || {}) };
@@ -238,7 +238,7 @@ export function renderMyCar({ garage, progress, slot = '', message = '', tryOn =
   const style = styleOf(garage);
   const available = partsFor(garage.active);
   const usedSlots = SLOTS.filter(s => available.some(p => p.slot === s.id));
-  // open on the vehicle's first step (the scooter starts with its restoration), or keep the chosen tab if this vehicle has it
+  // åbn på køretøjets første trin (scooteren starter med sin restaurering), eller behold den valgte fane, hvis bilen har den
   if (slot !== 'extra' && !usedSlots.some(s => s.id === slot)) slot = usedSlots[0]?.id || 'extra';
   const tabs = [...usedSlots.map(s => [s.id, s.name]), ['extra', 'Ekstra']]
     .map(([id, name]) => `<button type="button" role="tab" class="mybil-tab ${id === slot ? 'is-active' : ''}" data-mybil-slot="${id}" aria-selected="${id === slot}">${escape(name)}</button>`).join('');
@@ -284,8 +284,8 @@ export function renderMyCar({ garage, progress, slot = '', message = '', tryOn =
   </section>`;
 }
 
-/** Home loop: your own tuned vehicle out on a sunny road, scenery scrolling past in parallax. */
-/** Where each vehicle's lamps sit, as fractions of its square layer canvas (measured on base.webp). */
+/** Forsidens loop: din egen tunede bil ude på en solrig vej, med kulissen der kører forbi i parallakse. */
+/** Hvor hver bils lygter sidder, som brøkdele af dens kvadratiske delelærred (målt på base.webp). */
 const LAMPS = {
   scooter: { head: [[0.717, 0.319]], tail: [0.121, 0.473] },
   smallcar: { head: [[0.695, 0.604], [0.893, 0.586]], tail: [0.107, 0.54] },
@@ -299,7 +299,7 @@ function roadLamps(garage, base) {
   return `<span class="road-lamps">${L.head.map(h => at(h, 'rl-beam')).join('')}${L.head.map(h => at(h, 'rl-head')).join('')}${at(L.tail, 'rl-tail')}</span>`;
 }
 
-/** Home loop: your own vehicle on a sunny road. Scrolling down turns day into night (see motion.js). */
+/** Forsidens loop: din egen bil på en solrig vej. Scroll ned gør dag til nat (se motion.js). */
 export function renderRoadLoop(garage, progress, {asStatic = false, tryOn = null} = {}) {
   const base = baseById(garage.active);
   if (!base) return '';
@@ -313,7 +313,7 @@ export function renderRoadLoop(garage, progress, {asStatic = false, tryOn = null
     + (asStatic ? `<div class="road-label road-label--hero"><small>DIN BIL</small><h1 id="mybil-title">${escape(base.name)}</h1></div></div>` : `<span class="road-label"><small>DIN BIL</small><strong>${escape(base.name)}</strong><span class="booster-chip-mini">${boosterCount(balance(progress, garage))}</span></span></a>`);
 }
 
-/** Under the stage while you try something on: what it is, and buy it or put it back. */
+/** Under scenen mens du prøver noget: hvad det er, og køb det eller sæt det tilbage. */
 function tryBar(garage, coins, tryOn) {
   if (!tryOn || tryOn.base !== garage.active) return '';
   const item = tryOn.extra ? EXTRAS[tryOn.extra] : partById(tryOn.part);
@@ -321,7 +321,7 @@ function tryBar(garage, coins, tryOn) {
   const short = coins < item.price, attr = tryOn.extra ? `data-mybil-buy-extra="${tryOn.extra}"` : `data-mybil-buy="${item.id}"`;
   return `<div class="mybil-try" role="group" aria-label="Prøv før du køber"><span class="mybil-try-text"><small>Prøver</small><strong>${escape(item.name)}</strong></span><button type="button" class="mybil-try-buy" ${attr} ${short ? 'disabled' : ''}>${short ? `Mangler ${boosterIcon(16)} ${fmt(item.price - coins)}` : `Køb ${boosterIcon(16)} ${fmt(item.price)}`}</button><button type="button" class="mybil-try-off" data-mybil-try-off aria-label="Fjern det, du prøver">${ico('x')}</button></div>`;
 }
-/** "Bland min bil": dice in an ink coin. Locked it shows its price; once bought it rolls a new look. */
+/** "Bland min bil": terninger i en blækmønt. Låst viser den prisen; når den er købt, slår den et nyt udseende op. */
 function shuffleButton(garage, coins) {
   const dice = '<span class="mybil-dream-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle class="s" cx="9" cy="9" r="1.6"/><circle class="s" cx="15" cy="15" r="1.6"/><circle class="s" cx="15" cy="9" r="1.6"/><circle class="s" cx="9" cy="15" r="1.6"/><circle class="s" cx="12" cy="12" r="1.6"/></svg></span>';
   if (ownsShuffle(garage)) return `<button type="button" class="mybil-dream" data-mybil-shuffle>${dice}${escape(SHUFFLE.name)}</button>`;

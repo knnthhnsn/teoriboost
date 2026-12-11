@@ -1,4 +1,4 @@
-// Danish micro-lessons. Chapter 8 source-reviewed 2026-11-01; other chapters retain their prior review.
+// Korte lektioner på dansk. Kapitel 8 er tjekket mod kilderne 1. nov. 2026. De andre kapitler har deres tidligere gennemgang.
 export const LESSONS = {
   "cockpit": {
     "sectionId": "cockpit",

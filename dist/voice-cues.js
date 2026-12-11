@@ -1,4 +1,4 @@
-/** Mark the visible row for a prerecorded clip without moving focus or scrolling. */
+/** Markér den synlige række for et forudindspillet klip, uden at flytte fokus eller scrolle. */
 export function createVoiceCue(rows) {
   let active = [];
   return index => {

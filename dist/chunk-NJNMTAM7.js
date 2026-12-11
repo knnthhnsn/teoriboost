@@ -1,0 +1,1 @@
+var r=0xcbf29ce484222325n,o=0x100000001b3n,c=0xffffffffffffffffn;function i(t){return typeof t!="string"?"":t.normalize("NFC").trim().replace(/\s+/gu," ")}function x(t){let e=i(t),f=r;for(let n=0;n<e.length;n+=1)f^=BigInt(e.charCodeAt(n)),f=f*o&c;return`v1-${f.toString(16).padStart(16,"0")}`}export{i as a,x as b};

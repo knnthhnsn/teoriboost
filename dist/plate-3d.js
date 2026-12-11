@@ -1,4 +1,4 @@
-// The Nordic GT's number plates read TEORIBOOST. The model has a blank rear plate only, so both plates are drawn as planes on its bumpers (model coordinates).
+// De nordiske GT'ens nummerplader læser TEORIBOOST. Modellen har kun en tom bagplade, så begge plader er tegnet som planer på dens kofangere (modelkoordinater).
 export function plateTexture(T) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 112;
   const g = c.getContext('2d'); g.fillStyle = '#FEFFED'; g.fillRect(0, 0, 512, 112);

@@ -1,10 +1,10 @@
-// Sneglen's tour. It really opens each main tab (same as tapping it), waits for the screen to render, dims the rest and rings the one
-// thing to look at, while Sneglen slides over with a short line. Closing returns the learner to where they started (Færdig goes to Lær).
-// Hooks elsewhere: app.js starts it from data-action="tour" (Profil / settings) and calls maybeStartTour() once after load.
+// Sneglens rundvisning. Den åbner hver hovedfane rigtigt (ligesom når man trykker på den), venter på, at skærmen er tegnet, formørker resten og ringer om den ene
+// ting at kigge på, mens Sneglen glider ind med en kort replik. Når man lukker, kommer eleven tilbage til, hvor de startede (Færdig fører til Lær).
+// Kroge andre steder: app.js starter den fra data-action="tour" (Profil / indstillinger) og kalder maybeStartTour() én gang efter indlæsning.
 import { renderCast } from './cast.js';
 
 const KEY = 'teoriboost.tour.v1';
-// route = the tab to open, ready = a selector that only exists once that screen has rendered, target = what to ring (first one that is visible wins).
+// route = fanen, der åbnes, ready = en selektor, der først findes, når skærmen er tegnet, target = det, der skal ringes om (den første synlige vinder).
 const STEPS = [
   { id: 'laer', tab: 'home', route: '#home', ready: '.learn .pn-btn', target: ['.learn .pn-btn', '.learn .unit-banner'],
     title: 'Lær', text: 'Hej, jeg er Sneglen. Tag én lektion ad gangen. Start med det gule felt med 1.' },
@@ -21,7 +21,7 @@ const STEPS = [
 ];
 
 const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return true; } };
-const markSeen = () => { try { localStorage.setItem(KEY, '1'); } catch { /* the tour just shows again next time */ } };
+const markSeen = () => { try { localStorage.setItem(KEY, '1'); } catch { /* rundvisningen vises bare igen næste gang */ } };
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('no-motion');
 const visible = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -57,15 +57,15 @@ export function startTour() {
   const spot = $('.tour__spot'), card = $('.tour__card'), next = $('.tour__next'), back = $('.tour__back'), dots = $('.tour__dots'),
     snail = $('.tour__snail'), live = $('.tour__sr'), title = $('.tour__title'), text = $('.tour__text');
 
-  // ---- finding and framing the thing to ring ----
-  // A tab behind login or payment is never opened: Sneglen points at its tab and the learner stays where they are.
+  // find og indrammer det, der skal ringes om
+  // En fane bag login eller betaling bliver aldrig åbnet: Sneglen peger på sin fane, og eleven bliver, hvor de er.
   const gated = s => {
     if (!s.gate) return false;
     let g = null; try { g = window.__tourGate?.(s.gate); } catch { /* no gate info: treat as open */ }
     if (!g) return false;
     if (g.login) return true;
     const c = g.config;
-    if (!c) return true; // billing config not loaded: the app would show the paywall
+    if (!c) return true; // billing-konfigurationen er ikke indlæst: appen ville vise betalingsmuren
     if (c.enabled === true && !g.premium) {
       let used = 0; try { const ids = JSON.parse(localStorage.getItem('teoriboost.freeExams.v1.' + (g.uid || 'device')) || '[]'); used = Array.isArray(ids) ? ids.length : 0; } catch { /* count as unused */ }
       return !(used < (Number(c.free?.fullExams) || 0));
@@ -77,7 +77,7 @@ export function startTour() {
   const topBar = () => { const h = document.querySelector('header, .topbar, .app-header'); const r = h && visible(h) ? h.getBoundingClientRect() : null; return r && r.top <= 0 && r.height < 140 ? r.bottom : 0; };
   const bottomBar = () => { const n = document.getElementById('mobile-nav'); const r = n && visible(n) ? n.getBoundingClientRect() : null; return r && r.top > innerHeight / 2 ? r.top : innerHeight; };
 
-  // Place the spotlight and the card. The card goes on the side of the target with more room and never covers it.
+  // Placer spotlyset og kortet. Kortet går på den side af målet, der har mest plads, og dækker det aldrig.
   const place = () => {
     if (closed) return;
     const s = steps[i], el = s && findTarget(s);
@@ -95,13 +95,13 @@ export function startTour() {
     const lo = Math.max(edge, topBar() + 6), hi = Math.min(vh - edge, bottomBar() - 6);
     let x = r.left - pad, y = r.top - pad, w = r.width + pad * 2, h = r.height + pad * 2;
     x = Math.max(6, x); w = Math.min(w, vw - 12 - x + 6);
-    // room above / below the ring
+    // rum over / under ringen
     const roomAbove = y - lo - gap, roomBelow = hi - (y + h) - gap;
     let side;
     if (roomBelow >= ch) side = 'below';
     else if (roomAbove >= ch) side = 'above';
     else {
-      // Neither side fits (tall target): ring only the top part of it and put the card underneath.
+      // Ingen af siderne passer (højt mål): ring kun om den øverste del af det, og læg kortet nedenunder.
       side = roomBelow >= roomAbove ? 'below' : 'above';
       if (side === 'below') h = Math.max(64, hi - ch - gap * 2 - y); else { const bottom = y + h; y = Math.min(bottom - 64, lo + ch + gap * 2); h = bottom - y; }
     }
@@ -116,22 +116,22 @@ export function startTour() {
     const tail = Math.max(88, Math.min(cw - 28, x + w / 2 - cx));
     card.style.setProperty('--tail', `${Math.round(tail)}px`);
   };
-  // Layout can still move for a moment after a screen renders (reveal animations, fonts). Keep the ring glued to the target.
+  // Layoutet kan stadig flytte sig et øjeblik, efter en skærm er tegnet (afsløringsanimationer, skrifttyper). Hold ringen fast på målet.
   const track = () => {
     const id = ++trackId, until = performance.now() + 1400;
     const loop = () => { if (closed || id !== trackId) return; place(); if (performance.now() < until) requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   };
 
-  // ---- opening the tab for a step ----
+  // åbn fanen for et trin
   const blocked = () => !!document.querySelector('[data-login-gate]') || [...document.querySelectorAll('dialog[open]')].some(d => d.id !== 'modal');
   const openTab = s => {
     if (location.hash === s.route) return;
     const a = document.querySelector(`#mobile-nav a[data-tab="${s.tab}"], #desktop-nav a[data-tab="${s.tab}"]`);
-    if (a) a.click(); // same as the learner tapping the tab
+    if (a) a.click(); // det samme som når eleven trykker på fanen
     if (location.hash !== s.route) location.hash = s.route;
   };
-  // Resolves true when the screen is ready and settled, false when it never shows up (or the app blocked it with a login or paywall).
+  // Giver true, når skærmen er klar og faldet til ro, og false, hvis den aldrig dukker op (eller appen blokerede den med et login eller en betalingsmur).
   const arrive = async (s, my) => {
     s.peek = gated(s);
     if (!s.peek) openTab(s);
@@ -139,7 +139,7 @@ export function startTour() {
     while (performance.now() - t0 < 7000) {
       if (my !== token || closed) return null;
       if (blocked()) {
-        // The login screen remembers where to send the learner after sign-in. That memory came from us, so drop it again.
+        // Login-skærmen husker, hvor eleven skal sendes hen efter login. Den hukommelse kommer fra os, så den slettes igen.
         if (document.querySelector('[data-login-gate]')) { try { localStorage.removeItem('teoriboost.loginReturn.v1'); } catch { /* nothing stored */ } }
         document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'modal') d.close(); });
         return false;
@@ -150,7 +150,7 @@ export function startTour() {
     return false;
   };
 
-  // ---- drawing a step ----
+  // drawing a step
   const draw = (animateCard = true) => {
     const s = steps[i], last = i === steps.length - 1;
     title.textContent = s.title; text.textContent = s.text;
@@ -166,18 +166,18 @@ export function startTour() {
     while (i >= 0 && i < steps.length) {
       const s = steps[i];
       const ok = await arrive(s, my);
-      if (ok === null) return; // a newer step took over, or the tour closed
+      if (ok === null) return; // et nyere trin har overtaget, eller rundvisningen er lukket
       if (ok) {
         const el = findTarget(s);
         if (el) { const r = el.getBoundingClientRect(), lo = topBar() + 8, hi = bottomBar() - 8; if (r.top < lo || r.bottom > hi) { el.scrollIntoView({ block: 'center', behavior: 'instant' }); await frame(); } }
         draw(); await frame();
-        if (!root.dataset.placed) { root.classList.add('is-still'); place(); root.dataset.placed = '1'; await frame(); root.classList.remove('is-still'); } // first step: appear in place, do not slide in from the corner
+        if (!root.dataset.placed) { root.classList.add('is-still'); place(); root.dataset.placed = '1'; await frame(); root.classList.remove('is-still'); } // første trin: vis dig på stedet, glid ikke ind fra hjørnet
         place(); track();
         root.classList.remove('is-loading'); next.disabled = back.disabled = false;
         if (!root.contains(document.activeElement) || document.activeElement.disabled) next.focus({ preventScroll: true });
         return;
       }
-      // This target is not available here (not rendered, or the app asked for a login or payment). Skip it quietly.
+      // Dette mål er ikke tilgængeligt her (ikke tegnet, eller appen har bedt om login eller betaling). Spring det stille over.
       console.info(`[tour] skipped "${s.id}"`);
       steps.splice(i, 1);
       if (dir < 0 && i > 0) i--;
@@ -186,7 +186,7 @@ export function startTour() {
     if (!steps.length) close(false);
   };
 
-  // ---- leaving ----
+  // leaving
   const close = finished => {
     if (closed) return;
     closed = true; token++; markSeen(); active = null;
@@ -221,7 +221,7 @@ export function startTour() {
   next.addEventListener('click', () => go(1));
   back.addEventListener('click', () => go(-1));
   $('.tour__close').addEventListener('click', () => close(false));
-  // Swipe left = next, right = back (phones). A mostly vertical drag is left alone.
+  // Swipe til venstre = næste, til højre = tilbage (telefoner). Et næsten lodret træk ignoreres.
   let sx = 0, sy = 0, st = 0;
   root.addEventListener('touchstart', e => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
   root.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Date.now() - st < 700 && Math.abs(dx) > 48 && Math.abs(dy) < Math.abs(dx) * 0.6) go(dx < 0 ? 1 : -1); }, { passive: true });
@@ -230,7 +230,7 @@ export function startTour() {
   requestAnimationFrame(() => { root.classList.add('is-on'); show(1); });
 }
 
-// Show once, after the start screens are out of the way and nothing else is open.
+// Vis én gang, når startskærmene er væk, og intet andet er åbent.
 export function maybeStartTour() {
   if (seen()) return;
   let tries = 0;

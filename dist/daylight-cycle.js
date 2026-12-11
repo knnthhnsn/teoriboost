@@ -1,8 +1,8 @@
 /**
- * Approximate solar illumination for the illustrative Danish scenes.
- * Coordinates are Copenhagen; no location permission or network is used.
- * NOAA fractional-year solar equations: https://gml.noaa.gov/grad/solcalc/solareqns.PDF
- * Geometric altitude is an approximation, not a navigation or weather service.
+ * Tilnærmet solbelysning til de illustrative danske scener.
+ * Koordinaterne er København; der bruges ingen lokationstilladelse eller netværk.
+ * NOAA-solligningerne med brøkdel af året: https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+ * Den geometriske højde er en tilnærmelse, ikke en navigations- eller vejrtjeneste.
  */
 const RAD = Math.PI / 180;
 const LATITUDE = 55.6761 * RAD;

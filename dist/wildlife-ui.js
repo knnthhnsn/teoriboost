@@ -1,5 +1,5 @@
 import {loadRiveRuntime,loadRiveFile} from './rive-fx.js';
-/** Decorative reaction: never intercept input; wait until visible before its brief display. */
+/** Dekorativ reaktion: opfang aldrig input; vent, til den er synlig, før den vises kort. */
 export function mountWildlife(host,{animal='deer',state='shock',reducedMotion=false}={}){
  if(!host)return {dispose(){},react(){}};
  animal=animal==='hare'?'hare':'deer';let mood=state==='smug'?'smug':'shock',disposed=false,visible=false,instance=null,loading=false,ready=false,expired=false,token=0,timer=0,watchdog=0;

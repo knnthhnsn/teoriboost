@@ -1,6 +1,6 @@
-// Shared, editable Figma road material. The original aerial-asphalt photograph is
-// deliberately used on the roadway by request, although its layer is hidden in
-// Figma frame 218:491. A dark base stays visible if the image fails to load.
+// Delt, redigerbar Figma-vejmateriale. Det originale luftfoto af asfalt er
+// bevidst brugt på kørebanen efter ønske, selvom dets lag er skjult i
+// Figma-ramme 218:491. En mørk bund forbliver synlig, hvis billedet ikke kan indlæses.
 const ROAD_NS = 'http://www.w3.org/2000/svg';
 let roadMaterialId = 0;
 function figmaRoad(svg, asphalt, line) {
@@ -29,7 +29,7 @@ function figmaRoad(svg, asphalt, line) {
   return {draw};
 }
 
-/** The road follows rendered node centres, including wrapped titles and the buddy. */
+/** Vejen følger de gengivne nodecentre, inklusive ombrudte titler og buddyen. */
 export function mountJourneyRoad(host) {
   const road = host?.querySelector('.journey-road');
   if (!road) return { dispose() {} };
@@ -64,8 +64,8 @@ export function mountJourneyRoad(host) {
   return { dispose() { disposed = true; observer?.disconnect(); window.removeEventListener('resize', draw); svg.remove(); } };
 }
 
-/** The Lær path as a poster road: a thick asphalt road with a dashed centre line that winds through the lesson
- *  buttons on a yellow panel, coming in at the top and leaving at the bottom. */
+/** Lær-stien som en plakatvej: en tyk asfaltvej med en stiplet midterlinje, der snor sig gennem lektionsknapperne
+ *  på et gult panel og kommer ind foroven og forlader forneden. */
 export function mountLearnRoad(host, {material: useMaterial = true} = {}) {
   const wrap = host?.querySelector('.learn-path-wrap');
   if (!wrap) return { dispose() {} };
@@ -88,7 +88,7 @@ export function mountLearnRoad(host, {material: useMaterial = true} = {}) {
     });
     svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
     if (!points.length) return;
-    // in from above the panel and out below it, swinging the other way than the nearest bend
+    // ind fra oven over panelet og ud under det, og svinger den modsatte vej af den nærmeste sving
     const [fx, fy] = points[0], [lx, ly] = points.at(-1), swing = bounds.width * .22;
     const all = [[fx + (points[1] && points[1][0] > fx ? -swing : swing), -40], ...points, [lx + (points.at(-2) && points.at(-2)[0] > lx ? -swing : swing), bounds.height + 40]];
     let curve = `M ${all[0].join(' ')}`;
@@ -99,18 +99,18 @@ export function mountLearnRoad(host, {material: useMaterial = true} = {}) {
     }
     if (material) material.draw(curve,wrap,nodes,true);
     else { asphalt.setAttribute('d', curve); line.setAttribute('d', curve); }
-    // the poster's giant word stays on one line: shrink it until it fits the panel's height
+    // plakatens store ord skal blive på én linje: skrump det, til det passer i panelets højde
     const word = wrap.querySelector('.learn-poster-word');
     if (word && getComputedStyle(word).display !== 'none' && getComputedStyle(word).writingMode.startsWith('vertical')) {
       const cap = parseFloat(getComputedStyle(word).getPropertyValue('--learn-poster-type-size')) || 84;
-      // Longer real unit titles need to fit the same approved mobile strip.
+      // Længere rigtige enhedstitler skal passe ind i den samme godkendte mobilstrimmel.
       const minimum = cap < 40 ? 14 : 32;
       let size = cap; word.style.fontSize = size + 'px';
       while (word.scrollHeight > word.clientHeight + 1 && size > minimum) word.style.fontSize = (size = Math.max(minimum,size - 4)) + 'px';
     } else if(word) word.style.fontSize='';
   }
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(draw) : null;
-  // the stops slide in and the fonts may still be loading: draw again when they settle
+  // stoppene glider ind, og skrifterne er måske stadig ved at indlæse sig: tegn igen, når de har lagt sig
   wrap.addEventListener('animationend', draw); document.fonts?.ready.then(draw);
   observer?.observe(wrap); window.addEventListener('resize', draw); draw();
   return { dispose() { disposed = true; observer?.disconnect(); window.removeEventListener('resize', draw); wrap.removeEventListener('animationend', draw); svg.remove(); } };

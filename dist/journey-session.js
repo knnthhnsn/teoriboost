@@ -149,8 +149,8 @@ function makeBase({ sessionId, kind, question, lesson, checkpoint, startedAt }) 
     version: JOURNEY_SESSION_VERSION,
     sessionId,
     kind,
-    // A review starts with cold retrieval. Showing the cards first would turn
-    // the graded attempt into recognition immediately after rereading.
+    // En gennemgang starter med kold genkaldelse. At vise kortene først ville gøre
+    // det bedømte forsøg til genkendelse, lige efter man har læst igennem.
     stage: kind === 'review' ? 'apply' : 'understand',
     sectionId: question.sectionId,
     questionId: question.id,

@@ -15,10 +15,10 @@
 .big-btn:active{translate:0 4px;box-shadow:0 1px 0 var(--accent-shadow,#C9A200)}
 .big-btn--ghost{background:#FFFFFF;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 
-/* ---------- Lær ---------- */
+/* Lær */
 .learn-chips{display:flex;flex-wrap:wrap;gap:8px}
-/* the unit banner: a brand plate (ink in the light theme, yellow in the dark one) with the unit number,
-   the title, a way to all units and the lessons as lane markings that light up as they are done */
+/* enhedsbanneret: en brandplade (ink i det lyse tema, gul i det mørke) med enhedsnummeret,
+   titlen, en vej til alle enheder og lektionerne som banemarkeringer, der lyser op, når de er gennemført */
 .unit-banner{--ub-bg:#1F2328;--ub-edge:#0F1215;--ub-fg:#FEFFED;--ub-hi:#FFD60A;--ub-hi-ink:#1F2328;--ub-dim:rgba(254,255,237,0.16);
   position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:14px 14px 14px 14px;
   border-radius:20px;background:var(--ub-bg);color:var(--ub-fg);text-decoration:none;box-shadow:0 5px 0 var(--ub-edge);transition:translate .12s,box-shadow .12s}
@@ -62,10 +62,10 @@
 .goal-dots{display:flex;gap:6px}.goal-dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.goal-dots i.on{background:#FF9600}
 #road-slot + .road-loop{margin-top:4px}
 
-/* ---------- Øv ---------- */
-/* The Øv hero is an asphalt poster with the traffic light: big white type on grainy asphalt (the skid marks are the page's),
-   the light on the right showing where you stand, and a yellow button. Its colours are fixed: it reads the same in
-   both themes. */
+/* Øv */
+/* Øv-heltebilledet er et asfaltplakat med trafiklyset: stor hvid skrift på kornet asfalt (bremsesporene er sidens),
+   lyset til højre viser, hvor du står, og en gul knap. Farverne er faste: det læses ens i
+   begge temaer. */
 .practice-signal{--sig-ink:#FEFFED;--sig-muted:#C2CCD6;--sig-yellow:#FFD60A;--sig-asphalt:#1F2328;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:228px;padding:24px 14px 24px 24px;border-radius:24px;text-decoration:none;color:var(--sig-ink);
   background:var(--asphalt) 0 0/220px 220px,var(--sig-asphalt);box-shadow:0 5px 0 #0F1215}
 .practice-signal-kicker{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--sig-yellow);color:var(--sig-asphalt);font:800 12px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase}
@@ -90,7 +90,7 @@
 .game-card:first-child{grid-column:1 / -1;background:#FFFFFF;border-color:#C9A200;box-shadow:0 4px 0 #C9A200}
 .game-ico{font-size:26px;line-height:1.2}.game-card strong{font:800 16px var(--font-display)}.game-card small{color:var(--muted);font-size:13px}
 
-/* ---------- Prøve ---------- */
+/* Prøve */
 .exam-talk,.practice-talk{display:flex;align-items:flex-end;gap:10px}
 .exam-talk .cast-img{width:96px!important}
 .talk-bubble{position:relative;flex:1;margin:0 0 16px;padding:12px 14px;border-radius:18px 18px 18px 6px;background:#FFFFFF;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:16px;line-height:1.4}
@@ -103,7 +103,7 @@
 .is-ok .exam-badge{background:#E3E5E8;color:#2F6F00}.is-near .exam-badge{background:#FFFFFF;color:#D42F2F}.is-off .exam-badge{background:#E3E5E8;color:#D42F2F}
 .fine-details{color:var(--muted);font-size:14px}.fine-details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 
-/* ---------- Alle emner ---------- */
+/* Alle emner */
 .topic-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .topic{position:relative;display:flex;align-items:stretch;border-radius:18px;background:#FFFFFF;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .topic > a:first-child{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--ink);text-decoration:none;min-width:0}
@@ -117,7 +117,7 @@
 .topic-cards{display:grid;place-items:center;padding:0 14px;border-left:2px solid var(--line);color:var(--blue-ink,#1F2328);font:800 14px var(--font-display);text-decoration:none;min-width:58px}
 .topics .search-box{margin:0}
 
-/* ---------- Profil ---------- */
+/* Profil */
 .tile-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile,.panel{padding:14px 16px;border-radius:18px;background:#FFFFFF;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .tile{text-align:center}.tile b{display:block;font:800 30px/1.1 var(--font-display)}.tile small{color:var(--muted);font-size:13px}
@@ -139,29 +139,29 @@
 .set-row i{position:relative;flex:none;width:50px;height:30px;border-radius:999px;background:#E3E5E8;transition:background .2s}
 .set-row i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(15,18,21,0.2);transform-origin:0 50%;transition:translate .22s var(--in-out,ease-in-out),scale .15s var(--out,ease-out)}
 .set-row input:checked + i{background:var(--accent,#FFD60A)}.set-row input:checked + i::after{translate:20px 0;transform-origin:100% 50%}
-/* everyday UI: the knob glides without overshoot; held down it stretches 12% toward where it will go (area kept) */
+/* hverdags-UI: knappen glider uden overskud; holdes den nede, strækker den sig 12 % mod det sted den skal hen (arealet bevares) */
 .set-row:active i::after{scale:1.12 .9}
 .set-row input:focus-visible + i{outline:3px solid var(--blue);outline-offset:2px}
 .set-row{position:relative}
 
-/* ---------- full-screen lessons: no tab bar, no top bar (their own close control leads out) ---------- */
+/* full-screen lessons: no tab bar, no top bar (their own close control leads out) */
 body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 @media (max-width:700px){body.focus-mode #main{padding-top:10px!important;padding-bottom:24px!important}}
 
 @media (min-width:900px){.learn,.practice,.exam-start,.topics,.profile{max-width:640px}}
-/* the legacy h2 style is loud and uppercase: these labels win over it */
+/* det gamle h2-format er højlydt og med versaler: disse labels vinder over det */
 :is(.learn,.practice,.exam-start,.topics,.profile) h2.list-label{margin:8px 0 -4px;font:800 12px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 :is(.learn,.practice,.exam-start,.topics,.profile) .panel h2{margin:0 0 10px;font:800 17px/1.2 var(--font-display);letter-spacing:0;text-transform:none;color:var(--ink)}
 #main :is(.learn,.practice,.exam-start,.topics,.profile) h2.list-label{font-size:12px!important;line-height:1.2}
 #main :is(.learn,.practice,.exam-start,.topics,.profile) .panel h2{font-size:17px!important;line-height:1.2}
-/* contrast: white text needs a deeper green than the bright brand green; orange numbers get a darker ink */
+/* kontrast: hvid tekst kræver en dybere grøn end den klare brandgrøn; orange tal får en mørkere ink */
 .tile-fire{color:#1F2328}
-/* top bar = logo, Boosters, settings (mockup D notes). Humour and sound live in Profil now. */
+/* topbar = logo, Boostere, indstillinger (mockup D-noter). Humor og lyd ligger nu i Profil. */
 #humor-toggle,#sound-toggle,.top-strap,.small-license,.sidebar-label{display:none!important}
-/* "Læs" is a pill inside the row, not a segment behind a divider line */
+/* "Læs" er en pille inde i rækken, ikke et segment bag en skillelinje */
 .topic-cards{border-left:0!important;align-self:center;min-height:40px;margin-right:12px;padding:0 14px!important;border-radius:999px;background:#F4F5F7;min-width:0!important}
 
-/* your car on the road opens Lær, wider than the column: edge to edge on phones */
+/* din bil på vejen åbner Lær, bredere end kolonnen: kant til kant på telefoner */
 .road-top .road-loop{max-width:1100px;margin:0 auto 16px}
 @media (max-width:700px){
   .road-top .road-loop{width:calc(100% + 32px);margin:0 -16px 16px;border-radius:0;border-left:0;border-right:0;box-shadow:0 4px 0 var(--line);height:190px}
@@ -169,17 +169,17 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 }
 @media (min-width:701px){.road-top .road-loop{height:230px}.road-top .road-car{width:210px;height:210px;margin-left:-130px}}
 @media (max-width:360px){.road-top .road-loop{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px}}
-/* the loop pins under the top bar and folds down a little while day turns to night, so you watch the sunset */
+/* løkken fastgøres under topbaren og foldes lidt sammen, mens dagen bliver til nat, så man kan se solnedgangen */
 .road-top{position:sticky;top:var(--stick,0px);z-index:6}
 .road-top .road-loop{--h0:190px;height:calc(var(--h0) - var(--n,0) * 64px)!important;transition:none}
 .road-top .road-car{scale:calc(1 - var(--n,0) * .2);transform-origin:50% 100%}
 .road-top .road-label{scale:calc(1 - var(--n,0) * .12);transform-origin:0 0}
 @media (min-width:701px){.road-top .road-loop{--h0:230px}}
-/* streak + goal chips sit at the very top of Lær, above your car */
+/* streak- og mål-chips sidder helt øverst i Lær, over din bil */
 #view > .learn-chips{max-width:1100px;margin:0 auto 10px}
 @media (max-width:700px){#view > .learn-chips{margin:0 0 10px}}
 
-/* ---------- menu: colour-coded tabs, chunky active card ---------- */
+/* menu: colour-coded tabs, chunky active card */
 [data-tab="home"]{--tile:#E3E5E8;--tint:#3A434C;--edge:#C2CCD6}
 [data-tab="practice"]{--tile:#F4F5F7;--tint:#3A434C;--edge:#C2CCD6}
 [data-tab="exam"]{--tile:#FFD60A;--tint:#3A434C;--edge:#C9A200}
@@ -196,25 +196,25 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 .sidebar .nav-item .nav-label{display:inline!important}
 .sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .nav-item--profile{border-top:0}
-/* phone tab bar: the chosen tab gets its colour */
+/* telefonens fanebar: den valgte fane får sin farve */
 #mobile-nav a.active{color:var(--tint)!important;background:none!important}
 #mobile-nav a.active svg{background:var(--tile);color:var(--tint);stroke:var(--tint);border-radius:12px;padding:3px 10px;box-sizing:content-box}
 .topic-cards{color:var(--blue-ink)!important}
 
-/* readiness: a chip on Lær and an explained meter in Profil */
+/* klar-parat: en chip i Lær og en forklaret måler i Profil */
 .chip--ready{color:var(--ink);text-decoration:none}
 .ready-row{display:flex;align-items:center;gap:12px}
 .ready-row b{font:800 30px var(--font-display);min-width:76px}
 .ready-bar{flex:1;height:14px;border-radius:999px;background:#F4F5F7;overflow:hidden}
 .ready-bar i{display:block;height:100%;border-radius:999px;background:#FFD60A;transform-origin:0 50%;scale:var(--p) 1;transition:scale .8s var(--out)}
 .ready-panel p{margin:10px 0 4px;font-size:15px;color:#3A434C}.ready-panel small{color:var(--muted);font-size:13px}
-/* the road loop scrolls with the page (no pinning, no folding); day still turns to night as it scrolls away */
+/* vejløkken scroller med siden (ingen fastgørelse, ingen foldning); dagen bliver stadig til nat, når den scroller væk */
 .road-top{position:static!important}
 .road-top .road-loop{height:var(--h0)!important}
 .road-top .road-car{scale:none}
 .road-top .road-label{scale:none}
 
-/* the app's own line icons instead of emojis */
+/* appens egne linjeikoner i stedet for emojis */
 .ui-ico{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
 .chip .ui-ico{width:18px;height:18px}
 .chip--streak .ui-ico,.tile-fire .ui-ico{color:#1F2328}
@@ -228,10 +228,10 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 .result-boost .ui-ico,.jp-done-stats .ui-ico{color:#1F2328}
 .jp-done-goal .ui-ico{color:#4A4127}
 .on-chip i .ui-ico{width:14px;height:14px}
-/* the chat tab: its own colour, like the other tabs */
+/* chat-fanen: sin egen farve, ligesom de andre faner */
 [data-tab="chat"]{--tile:#F4F5F7;--tint:#3A434C;--edge:#C2CCD6}
 
-/* ---------- menu v2: duotone icons on chunky tiles ---------- */
+/* Menu v2: duotone-ikoner på kraftige fliser */
 [data-tab="home"]{--tile:#E3E5E8;--tint:#3A434C;--edge:#C2CCD6}
 [data-tab="practice"]{--tile:#F4F5F7;--tint:#3A434C;--edge:#C2CCD6}
 [data-tab="exam"]{--tile:#FEFFED;--tint:#3A434C;--edge:#C9A200}
@@ -272,7 +272,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 #mobile-nav a.active .nav-label{font-weight:800}
 #mobile-nav a.active svg{background:none!important;padding:0!important}
 
-/* ---------- chips v2: each with its own colour and a round duotone icon ---------- */
+/* chips v2: hver med sin egen farve og et rundt duotone-ikon */
 .learn-chips{gap:8px}
 .learn-chips .chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px 0 5px;border-radius:999px;
   background:linear-gradient(180deg,#FFFFFF,color-mix(in oklab,var(--chip-tile) 88%,#FFFFFF));border:2px solid var(--chip-edge);box-shadow:0 3px 0 var(--chip-edge);
@@ -290,12 +290,12 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 .chip .ui-ico{display:none}
 .tile-fire{--chip-tile:#FF9600;--chip-edge:#FF9600;--chip-ink:#FF9600}
 .tile-fire .chip-ico{width:36px;height:36px}.tile-fire .chip-ico .duo{width:22px;height:22px}
-/* the flame sits beside the number, both centred (.tile b would otherwise put it on a line of its own) */
+/* flammen står ved siden af tallet, begge centreret (.tile b ville ellers sætte den på en linje for sig selv) */
 .tile b.tile-fire{display:flex;align-items:center;justify-content:center;gap:6px}
 .tile-fire .chip-ico{position:relative;width:40px;height:40px}
 .chip-t{white-space:nowrap}
 .learn-chips .chip small{font:700 14px var(--font-display);color:#3A434C}
-/* phones: three compact tiles on one row (number on top, label under) */
+/* telefoner: tre kompakte fliser på én række (tal øverst, label under) */
 @media (max-width:560px){
   #view > .learn-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px}
   .learn-chips .chip{min-height:0;padding:7px 8px 7px 6px;border-radius:18px;gap:7px}
@@ -310,7 +310,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 }
 .sidebar .nav-item .nav-label{font-size:16px!important;line-height:1.2}
 #mobile-nav .nav-label{font-size:11.5px!important}
-/* tablet: the side menu is a slim column of tiles (names are in aria-label) */
+/* tablet: sidemenuen er en smal kolonne af fliser (navnene står i aria-label) */
 @media (min-width:701px) and (max-width:950px){
   :root{--sidebar:92px}
   .sidebar{width:92px!important;padding:20px 12px!important;align-items:center}
@@ -319,7 +319,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
   .sidebar .nav-item .nav-label{display:none!important}
 }
 
-/* ---------- menu v3: one accent, the app's own yellow (same as the big buttons) ---------- */
+/* menu v3: én accent, appens egen gule (samme som de store knapper) */
 [data-tab]{--tile:#F4F5F7;--tint:#3A434C;--edge:#E3E5E8}
 .nav-tile{background:linear-gradient(180deg,#F4F5F7 0,#F4F5F7 100%);color:#3A434C;
   box-shadow:inset 0 1px 0 #F4F5F7,inset 0 0 0 1.5px #E3E5E8,0 3px 0 #E3E5E8}
@@ -336,12 +336,12 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 #mobile-nav a.active{color:#1F2328!important}
 #mobile-nav a.active .nav-tile{color:#1F2328;background:var(--accent,#FFD60A);box-shadow:inset 0 0 0 1.5px var(--accent-shadow,#C9A200)}
 
-/* the logo: the original /// stripes (measured from the logo typeface), black on the yellow tile, always centred */
+/* logoet: de originale /// striber (målt fra logoskriften), sort på den gule flise, altid centreret */
 .brand-mark{display:inline-block;flex:none;width:1.45em;height:1.45em;margin-right:2px;padding:0!important;border-radius:.34em;
   background:#FFD60A!important;color:#0F1215!important;font-size:inherit!important;letter-spacing:0!important;transform:none!important;line-height:0}
 .brand-mark svg{display:block;width:100%;height:100%;fill:currentColor}
 
-/* Udseende: a small segmented control (Følg enheden / Lys / Mørk) */
+/* Udseende: en lille segmenteret kontrol (Følg enheden / Lys / Mørk) */
 .set-row--theme{flex-wrap:wrap;gap:10px;height:auto!important;min-height:0;padding-top:12px!important;padding-bottom:14px!important}
 .seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--line)}
 .seg label{position:relative;cursor:pointer}
@@ -350,7 +350,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 .seg input:checked + span{background:var(--accent,#FFD60A);color:var(--accent-ink,#1F2328);box-shadow:0 2px 0 var(--accent-shadow,#C9A200)}
 .seg input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
 
-/* ---------- account: "Gem din fremgang" / "Din konto" ---------- */
+/* account: "Gem din fremgang" / "Din konto" */
 .account-panel{display:grid;gap:12px}
 .account-panel h2{margin:0}
 .acc-lead,.acc-note{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
@@ -379,7 +379,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 .big-btn.acc-danger{background:#3A434C;color:#FEFFED;box-shadow:0 4px 0 #C2CCD6}
 .acc-error{margin:0;padding:10px 12px;border-radius:12px;background:var(--bad-bg,#FFE5E5);color:#D42F2F;font-weight:600;font-size:14px}
 
-/* ---------- Missioner ---------- */
+/* Missioner */
 .mission-intro{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px 16px;border:2px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 4px 0 var(--line)}
 .mission-intro .cast-img{flex:none;width:72px!important}
 .mission-intro strong{display:block;font:800 18px var(--font-display);color:var(--ink)}
@@ -402,7 +402,7 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
 @media (max-width:380px){.mission-intro{align-items:flex-start}.mission-intro .cast-img{width:56px!important}}
 .mission-intro .cast{flex:none;margin:0}
 #main .missions h2.list-label{margin:22px 0 10px;font-size:12px!important;line-height:1.2}
-/* phones: the recommended missions as compact rows, icon beside the text */
+/* telefoner: de anbefalede missions som kompakte rækker, ikon ved siden af teksten */
 @media (max-width:860px){
   .feature-card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:3px;align-items:start;padding:14px}
   .feature-ico{grid-row:1/span 4;width:52px;height:52px;margin:0}
@@ -411,21 +411,21 @@ body.focus-mode .topbar,body.focus-mode #mobile-nav{display:none!important}
   .feature-meta{padding-top:4px}
 }
 
-/* icon tiles: one neutral tile everywhere, like the menu; only "done" gets the green of success */
+/* ikonfliser: én neutral flise overalt, ligesom menuen; kun "færdig" får successens grønne */
 .row-ico,.feature-ico,.game-ico{background:linear-gradient(180deg,var(--panel) 0,var(--panel2) 100%)!important;color:var(--ink);
   box-shadow:inset 0 0 0 1.5px var(--line),0 2px 0 var(--line)}
 .row-ico .ui-ico,.feature-ico .ui-ico,.game-ico .ui-ico{color:var(--ink)}
 .row-ico.is-done{background:var(--good-bg,#E8FBD5)!important;box-shadow:inset 0 0 0 1.5px var(--good,#58CC02)}
 .row-ico.is-done .ui-ico{color:var(--good-ink,#2F6F00)}
 
-/* Yellow surfaces are the design manual's buttons on a hard edge, with a gloss: a light sweep from the top-left
-   corner, like light on lacquer. */
+/* Gule flader er designmanualens knapper med en hård kant og en glans: et lyst skær fra det øverste venstre
+   hjørne, som lys på lak. */
 :root{--gloss:linear-gradient(135deg,rgba(254,255,237,0.62) 0,rgba(254,255,237,0.18) 34%,rgba(255,255,255,0) 52%)}
 :is(.home-cta,.mybil-tab.is-active,.chip.active,.topic-cards--go,.journey-goal--active,.seg input:checked + span,#mobile-nav a.active .nav-tile,.nav-item.active,.topic.is-active .topic-n,.journey-step--active .journey-node__circle){background-image:var(--gloss),var(--grain-ink)!important}
-/* the yellow main buttons also get the next-step card's light sweep (that card has its own, an ::after): a soft band
-   of light passes over now and then. The band's place is an animated custom property, so the docks' own !important
-   backgrounds cannot pin it, and its colour is a variable, so the dark theme's generator leaves it light.
-   (html body: the rule must outweigh those !important backgrounds) */
+/* de gule hovedknapper får også den næste-trin-kortets lyse skær (det kort har sit eget, en ::after): et blødt bånd
+   af lys går hen over nu og da. Båndets placering er en animeret custom property, så dockernes egne !important-baggrunde
+   ikke kan fastlåse den, og dens farve er en variabel, så det mørke tema-generatoren lader den være lys.
+   (html body: regeln skal veje tungere end de !important-baggrunde) */
 @property --sweep-x{syntax:'<percentage>';inherits:false;initial-value:-20%}
 :root{--sweep-light:rgba(254,255,237,0.6)}
 html body :is(.btn-primary,.judge__start,.pn--next .pn-btn,.turn-shell .turn-primary,.voice-control-primary,.chat-send,.chat-quiz-check,.journey-jump,.mybil-dream){background-image:var(--gloss),linear-gradient(100deg,transparent calc(var(--sweep-x) - 9%),var(--sweep-light) var(--sweep-x),transparent calc(var(--sweep-x) + 9%)),var(--grain-ink)!important;
@@ -433,44 +433,44 @@ html body :is(.btn-primary,.judge__start,.pn--next .pn-btn,.turn-shell .turn-pri
 @keyframes btn-shine{0%{--sweep-x:-20%}32%,100%{--sweep-x:120%}}
 @media (prefers-reduced-motion:reduce){:is(.btn-primary,.judge__start,.pn--next .pn-btn,.turn-shell .turn-primary,.voice-control-primary,.chat-send,.chat-quiz-check,.journey-jump,.mybil-dream){animation:none}}
 body.no-motion :is(.btn-primary,.judge__start,.pn--next .pn-btn,.turn-shell .turn-primary,.voice-control-primary,.chat-send,.chat-quiz-check,.journey-jump,.mybil-dream){animation:none}
-/* the next-step card's way forward: a drawn chevron in an asphalt disc, like the topic banner's */
+/* den næste-trin-kortets fremadrettede pil: en tegnet chevron i en asfaltskive, ligesom emnebannerets */
 .home-cta .cta-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1F2328;font-size:0;animation:none}
 .home-cta .cta-go svg{width:22px;height:22px;fill:none;stroke:#FFD60A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
 @media (hover:hover) and (pointer:fine){.home-cta:hover .cta-go svg{translate:2px 0}}
 
-/* skid marks: two faint white tyre tracks for the dark page (dark.css); the light page has ink ones (light.css) */
+/* bremsespor: to svage hvide dæksspor til den mørke side (dark.css); den lyse side har sorte (light.css) */
 :root{--skid:url("assets/road/skid.webp")}
-/* Asphalt: stones, fine grit and pits in three noise layers (--asphalt, for dark surfaces); --grain-ink is the grit
-   for yellow surfaces, --grain-soft a whisper of it for the light page */
+/* Asfalt: sten, fint grus og huller i tre støjlag (--asphalt, til mørke flader); --grain-ink er gruset
+   til gule flader, --grain-soft en hvisken af det til den lyse side */
 :root{--asphalt:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'n0'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.5'%20numOctaves%3D'2'%20seed%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%203.2%200%200%200%20-2.05'%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D'n1'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.95'%20numOctaves%3D'2'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%202.4%200%200%200%20-1.35'%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D'n2'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.72'%20numOctaves%3D'2'%20seed%3D'11'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%202.8%200%200%200%20-1.5'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23n0)'%20opacity%3D'0.34'%2F%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23n1)'%20opacity%3D'0.24'%2F%3E%3Crect%20width%3D'220'%20height%3D'220'%20filter%3D'url(%23n2)'%20opacity%3D'0.5'%2F%3E%3C%2Fsvg%3E");--grain-ink:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%3E%3Cfilter%20id%3D'n0'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.8'%20numOctaves%3D'2'%20seed%3D'5'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%202.6%200%200%200%20-1.42'%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D'n1'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20seed%3D'9'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%202.4%200%200%200%20-1.4'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'200'%20height%3D'200'%20filter%3D'url(%23n0)'%20opacity%3D'0.26'%2F%3E%3Crect%20width%3D'200'%20height%3D'200'%20filter%3D'url(%23n1)'%20opacity%3D'0.28'%2F%3E%3C%2Fsvg%3E");--grain-soft:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%3E%3Cfilter%20id%3D'n0'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.8'%20numOctaves%3D'2'%20seed%3D'13'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%202.6%200%200%200%20-1.45'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'200'%20height%3D'200'%20filter%3D'url(%23n0)'%20opacity%3D'0.08'%2F%3E%3C%2Fsvg%3E")}
-/* the topic banner is asphalt */
+/* emnebanneret er asfalt */
 .unit-banner{background-image:var(--asphalt);background-size:220px 220px;background-repeat:repeat}
 
-/* the streak flame is a character, so it is shown big: it breaks out of the small icon discs */
+/* streak-flammen er en figur, så den vises stor: den bryder ud af de små ikonskiver */
 .streak-flame{position:relative;display:inline-block;flex:none;width:38px;height:38px;margin:-8px -2px -8px -4px;vertical-align:middle}
 .streak-flame .flame-art{width:100%;height:100%}
 .journey-streak .streak-flame{grid-row:span 2;width:46px;height:46px;margin:-6px 0}
 .tile-fire .chip-ico{width:64px;height:64px;margin:-10px 0 -6px;background:none;box-shadow:none}
 .tile-fire .chip-ico .flame-art{width:56px;height:56px}
 
-/* The Lær path is a road poster: a signal-yellow panel with a thick asphalt road winding through the lessons
-   (drawn by mountLearnRoad in journey-road.js). The colours are variables so the dark theme keeps the poster. */
+/* Lær-stien er et vejplakat: et signalgult panel med en tyk asfaltvej, der snor sig gennem lektionerne
+   (tegnet af mountLearnRoad i journey-road.js). Farverne er variabler, så det mørke tema beholder plakaten. */
 .learn-path-wrap{--poster-yellow:#FFD60A;--road-asphalt:#1F2328;--road-line:#FEFFED;
   background:var(--grain-ink) 0 0/200px 200px,var(--poster-yellow);border-radius:28px;padding:44px 0 40px;margin-top:6px;overflow:hidden;isolation:isolate}
 .learn-road{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 .learn-road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .learn-road-asphalt{stroke:var(--road-asphalt);stroke-width:64px}
 .learn-road-line{stroke:var(--road-line);stroke-width:3px;stroke-dasharray:14 13;opacity:.9}
-/* the lesson names are small white road signs, so they read on the road and on the yellow */
+/* lektionsnavnene er små hvide vejskilte, så de kan læses på vejen og på det gule */
 .learn-path .pn-title{background:var(--road-line);color:var(--road-asphalt);padding:4px 10px;border-radius:999px;margin-top:8px;box-shadow:0 2px 0 rgba(31,35,40,.18)}
 .learn-path .pn--next .pn-title{color:var(--road-asphalt)}
-/* the next lesson keeps its pulse and gets the buttons' light sweep too */
+/* den næste lektion beholder sin puls og får også knappernes lyse skær */
 html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn-shine 5s 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @media (prefers-reduced-motion:reduce){html body .pn--next .pn-btn{animation:none}}
-/* on wide screens the road swings wider, like the poster */
+/* på brede skærme svinger vejen bredere, ligesom plakaten */
 @media (min-width:700px){.learn-path .pn{left:calc(var(--x) * 72px)}}
-/* on wide screens the poster gets its headline: the topic's name in giant upright capitals along the right edge,
-   like the type on a motorbike poster */
+/* på brede skærme får plakaten sin overskrift: emnets navn i store oprejste versaler langs højre kant,
+   ligesom skriften på en motorcykelplakat */
 .learn-poster-word{display:none}
 .learn-path{position:relative;z-index:1}
 @media (min-width:700px){
@@ -478,9 +478,9 @@ html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn
     font:900 64px/.84 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;color:var(--road-asphalt);pointer-events:none}
 }
 
-/* Road posters. The colours are variables so the dark theme's generator leaves the posters as they are drawn. */
+/* Vejplakater. Farverne er variabler, så det mørke tema-generatoren lader plakaterne være, som de er tegnet. */
 .road-poster,.mybil-head{--poster-yellow:#FFD60A;--poster-ink:#1F2328;--poster-line:#FEFFED}
-/* the exam start: "Retning er vigtigere end fart." beside a tilted yellow road with the car seen from above */
+/* prøvestarten: "Retning er vigtigere end fart." ved siden af en skæv gul vej med bilen set oppefra */
 .road-poster{position:relative;overflow:hidden;min-height:210px;margin:0 0 16px;border-radius:24px;background:var(--panel,#FEFFED);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);isolation:isolate}
 .road-poster-band{position:absolute;top:-40%;bottom:-40%;right:5%;width:96px;background:var(--poster-yellow);rotate:14deg;z-index:-1}
 .road-poster-band::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:repeating-linear-gradient(var(--poster-line) 0 22px,transparent 22px 46px)}
@@ -490,7 +490,7 @@ html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn
 .road-poster-mark{background:var(--poster-yellow);color:var(--poster-ink);padding:2px 8px 0;margin:4px 0;border-radius:6px;box-decoration-break:clone}
 @media (min-width:700px){.road-poster{min-height:250px}.road-poster-band{width:128px;right:16%}.road-poster-car{width:54px;left:calc(50% + 8px)}}
 
-/* Min bil: the header is a yellow panel with a big tyre rolling in from the right edge */
+/* Min bil: headeren er et gult panel med et stort dæk, der ruller ind fra højre kant */
 .mybil-head{position:relative;overflow:hidden;isolation:isolate;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;min-height:150px;
   padding:22px 22px 20px;border-radius:24px;background:var(--grain-ink) 0 0/200px 200px,var(--poster-yellow);color:var(--poster-ink)}
 .mybil-head h1,.mybil-head .eyebrow{color:var(--poster-ink)!important;position:relative}
@@ -500,9 +500,9 @@ html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn
 .mybil-head-tyre{position:absolute;right:-74px;bottom:-96px;width:250px;height:auto;rotate:-12deg;z-index:-1;pointer-events:none}
 @media (min-width:700px){.mybil-head{min-height:190px;padding:28px}.mybil-head-tyre{width:330px;right:-60px;bottom:-130px}}
 @media (max-width:380px){.mybil-head > div{max-width:60%}.mybil-head-tyre{width:190px;right:-88px;bottom:-78px}}
-/* the tyre rolls in from beyond the edge (its turn matches the distance: 110 % of its width is 126 degrees), then
-   keeps turning slowly. Re-renders after a tap don't roll it in again: app.js parks it at the angle it had (--idle).
-   Giving gas on the car spins it twice. */
+/* dækket ruller ind fra uden for kanten (dets drejning passer til afstanden: 110 % af dets bredde er 126 grader), og
+   drejer så langsomt videre. Gengivelser efter et tryk ruller det ikke ind igen: app.js parkerer det i den vinkel, det havde (--idle).
+   Et gas-tryk på bilen spinner det to gange. */
 .mybil-head-tyre{animation:tyre-in-x 1.4s var(--spring-soft) both,tyre-in-turn 1.4s var(--spring-soft) both,tyre-idle 40s linear 1.4s infinite}
 .mybil-head-tyre.is-parked{animation:tyre-idle 40s linear var(--idle,0s) infinite}
 .mybil:has(.mybil-stage.is-revving) .mybil-head-tyre{animation:tyre-rev 1.4s cubic-bezier(.3,0,.2,1),tyre-idle 40s linear var(--idle,1.4s) infinite}
@@ -510,10 +510,10 @@ html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn
 @keyframes tyre-in-turn{from{rotate:114deg}}
 @keyframes tyre-idle{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
 @keyframes tyre-rev{to{rotate:-732deg}}
-/* the stops keep clear of the poster word: the road runs in the space to its left */
+/* stoppene holder sig fri af plakatens ord: vejen løber i pladsen til venstre for det */
 @media (min-width:700px){.learn-path{padding-right:104px}}
-/* Desktop: Lær uses the width the mirror and the road above it use. The road poster fills the left; the topic
-   banner and today's card stand in a column on the right that stays in view while the road scrolls. */
+/* Desktop: Lær bruger den bredde, spejlet og vejen over det bruger. Vejplakaten fylder venstre side; emnebanneret og
+   dagens kort står i en kolonne til højre, der bliver synlig, mens vejen scroller. */
 @media (min-width:1100px){
   .learn{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto 1fr;column-gap:22px;row-gap:14px;align-items:start}
   .learn > .learn-path-wrap{grid-column:1;grid-row:1 / span 3;margin-top:0}
@@ -522,18 +522,18 @@ html body .pn--next .pn-btn{animation:next-pulse 2.4s var(--in-out) infinite,btn
   .learn-path{padding-right:132px}
   .learn-path .pn{left:calc(var(--x) * 96px)}
 }
-/* the exam start's status: the poster traffic light beside what it means */
+/* prøvestartens status: plakatens trafiklys ved siden af, hvad det betyder */
 .exam-signal{--signal-ink:#1F2328;display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 18px 12px 10px;border-radius:20px;background:var(--panel,#FEFFED);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .exam-signal-light{position:relative;flex:none;display:block;width:76px;height:96px}
 .exam-signal-light img{width:100%;height:100%;object-fit:contain}
 .exam-signal-kicker{display:block;font:800 11px/1.2 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .exam-signal strong{display:block;margin:2px 0;font:800 22px/1.1 var(--font-display);color:var(--ink)}
 .exam-signal small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
-/* the drawn icons are pictures: they keep their own colours and fill the box the line icons used */
+/* de tegnede ikoner er billeder: de beholder deres egne farver og fylder den boks linjeikonerne brugte */
 img.icon-art{display:block;object-fit:contain;flex:none}
 img.ui-ico.icon-art{width:24px;height:24px}
 .mh-stat--goal .mh-ico{background:none;box-shadow:none}.mh-ico img.duo{width:26px;height:26px}
-/* the menu's sticker icons fill their tile; the white sticker border keeps them readable on every background */
+/* menuens klistermærke-ikoner fylder deres flise; den hvide klistermærkekant gør dem læselige på alle baggrunde */
 .nav-tile img.nav-art{display:block;width:30px;height:30px;object-fit:contain}
 .sidebar .nav-tile img.nav-art{width:28px;height:28px}
 /* Din profil: pick your profile picture */
@@ -542,16 +542,16 @@ img.ui-ico.icon-art{width:24px;height:24px}
 .avatar-opt img{width:64px;height:64px;object-fit:contain}
 .avatar-opt.is-on{border-color:#E8BC00;background:#FFD60A;box-shadow:0 4px 0 #C9A200;color:#1F2328}
 .avatar-opt:active{translate:0 4px;box-shadow:none}
-/* More asphalt. The Prøve poster is an asphalt plate like the Øv hero, in both themes */
+/* Mere asfalt. Øv-plakaten er en asfaltplade ligesom Øv-heltebilledet, i begge temaer */
 .road-poster{background:var(--asphalt) 0 0/220px 220px,#1F2328;border-color:#1F2328;box-shadow:0 5px 0 #0F1215}
 #main .road-poster-words,.road-poster-words{color:#FEFFED}
-/* the light theme's white cards get a whisper of the same grain, so they feel printed, not flat */
+/* det lyse tema's hvide kort får en hvisken af det samme korn, så de føles trykt, ikke flade */
 :is(.learn-card,.row-card,.game-card,.tile,.panel,.exam-signal,.avatar-opt,.mybil-item,.mybil-base){background-image:var(--grain-soft);background-size:200px 200px}
-/* the cast's Rive canvas lies exactly over the drawing; the drawing keeps the size */
+/* castets Rive-lærred ligger præcist over tegningen; tegningen beholder størrelsen */
 .cast-art{position:relative;display:block;line-height:0}
-/* Din bil's road scene, drawn in the series' style (assets/scene): a muted sky, clouds, the far Danish hills with the
-   farm, church and wind turbines, the near verge with birches and a fence, and an asphalt road. Each strip scrolls at
-   its own speed; --w is the strip's width at its shown height, so the loop is seamless. */
+/* Din bils vejscene, tegnet i seriens stil (assets/scene): en dæmpet himmel, skyer, de fjerne danske bakker med
+   gården, kirken og vindmøllerne, den nære vejkant med birke og et hegn, og en asfaltvej. Hver stribe scroller i
+   sin egen hastighed; --w er stribens bredde ved den viste højde, så løkken er sømløs. */
 .road-loop{background:linear-gradient(#F4F5F7 0,#C2CCD6 52%,#E3E5E8 60%)!important}
 .road-loop .road-clouds{inset:6px 0 auto;height:54px;background:url("assets/scene/loop-clouds.webp") 0 0/auto 100% repeat-x;--w:398px;animation:scroll-x 60s linear infinite;opacity:calc(1 - var(--dark) * .55)}
 .road-loop .road-hills--far{bottom:40%;height:100px;opacity:1;background:url("assets/scene/loop-far.webp") 0 100%/auto 100% repeat-x;--w:552px;animation:scroll-x 34s linear infinite}
@@ -563,7 +563,7 @@ img.ui-ico.icon-art{width:24px;height:24px}
 .road-loop .road-asphalt::before{height:5px;background:#E8DFC8}
 .road-loop .road-dashes{background:repeating-linear-gradient(90deg,#F1E6CC 0 34px,transparent 34px 70px);background-size:70px 5px}
 .road-loop .road-speed{display:none}
-/* the mirror sees the same countryside behind you at golden hour; the road is laid on top and keeps rolling */
+/* spejlet ser det samme landskab bagved dig i gylden time; vejen ligger oven på og bliver ved med at rulle */
 .mh-scene{background:url("assets/scene/mirror.webp") 50% 58%/cover!important}
 .mh-sun,.mh-hills{display:none}
 .mh-ground{background:none!important}
@@ -571,8 +571,8 @@ img.ui-ico.icon-art{width:24px;height:24px}
 .mh-road{background:linear-gradient(90deg,#E8DFC8 0 3%,#3A3F47 3% 97%,#E8DFC8 97%)!important}
 .mh-road i{background:repeating-linear-gradient(0deg,#F1E6CC 0 26px,transparent 26px 58px)!important}
 
-/* Figma Tekstur / test tesktur 11 (218:491): yellow surface, depth, sheen and road stops.
-   The aerial fill on the road is an explicit user choice; that layer is hidden in the Figma frame. */
+/* Figma Tekstur / test tesktur 11 (218:491): gul flade, dybde, glans og vejstop.
+   Luftfotofyldet på vejen er et eksplicit valg fra brugeren; laget er skjult i Figma-rammen. */
 @font-face{font-family:ClimateCrisis;src:url("assets/figma-road/climate-crisis-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 html[data-theme] body :is(.learn-path-wrap,.journey-road){
   --poster-yellow:#ffd60a;--road-asphalt:#1f2328;--road-line:#feffed;
@@ -626,8 +626,8 @@ html[data-theme] body .learn > .learn-card{background:#1d1d1d url("assets/figma-
 html[data-theme] body .learn > .learn-card small{color:#C2CCD6}
 html[data-theme] body .learn > .learn-card .pill-btn{background:#1F2328;border-color:#2B3138;box-shadow:0 3px 0 #2B3138;color:#E3E5E8}
 
-/* Reserve enough room to scroll page content above the persistent navigation
-   and the floating help button. Focus views and chat have their own controls. */
+/* Reserver nok plads til at scrolle sideindhold op over den faste navigation
+   og den flydende hjælpeknap. Fokusvisninger og chat har deres egne kontroller. */
 @media (max-width:700px){
   html:has(body:not(.focus-mode):not(.chat-mode)){scroll-padding-bottom:calc(164px + env(safe-area-inset-bottom))}
   body:not(.focus-mode):not(.chat-mode) #main{padding-bottom:calc(164px + env(safe-area-inset-bottom))}
@@ -636,10 +636,10 @@ html[data-theme] body .learn > .learn-card .pill-btn{background:#1F2328;border-c
   html:has(body:not(.focus-mode):not(.chat-mode)){scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   body:not(.focus-mode):not(.chat-mode) #main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
-/* The overview shares its old name with the small lesson progress bar. Scope the correction to the overview only. */
+/* Overblikket deler sit gamle navn med den lille lektionsfremdriftslinje. Ret kun overblikket. */
 html[data-theme] body .journey-shell.journey-progress{height:auto;overflow:visible;margin-bottom:0;border-radius:0;background:transparent}
 
-/* ---------- 25. nov. 2026: roadmap-funktionerne ---------- */
+/* 25. nov. 2026: roadmap-funktionerne */
 /* Svære ord: små knapper under spørgsmålets kontekst. Ingen accentstreger, kun en neutral kant. */
 .term-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
 .term-row-label{font:700 12px var(--font-ui,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -680,7 +680,7 @@ html[data-theme] body .journey-shell.journey-progress{height:auto;overflow:visib
 /* Uret: gul flade, når du må køre alene, asfalt, når du skal have ledsager med. Teksten siger det også, så farven aldrig står alene. */
 .sytten .sytten-clock{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:#2B3138;color:#FEFFED;border:2px solid #5F656D}
 .sytten .sytten-clock.is-solo{background:#FFD60A;color:#1F2328;border-color:#E8BC00}
-.sytten .sytten-clock b{font-size:40px;line-height:1;flex:none}
+.sytten .sytten-clock b{font:800 40px/1 var(--font-display);flex:none} /* tallene i Black Ops One, som alle andre tal */
 .sytten .sytten-clock span{font-size:16px;line-height:1.4}
 .sytten-rules,.sytten-check{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px;line-height:1.45}
 .sytten-rules li{padding-left:2px}

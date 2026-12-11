@@ -1,17 +1,17 @@
-// Merging a learner's progress from two places (this device and their account) without losing any of it.
-// The learning profile has its own merge in app.js (mergeState); these cover the smaller stores.
+// Sammenfletning af en elevs fremskridt fra to steder (denne enhed og deres konto) uden at miste noget.
+// Lærings-profilen har sin egen sammenfletning i app.js (mergeState); disse dækker de mindre lagre.
 
 const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const union = (a, b) => [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
 
-/** Intro: a finished intro wins over an unfinished one; otherwise this device's choices win. */
+/** Intro: en færdig intro vinder over en uafsluttet; ellers vinder denne enheds valg. */
 export function mergeIntro(remote, local) {
   const r = obj(remote), l = obj(local);
   if (r.done && !l.done) return { ...l, ...r };
   return { ...r, ...l };
 }
 
-/** Min bil: keep every part ever bought and the highest spend; the look comes from whichever garage has been used. */
+/** Min bil: behold hver del der nogensinde er købt og det højeste forbrug; udseendet kommer fra den garage der sidst er brugt. */
 export function mergeGarage(remote, local) {
   const r = obj(remote), l = obj(local);
   const used = g => (Number(g.spent) || 0) > 0 || (Array.isArray(g.owned) && g.owned.length > 0);
@@ -30,7 +30,7 @@ export function mergeGarage(remote, local) {
   };
 }
 
-/** Ordering exercises: done anywhere counts as done; keep the latest time. */
+/** Sorteringsøvelser: gjort et sted tæller som gjort; behold det seneste tidspunkt. */
 export function mergeOrder(remote, local) {
   const r = obj(remote), l = obj(local), out = {};
   for (const id of new Set([...Object.keys(r), ...Object.keys(l)])) {
@@ -43,7 +43,7 @@ export function mergeOrder(remote, local) {
 export const SYNC_KEYS = ['learning', 'intro', 'mybil', 'order'];
 const LIMITS = { learning: 700000, intro: 20000, mybil: 50000, order: 20000 }; // same as firebase/firestore.rules
 
-/** Values -> the Firestore document's string fields (JSON keeps nested arrays, which Firestore can't store). */
+/** Værdier -> dokumentets strengfelter i Firestore (JSON bevarer indlejrede arrays, som Firestore ikke kan gemme). */
 export function packProgress(values) {
   const out = {};
   for (const k of SYNC_KEYS) {
@@ -57,7 +57,7 @@ export function unpackProgress(data) {
   const out = {};
   for (const k of SYNC_KEYS) {
     if (typeof data?.[k] !== 'string') continue;
-    try { out[k] = JSON.parse(data[k]); } catch { /* a broken field is skipped, the rest still syncs */ }
+    try { out[k] = JSON.parse(data[k]); } catch { /* et ødelagt felt springes over, resten synkroniseres */ }
   }
   return out;
 }

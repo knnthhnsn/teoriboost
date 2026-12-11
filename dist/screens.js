@@ -1,6 +1,6 @@
 import { renderPracticeTabs } from './practice.js';
-// The four tabs (Lær, Øv, Prøve, Min bil) plus Alle emner and Profil, after docs/redesign/mockups-v3.
-// Short, game-like screens built around one next action. Data comes in from app.js; nothing here mutates state.
+// De fire faner (Lær, Øv, Prøve, Min bil) samt Alle emner og Profil, efter docs/redesign/mockups-v3.
+// Korte, spilagtige skærme bygget om én næste handling. Data kommer fra app.js; intet her ændrer tilstand.
 import { SEQUENCES } from './sequences.js';
 
 import { ico, flameArt, flameLevel, AVATARS, avatarPref } from './ui-icons.js';
@@ -19,7 +19,7 @@ const ICON = {
   chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 4 4-4 4"/></svg>',
 };
 
-/* ---------------- Lær: the path ---------------- */
+/* Lær: stien */
 const WHEN_DAYS = { '2w': 14, '1m': 30, '3m': 75 };
 export function examCountdown(intro, now = Date.now()) {
   const total = WHEN_DAYS[intro?.when]; if (!total || !intro.whenAt) return null;
@@ -41,7 +41,7 @@ export function renderLearn({ vm, intro, due, unitIndex, ready }) {
   const nextInUnit = nodes.find(n => n.id === next?.id) || nodes.find(n => !n.lessonComplete) || nodes[0];
   const done = nodes.filter(n => n.lessonComplete).length;
   const goal = Number(vm.daily?.dailyGoal) || 1, today = Number(vm.daily?.completedSessions) || 0;
-  const OFF = [0, 0.9, 1.3, 0.8, -0.1, -0.9, -1.2, -0.6]; // snakes right first, so the guide on the left never covers a node
+  const OFF = [0, 0.9, 1.3, 0.8, -0.1, -0.9, -1.2, -0.6]; // slanger først mod højre, så guiden til venstre aldrig dækker en node
   const path = nodes.map((n, i) => {
     const st = nodeState(n, nextInUnit?.id), label = st === 'done' ? ICON.check : st === 'review' ? ICON.repeat : st === 'repair' ? ICON.fix : String(i + 1);
     const word = { next: 'næste på ruten', done: 'klaret', review: 'klar til at blive øvet igen', repair: 'skal rettes', open: 'klar til at starte' }[st];
@@ -52,7 +52,7 @@ export function renderLearn({ vm, intro, due, unitIndex, ready }) {
   }).join('');
   const review = due > 0
     ? `<a class="learn-card learn-card--review" href="#review"><div><strong>${due} ${due === 1 ? 'regel venter' : 'regler venter'} på at blive øvet igen</strong><small>Ca. ${Math.max(2, Math.ceil(due * 1.3))} min</small></div><span class="pill-btn">Øv nu</span></a>`
-    : `<div class="learn-card"><div><strong>Dagens mål: ${Math.min(today, goal)}/${goal} ${goal === 1 ? 'lektion' : 'lektioner'}</strong><small>${today >= goal ? 'Nået! +1.500 Boosters er dine.' : '5 minutter holder dig på sporet.'}</small></div><span class="goal-dots" aria-hidden="true">${Array.from({ length: goal }, (_, k) => `<i class="${k < today ? 'on' : ''}"></i>`).join('')}</span></div>`;
+    : `<div class="learn-card"><div><strong>Dagens mål: ${Math.min(today, goal)}/${goal} ${goal === 1 ? 'lektion' : 'lektioner'}</strong><small>${today >= goal ? 'Dagens mål er nået, og du har fået 1.500 Boosters.' : '5 minutter holder dig på sporet.'}</small></div><span class="goal-dots" aria-hidden="true">${Array.from({ length: goal }, (_, k) => `<i class="${k < today ? 'on' : ''}"></i>`).join('')}</span></div>`;
   return `<section class="learn" aria-labelledby="learn-title">
     <a class="unit-banner" href="#theory" aria-label="Emne ${unitIndex + 1}: ${esc(unit.title)}. ${done} af ${nodes.length} lektioner klaret. Vis alle emner">
       <span class="unit-num" aria-hidden="true">${unitIndex + 1}</span>
@@ -64,22 +64,22 @@ export function renderLearn({ vm, intro, due, unitIndex, ready }) {
   </section>`;
 }
 
-/* ---------------- Øv: everything to practise in one place ---------------- */
+/* Øv: alt man kan øve, samlet ét sted */
 export function renderPractice(data) {
   return renderPracticeTabs(data);
 }
 
-/* ---------------- Missioner: pick what to practise ---------------- */
+/* Missioner: vælg hvad der skal øves */
 export function renderMissions({ missions, chapters, practised, due }) {
   const steps = ['Se situationen', 'Vælg dit svar', 'Forstå reglen', 'Hvad husker du?'].map((s, i) => `<li><b>${i + 1}</b>${s}</li>`).join('');
   const featured = missions.map(m => `<a class="feature-card" href="#mission:${esc(m.section)}"><span class="feature-ico" style="--c:${m.tint}">${ico(m.icon)}</span>
-      <span class="feature-tag">${esc(m.tag)}</span><strong>${esc(m.title)}</strong><small>${esc(m.description)}</small><span class="feature-meta">3 situationer + husketjek</span></a>`).join('');
+      <span class="feature-tag">${esc(m.tag)}</span><strong>${esc(m.title)}</strong><small>${esc(m.description)}</small><span class="feature-meta">3 situationer og 1 regel</span></a>`).join('');
   const rows = chapters.map((c, i) => {
     const total = c.sections.length, done = c.sections.filter(s => practised(s.id)).length;
     return `<li class="topic ${done === total ? 'is-done' : ''}"><a href="#mission:${esc(c.sections[0].id)}"><span class="topic-n">${i + 1}</span><div><strong>${esc(c.title)}</strong><span class="topic-bar"><i style="--p:${total ? done / total : 0}"></i></span><small>${esc(c.tagline)} <span class="tb-stripes" aria-hidden="true"></span> ${done}/${total} øvet</small></div></a><a class="topic-cards topic-cards--go" href="#mission:${esc(c.sections[0].id)}" aria-label="Øv ${esc(c.title)}">Øv</a></li>`;
   }).join('');
   return `<section class="missions" aria-labelledby="missions-title"><header class="screen-head"><a class="back-round" href="#practice" aria-label="Tilbage til Øvelser">${ICON.back}</a><h1 id="missions-title">Hvad vil du øve?</h1></header>
-    <div class="mission-intro">${renderCast('sneglen', { size: 'sm', priority: true })}<div><strong>Korte runder. Regler, der sidder.</strong><small>Tre situationer, og til sidst „Hvad husker du?“. Forklaringen får du efter hvert svar. Det, du er usikker på, kommer igen senere. Ingen point for fart.</small></div></div>
+    <div class="mission-intro">${renderCast('sneglen', { size: 'sm', priority: true })}<div><strong>Korte øvelser, der bliver siddende</strong><small>Hver øvelse er tre situationer, og til sidst henter du en regel frem uden hjælp. Du får forklaringen efter hvert svar, og det, du er usikker på, kommer igen senere. Du får ikke point for at være hurtig.</small></div></div>
     <ol class="mission-steps" aria-label="Sådan øver du">${steps}</ol>
     <h2 class="list-label">ANBEFALET</h2><div class="feature-grid">${featured}</div>
     <h2 class="list-label">ALLE EMNER</h2><ol class="topic-list">${rows}</ol>
@@ -89,7 +89,7 @@ export function renderMissions({ missions, chapters, practised, due }) {
     </div></section>`;
 }
 
-/* ---------------- Prøve: start + your history ---------------- */
+/* Prøve: start + your history */
 function when(at, now = Date.now()) {
   const d = new Date(at), n = new Date(now), day = 864e5;
   const diff = Math.floor((new Date(n.toDateString()) - new Date(d.toDateString())) / day);
@@ -97,7 +97,7 @@ function when(at, now = Date.now()) {
   if (diff < 7) return d.toLocaleDateString('da-DK', { weekday: 'long' }).replace(/^./, c => c.toUpperCase());
   return d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short' });
 }
-/** where the learner stands, as the manual's three-step traffic light: red not started, amber under way, green ready */
+/** hvor den lærende står, som manualens tre-trins trafiklys: rød ikke startet, gul i gang, grøn klar */
 function examSignal(history, limit) {
   const last = history.at(-1);
   const [light, still, title, line] = !last ? [1, 'red', 'Ikke startet endnu','Tag din første øveprøve, så ved du, hvor du står.']
@@ -125,25 +125,25 @@ export function renderExamStart({ history, saved, total = 25, minutes = 25, limi
   </section>`;
 }
 
-/* ---------------- Alle emner (Atlas) ---------------- */
+/* Alle emner (Atlas) */
 export function renderTopics({ units, chapters, activeUnitId }) {
   const items = units.map((u, i) => {
     const nodes = u.nodes || [], done = nodes.filter(n => n.lessonComplete).length, p = nodes.length ? done / nodes.length : 0;
     const ch = chapters.find(c => c.id === u.id);
     return `<li class="topic ${u.id === activeUnitId ? 'is-active' : ''} ${p === 1 ? 'is-done' : ''}"><a href="#home:${esc(u.id)}" data-journey-sound="node"><span class="topic-n">${i + 1}</span><div><strong>${esc(u.title)}</strong><span class="topic-bar"><i style="--p:${p}"></i></span><small>${done}/${nodes.length} lektioner${ch ? ` <span class="tb-stripes" aria-hidden="true"></span> <span class="topic-read">${ch.sections.length} regelkort</span>` : ''}</small></div></a>${ch ? `<a class="topic-cards" href="#chapter:${esc(ch.id)}" aria-label="Læs regelkortene for ${esc(u.title)}">Læs</a>` : ''}</li>`;
   }).join('');
-  return `<section class="topics" aria-labelledby="topics-title"><header class="screen-head"><a class="back-round" href="#home" aria-label="Tilbage til din rute">${ICON.back}</a><h1 id="topics-title">Alle emner</h1></header>
+  return `<section class="topics" aria-labelledby="topics-title"><header class="screen-head"><a class="back-round" href="#home" aria-label="Tilbage til Lær">${ICON.back}</a><h1 id="topics-title">Alle emner</h1></header>
     <div class="search-box">${'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'}<input id="theory-search" type="search" autocomplete="off" placeholder="Søg fx STOP, vigepligt eller dæk" aria-label="Søg i alle regelkort"></div>
     <div id="theory-results"><ol class="topic-list">${items}</ol></div></section>`;
 }
 
-/* ---------------- Profil ---------------- */
+/* Profil */
 const WHEN_TEXT = { '2w': 'Inden for 2 uger', '1m': 'Om ca. 1 måned', '3m': 'Om 2–3 måneder', '?': 'Ingen dato endnu' };
-// Google's own "G" (their sign-in button guidelines ask for it) and a line envelope
+// Googles eget "G" (deres retningslinjer for login-knapper kræver det) og et linjekuvert
 const GOOGLE_G = '<svg class="acc-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const MAIL = '<svg class="acc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>';
 
-/** "Gem din fremgang" / "Din konto" on the profile. Empty while login is not set up. */
+/** "Gem din fremgang" / "Din konto" på profilen. Tom, mens login ikke er sat op. */
 export function renderAccountPanel(s) {
   if (!s || s.state === 'off') return '';
   const err = s.error ? `<p class="acc-error" role="alert">${esc(s.error)}</p>` : '';
@@ -161,7 +161,7 @@ export function renderAccountPanel(s) {
     <p class="acc-fine">Når du logger ind, gemmes din fremgang i din konto på Googles servere i EU. Chatten gemmes kun på enheden. Dine spørgsmål sendes til vores AI-tjeneste for at få svar.</p></section>`;
 }
 
-/** The sign-in buttons and e-mail form on their own: the profile panel, the intro's last step and the login gate share them. */
+/** Login-knapperne og e-mailformularen for sig selv: profilpanelet, introens sidste trin og login-porten deler dem. */
 export function renderAccountActions(s) {
   if (!s || s.state === 'off' || s.state === 'user') return '';
   const err = s.error ? `<p class="acc-error" role="alert">${esc(s.error)}</p>` : '';
@@ -199,7 +199,7 @@ export function renderProfile({ daily, lessonsDone, lessonsTotal, strengths, int
     ${renderAccountPanel(account)}
     <div class="tile-row"><div class="tile"><b class="tile-fire"><span class="chip-ico" data-rive="flame:${flameLevel(daily?.currentStreak || 0)}">${flameArt(flameLevel(daily?.currentStreak || 0))}</span>${daily?.currentStreak || 0}</b><small>${daily?.currentStreak === 1 ? 'dag' : 'dage'} i træk</small></div><div class="tile"><b>${lessonsDone}/${lessonsTotal}</b><small>lektioner</small></div></div>
     ${ready ? `<div class="panel ready-panel"><h2>Hvor klar er du?</h2><div class="ready-row"><span class="ready-gauge" data-rive="gauge:${ready.pct}" aria-hidden="true"></span>${ready.pct > 0 && ready.pct < 10 ? '<b class="ready-early">Lige startet</b>' : `<b>${ready.pct} %</b>`}<span class="ready-bar" role="img" aria-label="${ready.pct} procent klar"><i style="--p:${ready.pct / 100}"></i></span></div>
-      <p>${ready.ok} af ${ready.total} regelkort sidder: dit seneste svar på dem var rigtigt. ${ready.passes >= 2 ? 'Og mindst 2 af dine 3 seneste øveprøver er bestået.' : 'Få 2 af dine 3 seneste øveprøver bestået, så er du også klar til prøveformatet.'}</p><small>Appens egen vurdering, ikke en garanti for den rigtige prøve.</small>${hardAfsnit(ready.afsnit)}</div>` : ''}
+      <p>${ready.ok} af ${ready.total} regelkort sidder: dit seneste svar på dem var rigtigt. ${ready.passes >= 2 ? 'Og du har været inden for grænsen i mindst 2 af dine 3 seneste øveprøver.' : 'Kom inden for grænsen i 2 af dine 3 seneste øveprøver, så er du også klar til prøveformatet.'}</p><small>Appens egen vurdering, ikke en garanti for den rigtige prøve.</small>${hardAfsnit(ready.afsnit)}</div>` : ''}
     <div class="panel"><h2>Denne uge</h2><ol class="week">${week}</ol></div>
     <div class="panel"><h2>Styrker og svagheder</h2><ul class="sw">${bars}</ul></div>
     <a class="set-row set-row--link" href="#start:1"><span>Prøvedato</span><small>${esc(WHEN_TEXT[intro?.when] || 'Vælg')}${examDays !== null ? ` <span class="tb-stripes" aria-hidden="true"></span> ${examDays} dage` : ''}</small></a>

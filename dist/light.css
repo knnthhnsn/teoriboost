@@ -1,34 +1,34 @@
-/* Light theme extras. html[data-theme="light"] is set before the first paint (index.html) and by theme.js.
-   The palette is the design manual's (redesign.css :root): 60 % white and light grey, 25 % signal yellow, 10 % asphalt.
-   This file adds the page gradient (white that cools into light grey; yellow is kept for deliberate, solid
-   surfaces, never a wash), glass chrome over it. */
+/* Ekstra til lyst tema. html[data-theme="light"] sættes før første maling (index.html) og af theme.js.
+   Paletten er designmanualens (redesign.css :root): 60 % hvid og lys grå, 25 % signalgul, 10 % asfalt.
+   Denne fil tilføjer sidens gradient (hvid, der kølner over i lys grå; gult beholdes til bevidste, massive
+   flader, aldrig som et slør) og glas-chrome ovenpå. */
 html[data-theme="light"]{
   --page:#F4F5F7;
 }
-/* faint asphalt-ink skid marks sweep across the lower right of the page, like the dark theme's white ones */
+/* svage skidmærker i asfaltblæk fejer hen over nederste højre del af siden, ligesom de hvide i det mørke tema */
 html[data-theme="light"] body,html[data-theme="light"] body.journey-surface{background:url("assets/road/skid-ink.webp") right -160px bottom -80px/1100px auto no-repeat,var(--grain-soft),var(--page)!important;background-attachment:fixed!important;background-size:1100px auto,200px 200px,auto!important}
 
-/* the logo: an ink tile with yellow stripes, like the app icon */
+/* logoet: en blækflise med gule striber, ligesom app-ikonet */
 html[data-theme="light"] .brand-mark{background:#1F2328!important;color:#FFD60A!important}
 
-/* the chrome is glass over the page gradient */
+/* chrome er glas over sidens gradient */
 html[data-theme="light"] .topbar{background:rgba(254,255,237,0.62)!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:rgba(31,35,40,.08)}
 html[data-theme="light"] .mobile-nav,html[data-theme="light"] #mobile-nav{background:rgba(255,255,255,0.85)!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 
-/* the intro in both themes: the cover is the manual's grainy yellow with signal stripes (start.css), the steps are
-   white app pages */
+/* introen i begge temaer: forsiden er manualens kornede gule med signalstriber (start.css), og trinene er
+   hvide app-sider */
 html[data-theme] body.start-mode{background:var(--grain-ink) 0 0/200px 200px,#FFD60A!important;color:#1F2328}
 html[data-theme] body.start-mode:has(.start-step){background:#FFFFFF!important}
 
 
-/* the button docks at the bottom of a lesson and the intro steps are no white cards: they fade into the page */
+/* knappen docker nederst i en lektion, og introtrinene er ikke hvide kort: de smelter ind i siden */
 html[data-theme="light"] .journey-control-dock:not(.journey-lesson-done *){background:linear-gradient(rgba(239,241,245,0),#F4F5F7 34%)!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 html[data-theme] .step-foot{background:linear-gradient(rgba(255,255,255,0),#FEFFED 30%)}
-/* text on the yellow cover: the grey and blue inks darken until they read on yellow (4.5:1) */
+/* tekst på den gule forside: de grå og blå blækfarver mørkner, til de kan læses på gult (4.5:1) */
 html[data-theme] body.start-mode:not(:has(.start-step)),html[data-theme] body.start-mode .start-hero{--muted:#4A4127;--blue-ink:#1F2328;--good-ink:#2F6F00;--bad-ink:#D42F2F}
 
-/* Flat UI interiors are solid manual colours: opacity/gloss must not invent new fills.
-   Approved road, Lær poster textures/gradients, scene assets and car art stay intact. */
+/* Flade UI-interiører er massive manualfarver: opacitet og glans må ikke skabe nye fyldfarver.
+   Godkendt vej, Lær-plakatens teksturer og gradienter, scenens aktiver og bilkunsten forbliver intakte. */
 html[data-theme="light"] .topbar,html[data-theme="light"] #mobile-nav{background:#FFFFFF!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme="dark"] .topbar,html[data-theme="dark"] #mobile-nav{background:#1F2328!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme] body :is(.practice-signal-go,.mybil-tab.is-active,#mobile-nav a.active .nav-tile,.sidebar .nav-item.active .nav-tile,.mybil-dream){background-image:none!important}

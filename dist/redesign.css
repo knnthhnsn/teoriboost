@@ -1,31 +1,31 @@
-/* Redesign layer: bright, white, Duolingo-like. Loaded last; it re-tokens the existing styles and adds the cast.
-   The yellow logo colour (#FFD60A) is the primary; signal colours are bright and saturated.
-   Fonts: Rubik (display) and Atkinson Hyperlegible (text), both SIL OFL, served locally. */
+/* Redesign-laget: lyst, hvidt og Duolingo-agtigt. Indlæses sidst; det skifter tokens i de eksisterende stilarter og tilføjer castet.
+   Logoets gule farve (#FFD60A) er den primære farve; signalfarverne er klare og mættede.
+   Skrifttyper: Rubik (overskrifter) og Atkinson Hyperlegible (brødtekst), begge SIL OFL, serveret lokalt. */
 @font-face{font-family:Rubik;src:url('assets/fonts/rubik-var.woff2') format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Atkinson;src:url('assets/fonts/atkinson-700.woff2') format('woff2');font-weight:700;font-display:swap}
-/* Many older rules name Barlow/DM/Plex directly. Re-pointing those family names to the new files swaps the
-   type everywhere at once (later @font-face rules win for the same family and weight). */
+/* Mange ældre regler nævner Barlow/DM/Plex direkte. Når familienavnene peges om til de nye filer, skiftes skriften
+   alle steder på én gang (senere @font-face-regler vinder for samme familie og vægt). */
 @font-face{font-family:Barlow;src:url('assets/fonts/rubik-var.woff2') format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:DM;src:url('assets/fonts/atkinson-400.woff2') format('woff2');font-weight:100 600;font-display:swap}
 @font-face{font-family:DM;src:url('assets/fonts/atkinson-700.woff2') format('woff2');font-weight:601 1000;font-display:swap}
 @font-face{font-family:Plex;src:url('assets/fonts/atkinson-400.woff2') format('woff2');font-weight:100 600;font-display:swap}
 @font-face{font-family:Plex;src:url('assets/fonts/atkinson-700.woff2') format('woff2');font-weight:601 1000;font-display:swap}
-/* Anything still asking for a monospace face gets the text face (no typewriter labels in the new design). */
+/* Alt der stadig beder om en monospace-skrift, får brødtekstskriften (ingen skrivemaskine-labels i det nye design). */
 code,kbd,samp,.mono,[class*="mono"],.turn-entry small,.turn-kicker,.turn-replay-status,.turn-scene-tag,.turn-shell b,.journey-week small{font-family:var(--font-text)!important}
 
 :root{
   color-scheme:light;
   /* neutrals */
   --bg:#F4F5F7;--panel:#FFFFFF;--panel2:#F4F5F7;--ink:#1F2328;--muted:#5F656D;--line:#E3E5E8;--line-strong:#C2CCD6;
-  /* brand: the logo's yellow is the primary fill; text on it is ink */
+  /* brand: logoets gule er den primære fyldfarve; tekst på den er ink */
   --accent:#FFD60A;--accent-ink:#1F2328;--accent-shadow:#C9A200;--acid:#FFD60A;
-  /* signals (text-safe variants on white) */
+  /* signaler (tekstsikre varianter på hvid) */
   --good:#58CC02;--good-ink:#2F6F00;--good-bg:#E8FBD5;
   --bad:#FF4B4B;--bad-ink:#D42F2F;--bad-bg:#FFE5E5;
   --blue:#1F2328;--blue-ink:#1F2328;--orange:#FF9600;--purple:#1F2328;
   --pink:var(--bad-ink);--cyan:var(--blue-ink);--amber:var(--orange);
-  /* text-safe stand-ins for theme colours the old dark design used as text */
+  /* tekstsikre erstatninger for temafarver, som det gamle mørke design brugte som tekst */
   --acid-text:#4A4127;--on-accent:#1F2328;--amber-text:#FF9600;
   --radius:18px;
   --font-display:Rubik,'Arial Rounded MT Bold',Arial,sans-serif;
@@ -40,7 +40,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size
 ::selection{background:var(--accent);color:var(--accent-ink)}
 a.text-link,.text-link{color:var(--blue-ink)}
 
-/* Micro labels were 8–10px monospace; keep the label idea, make it readable. */
+/* Mikrolabels var 8–10 px monospace; behold labelideen, men gør dem læsbare. */
 .mono,.eyebrow,.journey-kicker,.answer-note,.sidebar-label,.top-strap,.card-tag,.card-top,.card-bottom,
 .section-head .eyebrow,.stat-label,.journey-path-count,.scene-caption{font-family:var(--font-text)!important;font-size:12px!important;letter-spacing:.06em!important;font-weight:700;color:var(--muted)}
 .small,small{font-size:13px}
@@ -52,7 +52,7 @@ a.text-link,.text-link{color:var(--blue-ink)}
 /* Chrome */
 .topbar{background:#FFFFFF!important;border-bottom:2px solid var(--line)}
 .brand{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-/* The logo stays exactly as before: yellow, skewed /// in the original typeface (styles.css). */
+/* Logoet forbliver præcis som før: gult, skråt /// i den oprindelige skrift (styles.css). */
 @font-face{font-family:LogoBarlow;src:url('assets/fonts/heading-bold.ttf') format('truetype');font-weight:800;font-display:swap}
 .brand-mark{font-family:LogoBarlow,Impact,sans-serif!important}
 .sidebar{border-right:2px solid var(--line);background:#FFFFFF}
@@ -74,7 +74,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .choice-btn{border-radius:12px;font-family:var(--font-display);font-weight:700;font-size:14px!important;background:#FFFFFF;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .choice-btn.selected{background:#FFD60A;color:#1F2328;border-color:#C9A200;box-shadow:0 3px 0 #C9A200}
 
-/* Cards: white with a grey edge and a pressed bottom, like physical tiles */
+/* Kort: hvide med en grå kant og en trykket bundkant, som fysiske fliser */
 .question-panel,.feedback,.journey-path,.journey-details,.journey-next-copy,.exam-intro,.learning-note,.chapter-card,.mission-card,
 .result-row,.article-section,.statement,.journey-daily-bar,.stat-strip,.route-strip,.exam-art,.journey-statement-panel{
   border-radius:var(--radius);background:#FFFFFF;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
@@ -89,16 +89,16 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .journey-progress-meter,.journey-progress-meter i{border-radius:99px}
 .journey-progress-meter{background:var(--panel2)}.journey-progress-meter i{background:var(--good)}
 
-/* Modules that scope their own colour variables (built for the old dark theme). */
+/* Moduler der har egne farvevariabler (bygget til det gamle mørke tema). */
 .journey-surface{--bg:#F4F5F7;--panel:#FFFFFF;--panel2:var(--panel2-root,#F4F5F7);--line:#E3E5E8;--muted:#5F656D;--ink:#1F2328;background:#F4F5F7}
 .garage-page{--garage-orange:#3A434C;--garage-blue:#0A7BBF;--garage-ink:#1F2328}
 .turn-shell{--turn-lime:#FFD60A;--turn-cyan:#4A4127}
-/* "Du er kørelæreren": its --judge-white was the text colour on the dark scene. */
+/* "Du er kørelæreren": dens --judge-white var tekstfarven på den mørke scene. */
 .judge.judge{--judge-white:#1F2328;--judge-coral:#D42F2F;--judge-yellow:#3A434C;--judge-mint:#2F6F00}
 .judge__intro p{background:#FFFFFF!important;color:var(--ink)!important;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .judge__start{background:var(--accent)!important;color:var(--accent-ink)!important;box-shadow:0 4px 0 var(--accent-shadow)!important;border:0!important;font-family:var(--font-display);font-weight:700}
 
-/* Mobile-first type scale: big display headings were sized for desktop. */
+/* Mobil-først typeskala: store displayoverskrifter var skaleret til desktop. */
 @media (max-width:700px){
   #main h1{font-size:clamp(28px,8.5vw,36px)!important;line-height:1.08}
   #main h2{font-size:clamp(22px,6.8vw,28px)!important;line-height:1.12}
@@ -106,7 +106,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
   .exam-art .display{font-size:clamp(52px,17vw,72px)!important}
 }
 
-/* Missions: no glow bleeding into the cards; the STOP sign keeps its condensed sign lettering. */
+/* Missions: ingen glød der flyder ind i kortene; STOP-skiltet beholder sin kondenserede skiltskrift. */
 .stop-sign{font-family:LogoBarlow,Impact,sans-serif!important;filter:none!important;overflow:hidden}
 .mission-card::before,.mission-card::after,.mission-card .card-art::before,.mission-card .card-art::after{background:none!important;box-shadow:none!important;filter:none!important}
 .mission-card .card-art,.mission-card .card-art *{filter:none!important}
@@ -115,7 +115,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .section-head{flex-wrap:wrap;gap:6px 12px}
 .section-head .text-link{font-family:var(--font-text)!important;font-weight:700;font-size:14px!important;white-space:nowrap}
 
-/* Chapter colours are bright neons; as text on white they are darkened to stay readable. */
+/* Kapitelfarverne er klare neonfarver; som tekst på hvid er de mørkere, så de stadig er læsbare. */
 .chapter-card .chapter-number,.chapter-card .mono{color:color-mix(in srgb,var(--card-color,#1F2328) 50%,#0F1215)!important}
 .mobile-nav .nav-item.active .nav-label,.mobile-nav .nav-item[aria-current="page"] .nav-label{color:var(--ink)!important}
 .mobile-nav .nav-label{color:var(--muted)}
@@ -125,7 +125,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .exam-art .display,.exam-art .display span{color:var(--ink)!important}
 .exam-art{background:#FFD60A!important;border-color:var(--accent-shadow)!important;box-shadow:0 4px 0 var(--accent-shadow)!important}
 
-/* ---------- Cast ---------- */
+/* Cast */
 .cast{margin:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 12px;min-width:0;max-width:100%}
 .art-scene:has(.cast){position:static!important;inset:auto!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;margin:0 0 14px}
 .art-note:has(.cast){display:block}
@@ -144,7 +144,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 @keyframes cast-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
 @keyframes cast-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
 
-/* ---------- Home ---------- */
+/* Home */
 .home-hello{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin:4px 0 18px;padding:20px 22px 0;
   background:#FFFFFF;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:24px;overflow:hidden}
 .home-hello .cast{align-items:flex-end}
@@ -173,18 +173,18 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
   .home-hello .cast-bubble{margin-bottom:18px;font-size:14px}
 }
 
-/* ---------- Feedback with cast ---------- */
+/* Feedback med figurer */
 .feedback-cast{display:flex;align-items:flex-end;gap:10px;margin:2px 0 12px}
 .feedback-cast .cast-bubble{margin-bottom:10px}
 .journey-feedback-tray .feedback-cast{margin-top:4px}
 .feedback .gag .art-asset,.journey-coach .art-asset{display:none}
 
 .exam-jump .jump-btn{font-size:13px!important;font-family:var(--font-display)}
-/* The humour toggle is dimmed during the exam; keep its label readable (WCAG AA) instead of fading it. */
+/* Humør-knappen dæmpes under prøven; hold dens label læsbar (WCAG AA) i stedet for at lade den blegne. */
 .mode-toggle{opacity:1!important}.mode-toggle b{color:var(--good-ink)}
 .mode-toggle[aria-disabled="true"],.mode-toggle:disabled{filter:none}
 
-/* Narrow phones: Rubik is wider than the old condensed face. */
+/* Smalle telefoner: Rubik er bredere end den gamle kondenserede skrift. */
 @media (max-width:400px){
   .brand{font-size:17px!important;gap:5px!important}.topbar{gap:6px;padding:0 10px}
   .top-actions{gap:6px}.top-actions .mode-toggle{padding:6px 8px}
@@ -195,7 +195,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
   .chapter-card .chapter-number{font-size:34px!important}
 }
 
-/* ---------- Boosters + Min bil ---------- */
+/* Boosters + Min bil */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .booster-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:999px;background:#FFFFFF;border:2px solid var(--line);
   box-shadow:0 3px 0 var(--line);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
@@ -203,7 +203,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .booster-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .booster-chip--big{font-size:20px;padding:6px 16px 6px 10px}
 .booster-chip--big .booster-icon{width:26px;height:26px}
-/* Mobile-first top bar: logo, Boosters, settings. Humour and sound live in settings. */
+/* Mobil-først topbar: logo, Boostere, indstillinger. Humor og lyd ligger i indstillinger. */
 @media (max-width:700px){#humor-toggle,#sound-toggle{display:none!important}}
 
 .mybil{max-width:760px;margin:0 auto}
@@ -231,7 +231,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .mybil-item-name,.mybil-base span{font-family:var(--font-display);font-weight:700;font-size:15px}
 .mybil-subtitle{margin:22px 0 10px}
 .mybil-earn{margin:18px 0 0;color:var(--muted);font-size:14px}
-/* Free colours: a coloured shape cut by the mask, with the mask's grey shading multiplied on top. */
+/* Frie farver: en farvet form skåret af masken, med maskens grå skygge lagt oven på med multiply. */
 .mybil-stage,.mybil-thumb,.road-car{isolation:isolate}
 .mybil-tint{position:absolute;inset:0;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
 .mybil-shade{mix-blend-mode:multiply}
@@ -251,7 +251,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .mybil-plate-input input{min-height:48px;font:800 22px var(--font-display);letter-spacing:.1em;text-transform:uppercase;padding:0 14px;max-width:240px}
 .mybil-extra{min-height:96px;justify-content:center}
 
-/* ---------- Exam ---------- */
+/* Exam */
 .exam-cast{margin:0 0 18px}
 .result-hero .cast{justify-content:center;margin:0 auto 10px}
 @media (max-width:360px){
@@ -261,7 +261,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
   .topbar .brand{min-width:0}
 }
 
-/* Min bil: what is on the car right now, each with an x; and the stock tile first in every tab */
+/* Min bil: det der er på bilen lige nu, hver med et x; og lagerfliden først i alle faner */
 .mybil-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;max-width:520px}
 .mybil-on-label{flex-basis:100%;text-align:center;font:800 12px var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mybil-on-empty{color:var(--muted);font-size:14px}
@@ -273,7 +273,7 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .mybil-stock.is-on{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);background:#FFFFFF}
 .mybil-stock.is-on small{color:var(--ink)}
 
-/* Manual-scale foreground roles; yellow fill and dark-yellow text are separate. */
+/* Forgrundsroller i manual-skala; gul fyld og mørkegul tekst er adskilte. */
 .brand-dot{display:inline-block!important;color:#FFD60A!important;font:inherit!important;vertical-align:baseline;margin:0}
 .mh-eyebrow,.garage-joke .mono,.jp-done-goal .ui-ico,.turn-done-art>span,.turn-entry__mark,.turn-entry>b,.voice-ai-badge{color:var(--acid-text,#4A4127)}
 .voice-read[aria-pressed=true],.judge__voice[aria-pressed=true]{color:var(--blue-ink,#0A7BBF)}
@@ -285,6 +285,6 @@ select,input{background:#FFFFFF;color:var(--ink);border:2px solid var(--line)!im
 .chat-dot{background:#FFD60A;box-shadow:0 0 0 0 rgba(255,214,10,.5)}
 @keyframes online{70%{box-shadow:0 0 0 7px rgba(255,214,10,0)}100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}}
 
-/* Feedback is identified by the existing drawn icon and its status label. */
+/* Feedback identificeres af det eksisterende tegnede ikon og dets statuslabel. */
 .journey-feedback-tray.correct .journey-feedback-summary>span,.journey-feedback-tray.correct .journey-feedback-summary strong{color:var(--good-ink)}
 .journey-feedback-tray.repair .journey-feedback-summary>span,.journey-feedback-tray.repair .journey-feedback-summary strong{color:var(--bad-ink)}

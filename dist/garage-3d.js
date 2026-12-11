@@ -210,11 +210,11 @@ export async function mountCar3d(stage, { interactive = true, zone = '' } = {}) 
         const d = cam.x * a.n[0] + cam.y * a.n[1] + cam.z * a.n[2];
         if (d > bestDot) { bestDot = d; best = v3.clone(); }
       }
-      const away = z !== 'documents' && bestDot < (z === 'cockpit' ? -0.35 : 0.05); // the papers float beside the car: their number must always stay reachable
+      const away = z !== 'documents' && bestDot < (z === 'cockpit' ? -0.35 : 0.05); // papirerne flyder ved siden af bilen: deres nummer skal altid kunne nås
       pin.classList.toggle('is-away', away);
       if (best) {
         best.project(camera);
-        const clamp = v => Math.max(7, Math.min(93, v)), px = clamp((best.x * 0.5 + 0.5) * 100), py = clamp((-best.y * 0.5 + 0.5) * 100); // off-screen anchors park at the edge instead of vanishing
+        const clamp = v => Math.max(7, Math.min(93, v)), px = clamp((best.x * 0.5 + 0.5) * 100), py = clamp((-best.y * 0.5 + 0.5) * 100); // ankre uden for billedet stilles ved kanten i stedet for at forsvinde
         pin.style.left = px + '%'; pin.style.top = py + '%';
         pin.classList.toggle('gx-pin--l', px > 58); pin.classList.toggle('gx-pin--r', px <= 58);
         pin.classList.remove('gx-pin--b');

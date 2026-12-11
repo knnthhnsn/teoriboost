@@ -1,5 +1,5 @@
-// Keep optional engines off the first Lær request path. A failed request is
-// retryable; every caller still runs its existing text/diagram fallback.
+// Hold valgfrie motorer væk fra den første Lær-anmodning. En mislykket anmodning kan
+// forsøges igen; alle kaldere kører stadig deres eksisterende tekst-/diagram-reserve.
 let threeRequest;
 export function loadThree() {
   if (window.THREE) return Promise.resolve(true);
@@ -24,8 +24,8 @@ export function loadThree() {
   return threeRequest;
 }
 
-// Preserve stop-on-navigation while an optional voice manifest is downloading.
-// The audio element and narration controls are still owned by voice.js.
+// Bevar stop ved navigation, mens et valgfrit stemmemanifest hentes.
+// Lydelementet og oplæsningsknapperne ejes stadig af voice.js.
 export function createLazyNarrator({createNarrator, loadPack = () => import('./voice-pack.js'), ...options}) {
   let narrator, request, generation = 0, disposed = false;
   return {

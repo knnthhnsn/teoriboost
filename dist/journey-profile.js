@@ -8,7 +8,7 @@ export function chooseDailyGoal(profile, goal, at = Date.now()) {
   return {...profile,journey:setDailyGoal(profile?.journey,goal),journeyGoalAt:validTime(at)&&at>0?at:Date.now()};
 }
 
-// Repair onboarding choices saved before goals carried their own sync timestamp.
+// Reparer onboarding-valg, der blev gemt, før mål fik deres eget synkroniseringstidspunkt.
 export function reconcileIntroGoal(profile, intro = {}, now = Date.now()) {
   const goal=Number(intro.goal ?? (intro.done?2:NaN));
   if(![1,2,3].includes(goal))return profile;
@@ -17,7 +17,7 @@ export function reconcileIntroGoal(profile, intro = {}, now = Date.now()) {
   return chooseDailyGoal(profile,goal,introAt||now);
 }
 
-// Content-aware replay belongs to the player; this boundary only bounds persisted data.
+// Indholdsbevidst genafspilning hører hjemme i afspilleren; denne grænse begrænser kun de gemte data.
 export function restoreJourneySessions(raw) {
   const sessions = {};
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return sessions;
@@ -43,7 +43,7 @@ export function restoreJourneySessions(raw) {
         ui.feedback={questionId:f.questionId,order:Array.isArray(f.order) && f.order.length === 4 ? f.order.slice(0,4) : null,answers:response(f.answers),correct:f.correct,stage:f.stage};
       }
       sessions[id]={session,ui,updatedAt:value.updatedAt};
-    } catch { /* Only the invalid transient session is dropped. */ }
+    } catch { /* Kun den ugyldige, midlertidige session fjernes. */ }
   }
   return sessions;
 }
@@ -72,7 +72,7 @@ export function mergeJourneyProfile(remote, local) {
   return {journey,journeyGoalAt:newestGoal.journeyGoalAt,journeySessions,turnLab:mergeTurnProfile(a.turnLab,b.turnLab)};
 }
 
-// A later non-assessment is no evidence against an earlier demonstrated answer.
+// Et senere ikke-svar er ingen modbevisning af et tidligere vist svar.
 export function mergeAssessmentRecords(remote = {}, local = {}) {
   const records={...remote,...local};
   const union=(a,b)=>[...new Set([...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])])];

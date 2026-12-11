@@ -1,4 +1,4 @@
-/* Lesson summary on "Lektion klaret" and the "Hvorfor er det rigtigt?" control. Tokens only; every result is shape + word. */
+/* Lektionsopsummering ved "Lektion klaret" og kontrollen "Hvorfor er det rigtigt?". Kun tokens; hvert resultat er form + ord. */
 .ls{display:grid;gap:12px;margin:4px 0 0;padding:16px;border-radius:20px;background:var(--panel);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);text-align:left;color:var(--ink);min-width:0}
 .ls-title{margin:0;font:900 20px/1.1 var(--font-display);color:var(--ink);letter-spacing:-.01em}
 .ls-sub{margin:4px 0 0;font:900 16px/1.2 var(--font-display);color:var(--ink)}
@@ -19,7 +19,7 @@
 .ls-talk .cast-img{width:84px!important}
 .ls-talk .talk-bubble{flex:1;min-width:0;margin:0 0 6px}
 
-/* the control itself: used in the lesson answer tray, the summary and anywhere an answer is shown */
+/* selve kontrollen: brugt i lektionens svarbakke, i opsummeringen og alle steder, hvor et svar vises */
 .why{margin:4px 0;border-radius:14px;border:2px solid var(--line-strong);background:var(--panel);color:var(--ink);text-align:left}
 .why>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;cursor:pointer;font:700 15px/1.3 var(--font-text);color:var(--ink);list-style:none}
 .why>summary::-webkit-details-marker{display:none}
@@ -34,7 +34,7 @@
 .ls a:focus-visible,.ls summary:focus-visible,.why a:focus-visible,.why summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.why>summary::after{transition:transform .18s ease}}
 @media(max-width:380px){.ls{padding:14px 12px}}
-/* inside a "Det skal du gentage" card the control is flat, so the card does not hold a box in a box */
+/* i et "Det skal du gentage"-kort er kontrollen flad, så kortet ikke får en boks i en boks */
 .ls-repeat .why{margin:8px 0 0;border:0;border-top:2px solid var(--line-strong);border-radius:0;background:transparent}
 .ls-repeat .why>summary,.ls-repeat .why-body{padding-left:0;padding-right:0}
 @media(max-width:380px){.ls-talk .cast-img{width:56px!important}}

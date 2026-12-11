@@ -1,5 +1,5 @@
-// "Spørg Sneglen": the chat screen. Streams answers from /api/chat (Server-Sent Events) and renders the
-// agent's actions (rule cards, quizzes, next steps) as cards. History stays on this device only.
+// "Spørg Sneglen": chatskærmen. Streamer svar fra /api/chat (Server-Sent Events) og viser
+// agentens handlinger (regelkort, quizzer, næste skridt) som kort. Historikken bliver kun på denne enhed.
 import { renderCast } from './cast.js';
 import { QUESTIONS } from './content.js';
 import { LESSONS } from './lessons.js';
@@ -18,7 +18,7 @@ const SUGGEST = ['Hvornår har jeg ubetinget vigepligt?', 'Forklar hajtænder p�
 export function loadChat(store = globalThis.localStorage) { try { const v = JSON.parse(store.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } }
 export function saveChat(list, store = globalThis.localStorage) { try { store.setItem(KEY, JSON.stringify(list.slice(-30))); } catch {} }
 
-/** Tiny, safe markdown: **bold**, lists, paragraphs, and http(s) links only. Everything else is escaped. */
+/** Lille, sikker markdown: **fed**, lister, afsnit og kun http(s)-links. Alt andet bliver escaped. */
 export function md(text) {
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
@@ -82,7 +82,7 @@ export function renderChat({ history }) {
   </section>`;
 }
 
-/** Wires the chat screen. Returns a dispose function. */
+/** Kobler chatskærmen op. Returnerer en dispose-funktion. */
 export function mountChat(root, { context = () => ({}), sound = () => {}, initial = '', accessHeaders = async () => ({}),
   identity = () => ({}), subscribeIdentity = () => () => {}, onGuestLimit = () => { location.hash = '#profil'; },
   onPremiumLimit = () => { location.hash = '#profil'; }, fetcher = globalThis.fetch, usage = createAiUsage() } = {}) {
@@ -98,10 +98,11 @@ export function mountChat(root, { context = () => ({}), sound = () => {}, initia
     const who = currentIdentity(), quota = usage.view(who);
     let html = '';
     if (quota.remaining === 0) {
-      if (quota.tier === 'guest') html = `<span>Log ind, så kan du stille ${AI_CONFIG.dailyLimits.free} spørgsmål om dagen</span><button type="button" data-chat-login>Log ind</button>`;
-      else if (quota.tier === 'free' && who.paymentsEnabled) html = `<span>Dagens ${quota.limit} spørgsmål er brugt. Med Premium får du ${AI_CONFIG.dailyLimits.premium} om dagen.</span><button type="button" data-chat-premium>Se Premium</button>`;
+      if (quota.tier === 'guest') html = `<span>Log ind og få ${AI_CONFIG.freeLifetimeLimit} gratis spørgsmål i alt.</span><button type="button" data-chat-login>Log ind</button>`;
+      else if (quota.tier === 'free' && who.paymentsEnabled) html = `<span>Du har brugt dine ${quota.limit} gratis spørgsmål. Med Premium får du ${AI_CONFIG.dailyLimits.premium} om dagen.</span><button type="button" data-chat-premium>Se Premium</button>`;
+      else if (quota.tier === 'free') html = `<span>Du har brugt dine ${quota.limit} gratis spørgsmål.</span>`;
       else html = `<span>Dagens ${quota.limit} spørgsmål er brugt. Kom igen i morgen.</span>`;
-    } else if (quota.remaining <= 2) html = `<span>${quota.remaining} spørgsmål tilbage i dag</span>`;
+    } else if (quota.remaining <= 2) html = `<span>${quota.remaining} ${quota.tier === 'free' ? 'gratis spørgsmål tilbage' : 'spørgsmål tilbage i dag'}</span>`;
     if (quotaNote.innerHTML !== html) quotaNote.innerHTML = html;
     send.disabled = !ctrl && quota.remaining === 0;
   }
@@ -124,8 +125,8 @@ export function mountChat(root, { context = () => ({}), sound = () => {}, initia
     let live, userNode, ai, paint, response;
     try {
       let headers, who, stable = false;
-      // Token retrieval is asynchronous: never associate one account's token with
-      // a different account's local quota after a login or logout during the await.
+      // Hentning af token er asynkron: et token fra én konto må aldrig knyttes til
+      // en anden kontos lokale kvote, hvis der logges ind eller ud undervejs i await.
       for (let attempt = 0; attempt < 2; attempt++) {
         const before = currentIdentity();
         headers = new Headers(await accessHeaders());

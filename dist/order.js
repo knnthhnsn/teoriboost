@@ -1,5 +1,5 @@
-// Ordering exercises: drag the steps into the right order (finger on the grip, mouse anywhere),
-// or move them with the arrow buttons. Results stay on this device.
+// Sorteringsøvelser: træk trinene i den rigtige rækkefølge (fingeren på grebet, musen overalt),
+// eller flyt dem med pilknapperne. Resultaterne bliver på denne enhed.
 import { SEQUENCES, shuffled, gradeOrder } from './sequences.js';
 import { CHAPTERS, SOURCES } from './content.js';
 import { ico } from './ui-icons.js';
@@ -34,7 +34,7 @@ export function renderOrder(id) {
   </section>`;
 }
 
-/** Wires one exercise. Returns a dispose function. */
+/** Kobler én øvelse op. Returnerer en dispose-funktion. */
 export function mountOrder(root, { sound = () => {} } = {}) {
   const seq = SEQUENCES.find(s => s.id === root.dataset.order); if (!seq) return () => {};
   const list = root.querySelector('.ord-items'), live = root.querySelector('[data-ord-live]'), result = root.querySelector('.ord-result'), check = root.querySelector('[data-ord-check]');
@@ -49,7 +49,7 @@ export function mountOrder(root, { sound = () => {} } = {}) {
   }
   const items = () => [...list.children];
   function number() { items().forEach((li, i) => { li.querySelector('.ord-n').textContent = i + 1; li.setAttribute('aria-label', `Plads ${i + 1}: ${seq.steps[li.dataset.step]}`); }); }
-  /** FLIP: let the items that moved glide to their new place. */
+  /** FLIP: lad de elementer, der er flyttet, glide hen til deres nye plads. */
   function animateFrom(before) {
     if (still()) return;
     for (const li of items()) { const b = before.get(li); if (b == null || li === drag?.item) continue; const d = b - li.getBoundingClientRect().top; if (!d) continue;
@@ -64,7 +64,7 @@ export function mountOrder(root, { sound = () => {} } = {}) {
 
   const onDown = e => {
     if (locked) return; const li = e.target.closest('.ord-item'); if (!li || e.target.closest('button')) return;
-    if (e.pointerType !== 'mouse' && !e.target.closest('.ord-grip')) return; // on touch, only the grip drags; the rest scrolls the page
+    if (e.pointerType !== 'mouse' && !e.target.closest('.ord-grip')) return; // på touch trækker kun grebet; resten scroller siden
     e.preventDefault(); try { li.setPointerCapture(e.pointerId); } catch {}
     drag = { item: li, startY: e.clientY, id: e.pointerId }; li.classList.add('is-drag'); list.classList.add('is-sorting'); sound('select');
   };

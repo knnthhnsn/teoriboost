@@ -1,8 +1,8 @@
 /* Kenneth's Figma composition (INBOX 12): one Sneglen, no travelling rail. */
 .learn{position:relative}
-/* Phone: Sneglen leans past the road panel's right edge and is cropped by clip-path, but clip-path only crops the
-   painting; the 190px box still counted as scrollable width (page 53px too wide at 390px, whole UI slid sideways).
-   Crop the box itself at the edge it is cropped against. clip, not hidden: no scroll container, sticky keeps working. */
+/* Telefon: Sneglen hælder ud over vejpanelets højre kant og bliver beskåret af clip-path, men clip-path beskærer kun malingen;
+   boksen på 190 px talte stadig som scrollbar bredde (siden var 53 px for bred ved 390 px, og hele UI'en gled sidelæns).
+   Beskær selve boksen ved den kant, den beskæres mod. clip, ikke hidden: ingen scroll-container, så sticky virker stadig. */
 @supports (overflow:clip){@media (max-width:1099px){.learn{overflow-x:clip}}}
 .learn>.learn-path-wrap{margin-right:0}
 .journey-route-first .journey-path{margin-right:0}
@@ -26,7 +26,7 @@ html[data-theme] body .learn-path-wrap .learn-poster-word{color:#1f2328!importan
 .mybil-road .road-car [data-layer].is-new,.mybil-road .road-car [data-layer].is-new + .mybil-shade{animation:layer-pop .7s var(--spring)}
 .mybil .mybil-on{justify-content:flex-start;max-width:none;margin:16px auto 0;padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--panel)}
 .mybil .mybil-on-label{text-align:left}
-/* Completed lessons are repeat routes, as in the source Figma frame. */
+/* Gennemførte lektioner er gentagelsesruter, som i den oprindelige Figma-ramme. */
 html[data-theme] body .learn-path-wrap .pn--done .pn-btn{background:#5f656d;border-color:#3A434C;color:#feffed;box-shadow:0 6px 0 #1F2328}
 html[data-theme] body .learn-path-wrap .pn--done .pn-btn svg{display:none}
 html[data-theme] body .learn-path-wrap .pn--done .pn-btn::before{content:"";width:34px;height:34px;background:url("assets/figma-road/review.svg") center no-repeat}
@@ -46,7 +46,7 @@ html[data-theme] body .learn-path-wrap .pn--done .pn-btn::before{content:"";widt
   .learn-path .pn-start{right:calc(50% + 52px)}
 }
 @media(max-width:699px){
-  /* The persistent navigation already offers Spørg AI; its duplicate floating
-     button must not sit over a full-width lesson sign. */
+  /* Den faste navigation tilbyder allerede Spørg AI; dens dobbelte flydende knap
+     må ikke ligge over et fuldbredde lektionsskilt. */
   html body:has(.learn) .ask-fab{display:none}
 }

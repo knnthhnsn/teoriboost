@@ -1,14 +1,14 @@
-// The situations a tour through the driving lesson can hold. Pure logic and text, no Three.js and no page,
-// so every rule can be tested on its own. A run of the lesson is one tour from a shuffled deck, which means
-// the same drive cannot be learned by heart: the player has to read each junction.
+// De situationer en tur gennem kørselslektionen kan indeholde. Ren logik og tekst, ingen Three.js og ingen side,
+// så hver regel kan testes alene. En kørsel af lektionen er én tur fra en blandet kortstak, hvilket betyder
+// at den samme kørsel ikke kan læres udenad: spilleren skal læse hvert kryds.
 import { carPoint, headingNorm, onRoute } from './drive-physics.js';
 
 export const SPEED_LIMIT = 50 / 3.6;     // m/s
-export const SPEED_GRACE = 3;            // seconds over the limit before it is a fault of its own
-export const BLINK_BEFORE = 10;          // metres before the junction edge where the indicator must be on
-export const SIDE_ROAD_FINISH = 45;      // a turn tour ends this far along the side road
-export const MISSED_TURN = 25;           // metres past the junction before the car is sent back
-export const RETRY_DISTANCE = 40;        // metres before the junction where a missed turn starts again
+export const SPEED_GRACE = 3;            // sekunder over grænsen før det er en fejl i sig selv
+export const BLINK_BEFORE = 10;          // meter før krydsets kant, hvor blinket skal være tændt
+export const SIDE_ROAD_FINISH = 45;      // en drejetur slutter så langt ind ad sidevejen
+export const MISSED_TURN = 25;           // meter forbi krydset før bilen sendes tilbage
+export const RETRY_DISTANCE = 40;        // meter før krydset, hvor en tabt drejning starter forfra
 
 export const TOURS = Object.freeze([
   Object.freeze({ id: 'yield-stop-ped', j1: 'yield', j2: 'stop', ped: true }),
@@ -19,7 +19,7 @@ export const TOURS = Object.freeze([
   Object.freeze({ id: 'right-left', j1: 'right', j2: 'left', ped: false }),
 ]);
 
-// Every entry comes once before any comes again, and the same entry never comes twice in a row.
+// Hver post kommer én gang, før nogen kommer igen, og den samme post kommer aldrig to gange i træk.
 function shuffledDeck(entries, key, random) {
   let deck = [], last = null;
   return {
@@ -36,9 +36,9 @@ function shuffledDeck(entries, key, random) {
 }
 export const createTourDeck = (random = Math.random) => shuffledDeck(TOURS, tour => tour.id, random);
 
-// The stretch before junction 1 holds one more situation, drawn from its own deck, so it does not
-// line up with the junctions: parked cars with oncoming traffic, a child after a ball, the phone, or a start
-// from the kerb behind which a car comes and then drives ahead, brakes and pulls in.
+// Strækningen før kryds 1 rummer endnu en situation, trukket fra sin egen kortstak, så den ikke
+// Stil dem op ved krydsene: parkerede biler med modkørende trafik, et barn efter en bold, telefonen eller en start
+// fra kantstenen, hvorbag en bil kommer, kører frem, bremser og trækker ind.
 export const STRETCHES = Object.freeze(['meet', 'child', 'phone', 'follow']);
 export const createStretchDeck = (random = Math.random) => shuffledDeck(STRETCHES, stretch => stretch, random);
 export const composeTour = (tour, stretch) => Object.freeze({ ...tour, stretch });
@@ -57,7 +57,7 @@ export function newSituations(tour) {
   return sit;
 }
 
-// The places on the route that must be passed before the tour can end. Speed, blink, lane and phone never hold it up.
+// De steder på ruten, der skal passeres, før turen kan slutte. Fart, blink, vognbane og telefon stopper den aldrig.
 export const tourZones = tour => [...(tour.stretch === 'meet' || tour.stretch === 'child' ? [tour.stretch] : []), ...(tour.stretch === 'follow' ? ['kerb', 'follow'] : []), tour.j1, tour.j2, ...(tour.ped ? ['ped'] : [])];
 
 const LAW_AND_PLAN = 'Færdselsloven, LBK nr. 118 af 12. januar 2026 · Undervisningsplan for kategori B, version 1.1';
@@ -112,10 +112,10 @@ export const SITUATION_TEXT = Object.freeze({
     source: LAW_AND_PLAN },
 });
 
-/* ---------- turning ---------- */
+/* turning */
 export const hasTurned = (pose, side, K) => side * pose.x > K.HALF + 1 && Math.abs(headingNorm(pose.heading - side * Math.PI / 2)) < .6;
 
-// Straight on past the junction, or down the wrong side road.
+// Lige ud forbi krydset, eller ned ad en forkert sidevej.
 export const missedTurn = (pose, side, K) =>
   (Math.abs(pose.x) <= K.HALF && pose.z < K.J2 - K.HALF - MISSED_TURN) || side * pose.x < -(K.HALF + MISSED_TURN);
 
@@ -129,17 +129,17 @@ export function onTourRoute(pose, tour, K) {
   return inJunction || onSideRoad;
 }
 
-/* ---------- oncoming cars for a left turn ---------- */
-// A short platoon, then a long gap. The platoon stays between the crossing and junction 1, so it never
-// drives through anything else on the road.
+/* Modkørende biler ved venstresving */
+// En kort kolonne og så et langt hul. Kolonnen bliver mellem overgangen og kryds 1, så den aldrig
+// kører igennem noget andet på vejen.
 export const ONCOMING = Object.freeze({ speed: 11, offsets: Object.freeze([0, 2.6, 5.4]), period: 30, x: -1.625, zMin: -340, zMax: -130, armAt: 80, clearAfterFault: 12 });
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-// When the first car reaches the junction: about when the player does, so the platoon cannot be skipped by driving fast.
+// Når den første bil når krydset: ca. samtidig med spilleren, så kolonnen ikke kan springes over ved at køre hurtigt.
 export const oncomingPhase = (clock, distance, v) => clock + clamp(distance / Math.max(v, 5), 3, 9);
 
-// Seconds since each car reached the junction centre; negative means it is still coming.
+// Sekunder siden hver bil nåede midten af krydset; negativt betyder, at den stadig kommer.
 export function oncomingTaus(clock, phase) {
   return ONCOMING.offsets.map(offset => {
     let tau = (clock - phase - offset) % ONCOMING.period;
@@ -154,20 +154,20 @@ export const oncomingActive = z => z >= ONCOMING.zMin && z <= ONCOMING.zMax;
 export const timeToClearOncoming = v => 1.2 + 7.5 / Math.max(v, 3);
 export const leftTurnConflict = (taus, need) => taus.some(tau => tau > -need && tau < .7);
 
-// The car's front left corner has crossed the middle of the road inside the junction.
+// Bilens forreste venstre hjørne har passeret vejens midte inde i krydset.
 export function enteredOncoming(pose, K) {
   const corner = carPoint(pose, 2.1, -.9);
   return corner.x < 0 && Math.abs(corner.z - K.J2) <= K.HALF + 3;
 }
 
-/* ---------- the cyclist on a right turn ---------- */
-// x is close to the kerb at 3.25, leaving room beside a car in the middle of its lane. A car further right
-// than blockEdge leaves no room, so the rider stays behind it, as the rule about hugging the kerb intends.
+/* Cyklisten ved et højresving */
+// x er tæt på kantstenen ved 3.25, så der er plads ved siden af en bil midt i sin vognbane. En bil længere til højre
+// end blockEdge giver ingen plads, så cyklisten bliver bag den, sådan som reglen om at holde sig tæt til kanten er ment.
 export const RIDER = Object.freeze({ x: 2.95, speed: 5.5, spawnAt: 70, blockEdge: 2.65, headway: 2.6, goneAfter: 40 });
 
 const carCorners = pose => [[2.1, .9], [2.1, -.9], [-2.1, .9], [-2.1, -.9]].map(([along, across]) => carPoint(pose, along, across));
 
-// Timed from the player's arrival at the corner, so a fast driver meets the rider too.
+// Tiden regnes fra spillerens ankomst til hjørnet, så en hurtig bilist også møder cyklisten.
 export function riderStartZ(carZ, distance, v, K) {
   const corner = K.J2 + K.HALF, eta = clamp(distance / Math.max(v, 5) + .4, 3, 12);
   const z = corner + RIDER.speed * eta;
@@ -177,8 +177,8 @@ export function riderStartZ(carZ, distance, v, K) {
 export function stepRider(rider, dt, pose, carSpeed, K) {
   if (!rider.active) return rider;
   const corners = carCorners(pose), leftEdge = Math.min(...corners.map(c => c.x)), rear = Math.max(...corners.map(c => c.z)), byKerb = pose.x + .9 > RIDER.blockEdge;
-  // Only a car already placed by the kerb holds the rider back. A car swinging right from the middle of the
-  // lane has not left the rider room to stop, which is the fault itself.
+  // Kun en bil, der allerede står ved kantstenen, holder cyklisten tilbage. En bil, der svinger ud til højre fra midten af
+  // vognbanen, har ikke givet cyklisten plads til at stoppe, og det er selve fejlen.
   const straight = Math.abs(pose.heading) < .12;
   if (rider.following) { if (rider.z <= rear || leftEdge >= RIDER.x + .3 || (straight && !byKerb)) rider.following = false; }
   else if (straight && byKerb && rider.z > rear) rider.following = true;
@@ -193,7 +193,7 @@ export function stepRider(rider, dt, pose, carSpeed, K) {
   return rider;
 }
 
-// The car's front right corner reaches the rider's line near the corner, on its way into the turn.
+// Bilens forreste højre hjørne når cyklistens linje tæt på hjørnet, på vej ind i svinget.
 export function cutsAcrossRider(pose, K) {
   const corner = carPoint(pose, 2.1, .9);
   return pose.heading > .12 && corner.x >= RIDER.x - .45 && Math.abs(corner.z - K.J2) < K.HALF + 5;
@@ -211,7 +211,7 @@ export function riderHitsCar(rider, pose, margin = .3) {
   return Math.abs(along) <= 2.1 + margin && Math.abs(across) <= .9 + margin;
 }
 
-/* ---------- a box test for two rectangles on the road ---------- */
+/* Overlapstest for to rektangler på vejen */
 // rect: x, z, heading, hl (half length), hw (half width).
 export function boxesOverlap(a, b) {
   const axes = r => [{ x: Math.sin(r.heading), z: -Math.cos(r.heading) }, { x: Math.cos(r.heading), z: Math.sin(r.heading) }];
@@ -220,26 +220,26 @@ export function boxesOverlap(a, b) {
 }
 const playerBox = (pose, margin = 0) => ({ x: pose.x, z: pose.z, heading: pose.heading, hl: 2.1 + margin, hw: .9 + margin });
 
-/* ---------- parked cars on the stretch before junction 1 ---------- */
-// The row ends more than 40 m before junction 1, so the player is back in lane for the junction checks.
+/* Parkerede biler på strækningen før kryds 1 */
+// Rækken slutter mere end 40 m før kryds 1, så spilleren er tilbage i sin vognbane til krydstjekkene.
 export const PARKED_X = 2.2;
 const PARKED_ROWS = Object.freeze({ meet: Object.freeze([-44, -49.6, -55.2]), child: Object.freeze([-44, -51.2, -56.8]) });
 export const parkedCars = tour => (PARKED_ROWS[tour.stretch] || []).map(z => ({ x: PARKED_X, z, heading: 0 }));
 export function obstacleZone(tour) {
-  // On a follow tour the obstacle is the car ahead, once it has pulled in at the kerb.
+  // På en følgetur er forhindringen bilen foran, når den har trukket ind ved kantstenen.
   if (tour.stretch === 'follow') return { near: LEAD.parkZ + 2.1, far: LEAD.parkZ - 2.1 };
   const cars = parkedCars(tour);
   return cars.length ? { near: Math.max(...cars.map(c => c.z)) + 2.1, far: Math.min(...cars.map(c => c.z)) - 2.1 } : null;
 }
 export const hitsParkedCar = (pose, tour) => parkedCars(tour).some(car => boxesOverlap(playerBox(pose), { ...car, hl: 2.1, hw: .9 }));
-// A driver may move out well before the row to see past it, and needs a few metres after it to get back in lane.
+// En bilist må køre ud i god tid før rækken for at se forbi, og har brug for et par meter efter den for at komme tilbage i vognbanen.
 const inObstacleStretch = (pose, zone) => Boolean(zone) && pose.z <= zone.near + 30 && pose.z >= zone.far - 10;
-// Driving past the row on the left side of the road still counts as the route.
+// At køre forbi rækken på venstre side af vejen tæller stadig som ruten.
 export const passingWindow = (pose, zone, K) => inObstacleStretch(pose, zone) && Math.abs(pose.x) <= K.HALF - .7 && Math.cos(pose.heading) > .8;
 
-/* ---------- oncoming traffic at the parked cars ---------- */
-// It comes out of junction 1 and is launched when the player is about as far from the row as it is,
-// so it cannot be skipped by driving fast. The scooter has a role here: it is often the one coming.
+/* Modkørende trafik ved de parkerede biler */
+// Den kommer ud af kryds 1 og sættes i gang, når spilleren er ca. lige så langt fra rækken, som den selv er,
+// så den kan ikke springes over ved at køre hurtigt. Scooteren har en rolle her: det er ofte den, der kommer.
 export const MEET = Object.freeze({ speed: 11, brake: 6, accel: 2.5, stopGap: 3, x: -1.625, spacing: 2.4, goneBehind: 60,
   lineups: Object.freeze([Object.freeze(['scooter', 'car']), Object.freeze(['car', 'scooter']), Object.freeze(['scooter'])]) });
 export const MEET_SIZE = Object.freeze({ car: Object.freeze({ hl: 2.1, hw: .9 }), scooter: Object.freeze({ hl: .95, hw: .42 }) });
@@ -256,11 +256,11 @@ export function launchMeet(meet, K) {
   meet.vehicles = meet.lineup.map((kind, i) => ({ kind, z: z0 - i * MEET.speed * MEET.spacing, v: MEET.speed, active: true }));
   return meet;
 }
-// Shown only once it has come out of the junction.
+// Vises først, når den er kommet ud af krydset.
 export const meetVisible = (vehicle, K) => vehicle.active && vehicle.z >= meetSpawnZ(K) - .01;
 export const meetBox = vehicle => ({ x: MEET.x, z: vehicle.z, heading: Math.PI, ...MEET_SIZE[vehicle.kind] });
 
-// The oncoming vehicles brake for a car in their lane and for each other. They never drive through the player.
+// De modkørende køretøjer bremser for en bil i deres vognbane og for hinanden. De kører aldrig igennem spilleren.
 export function stepMeet(meet, dt, pose) {
   const corners = carCorners(pose), leftEdge = Math.min(...corners.map(c => c.x)), nearest = Math.min(...corners.map(c => c.z));
   meet.vehicles.forEach((vehicle, i) => {
@@ -278,10 +278,10 @@ export function stepMeet(meet, dt, pose) {
   return meet;
 }
 
-// The player has moved over the middle of the road beside or just before the parked cars.
+// Spilleren er kørt over vejens midte ved siden af eller lige før de parkerede biler.
 export const pulledOut = (pose, zone) => pose.x < .6 && pose.z - 2.1 <= zone.near + 4 && pose.z + 2.1 >= zone.far && Math.cos(pose.heading) > .5;
 
-// The first oncoming vehicle that has not passed the player and reaches the end of the row before the player is clear of it.
+// Den første modkørende, der ikke har passeret spilleren, og som når enden af rækken, før spilleren er kørt fri af den.
 export function meetConflict(meet, pose, v, zone) {
   if (!meet.launched) return null;
   const front = pose.z - 2.1, rear = pose.z + 2.1, need = (front - zone.far + 4.2 + 1.5) / Math.max(v, 3) + .6;
@@ -294,14 +294,14 @@ export function meetConflict(meet, pose, v, zone) {
 }
 export const meetHit = (meet, pose) => meet.vehicles.find(vehicle => vehicle.active && boxesOverlap(playerBox(pose), meetBox(vehicle))) || null;
 
-/* ---------- a child after a ball between the parked cars ---------- */
-// The ball comes out about three seconds ahead of the player, so a driver who reacts to the ball stops in time.
+/* Et barn efter en bold mellem de parkerede biler */
+// Bolden kommer ud ca. tre sekunder før spilleren, så en bilist, der reagerer på bolden, standser i tide.
 export const CHILD = Object.freeze({ gapZ: -47.6, fromX: 4.2, toX: -.35, runSpeed: 2.6, walkSpeed: 1.5, delay: 1.1, stay: 1.8,
   ballFromX: 3.3, ballToX: -.9, ballSpeed: 3.4, triggerTime: 3, minTrigger: 16, half: .28 });
 export const newChild = () => ({ phase: 'wait', t: 0, x: CHILD.fromX, ballX: CHILD.ballFromX, ball: false });
 export const childTrigger = (front, v) => front - CHILD.gapZ <= Math.max(CHILD.minTrigger, v * CHILD.triggerTime);
 export function startChild(child) { Object.assign(child, { phase: 'ball', t: 0, x: CHILD.fromX, ballX: CHILD.ballFromX, ball: true }); return child; }
-// A car standing across the gap stops the child beside it.
+// En bil, der står tværs over mellemrummet, får barnet til at stoppe ved siden af den.
 function childStop(pose) {
   const corners = carCorners(pose), zs = corners.map(c => c.z);
   if (Math.min(...zs) - .4 > CHILD.gapZ || Math.max(...zs) + .4 < CHILD.gapZ) return CHILD.toX;
@@ -327,8 +327,8 @@ export function stepChild(child, dt, pose) {
 export const childOnRoad = child => ['out', 'stay', 'back'].includes(child.phase) && child.x < 3.25;
 export const childHitsCar = (child, pose) => childOnRoad(child) && boxesOverlap(playerBox(pose, .25), { x: child.x, z: CHILD.gapZ, heading: 0, hl: CHILD.half, hw: CHILD.half });
 
-/* ---------- the phone ---------- */
-// It lights up once on the stretch before junction 1. Opening it costs two seconds with the eyes off the road.
+/* Telefonen */
+// Den lyser op én gang på strækningen før kryds 1. At åbne den koster to sekunder med øjnene væk fra vejen.
 export const PHONE = Object.freeze({ window: 6, look: 2, minSpeed: 3, lastZ: -70 });
 export const newPhone = (random = Math.random) => ({ state: 'idle', appearZ: -6 - random() * 16, t: 0, lookT: 0, lookFrom: 0, lookV: 0 });
 export function stepPhone(phone, dt, front, v) {
@@ -343,8 +343,8 @@ export function openPhone(phone, z, v) {
   return true;
 }
 
-/* ---------- placement in the lane ---------- */
-// Over the middle of the road for a few seconds with no reason is a fault of its own, once per tour.
+/* Placering i vognbanen */
+// At køre over vejens midte i et par sekunder uden grund er en fejl for sig, én gang pr. tur.
 export const LANE_RULE = Object.freeze({ maxX: -.15, grace: 2.5, minSpeed: 2 });
 export function laneExempt(pose, tour, K) {
   if (Math.abs(pose.x) > K.HALF || Math.cos(pose.heading) < .85) return true;
@@ -353,9 +353,9 @@ export function laneExempt(pose, tour, K) {
 }
 export const leftOfCentre = pose => pose.x < LANE_RULE.maxX;
 
-/* ---------- starting from the kerb, and the car ahead ---------- */
-// The tour starts parked by the kerb, 45 cm out so the car can turn away from it. A car comes from behind about three seconds later, so pulling out before it
-// has passed is always in its way. It then drives ahead, brakes and pulls in at the kerb before junction 1.
+/* Start fra kantstenen og bilen foran */
+// Turen starter parkeret ved kantstenen, 45 cm ude, så bilen kan dreje væk fra den. En bil kommer bagfra ca. tre sekunder senere, så at køre ud, før den
+// er kommet forbi, er altid i vejen for den. Den kører så frem, bremser og trækker ind ved kantstenen før kryds 1.
 export const KERB = Object.freeze({ x: 1.9, z: 26, behind: 33, look: .9, lookWithin: 4, need: 4, blinkOffZ: -10 });
 export const LEAD = Object.freeze({ speed: 11, laneX: 1.625, passX: -.1, brakeAt: -44, parkZ: -60, parkX: 2.2, brake: 4.5, hardBrake: 6, accel: 2.5, stopGap: 3, close: 1, closeFor: 3, minSpeed: 5 });
 export const newKerb = () => ({ moved: false, started: false, lookedAt: -Infinity });
@@ -364,8 +364,8 @@ export function sendLead(lead) { Object.assign(lead, { state: 'coming', z: KERB.
 export const leadBox = lead => ({ x: lead.x, z: lead.z, heading: 0, hl: 2.1, hw: .9 });
 export const leadOnRoad = lead => lead.state !== 'waiting';
 
-// Where the car runs: out round the player's car while it still stands at the kerb, then back in its lane,
-// and in to the kerb when it pulls in.
+// Hvor bilen kører: ud om spillerens bil, mens den stadig står ved kantstenen, derefter tilbage i sin vognbane,
+// og ind til kantstenen, når den trækker ind.
 function leadLine(lead, pose) {
   if (lead.state === 'braking' || lead.state === 'parked') {
     const t = clamp((LEAD.brakeAt - 4 - lead.z) / (LEAD.brakeAt - 4 - LEAD.parkZ), 0, 1);
@@ -380,7 +380,7 @@ export function stepLead(lead, dt, pose) {
   if (lead.state === 'waiting' || lead.state === 'parked') return lead;
   const corners = carCorners(pose), playerRear = Math.max(...corners.map(c => c.z));
   let limit = LEAD.speed;
-  // A car in its way: brake behind it. It never drives through the player.
+  // En bil i vejen: brems bag den. Den kører aldrig igennem spilleren.
   if (pose.z < lead.z && Math.abs(pose.x - lead.x) < 1.9) limit = Math.min(limit, Math.sqrt(2 * LEAD.hardBrake * Math.max(0, (lead.z - 2.1) - playerRear - LEAD.stopGap)));
   if (lead.state === 'ahead' && lead.z <= LEAD.brakeAt) lead.state = 'braking';
   if (lead.state === 'braking') limit = Math.min(limit, Math.sqrt(2 * LEAD.brake * Math.max(0, lead.z - LEAD.parkZ)));
@@ -394,7 +394,7 @@ export function stepLead(lead, dt, pose) {
 }
 export const leadHit = (lead, pose) => leadOnRoad(lead) && boxesOverlap(playerBox(pose), leadBox(lead));
 
-// Pulling out is judged at the first movement forward: the blink, a look over the left shoulder, and the car from behind.
+// At køre ud bedømmes ved den første bevægelse fremad: blinket, et kig over venstre skulder og bilen bagfra.
 export function kerbStartFaults(pose, indicator, lookedAt, clock, lead) {
   const faults = [];
   if (indicator !== -1) faults.push('blink');
@@ -403,18 +403,18 @@ export function kerbStartFaults(pose, indicator, lookedAt, clock, lead) {
   return faults;
 }
 
-// Closer than about one second behind the moving car ahead, in its lane.
+// Tættere end ca. et sekund bag den bevægelige bil foran, i dens vognbane.
 export function tooClose(lead, pose, v) {
   if (!['ahead', 'braking'].includes(lead.state) || lead.v < .5 || v < LEAD.minSpeed) return false;
   if (Math.abs(pose.x - lead.x) > 1.6 || pose.z < lead.z) return false;
   return (pose.z - 2.1) - (lead.z + 2.1) < v * LEAD.close;
 }
-// Done once the player is past the car, parked or still moving.
+// Færdig, når spilleren er kørt forbi bilen, uanset om den holder parkeret eller stadig kører.
 export const passedLead = (lead, pose) => leadOnRoad(lead) && lead.state !== 'coming' && pose.z + 2.1 < lead.z - 2.1 - 1;
 
-/* ---------- parking at the end of a straight tour ---------- */
-// After the crossing the player parks at the kerb. Each tour moves the bus stop, the yellow kerb line and the
-// driveway, so the legal places are never the same twice in a row. Distances from the question bank (q-183, q-184, q-188).
+/* Parkering i slutningen af en lige tur */
+// Efter overgangen parkerer spilleren ved kantstenen. Hver tur flytter busstoppestedet, den gule kantlinje og
+// indkørslen, så de lovlige pladser aldrig er de samme to gange i træk. Afstande fra spørgsmålsbanken (q-183, q-184, q-188).
 export const PARKING = Object.freeze({ from: -357, to: -472, kerbGap: .35, still: 1, busClear: 12,
   layouts: Object.freeze([
     Object.freeze({ bus: -380, yellow: Object.freeze([-425, -405]), drive: Object.freeze([-441, -436]) }),
@@ -425,7 +425,7 @@ export const newParking = (random = Math.random) => ({ layout: Math.floor(random
 export const parkingLayout = parking => PARKING.layouts[parking.layout];
 export const atKerb = (pose, K) => pose.x + .9 >= K.HALF - PARKING.kerbGap && Math.abs(headingNorm(pose.heading)) < .12;
 export const inParkingStrip = pose => pose.z <= PARKING.from && pose.z >= PARKING.to;
-// The first reason the car may not stand here, or null.
+// Den første grund til, at bilen ikke må stå her, eller null.
 export function parkingFault(pose, layout) {
   const lo = pose.z - 2.1, hi = pose.z + 2.1, over = ([a, b]) => hi > a && lo < b;
   if (over([layout.bus - PARKING.busClear, layout.bus + PARKING.busClear])) return 'bus';
@@ -433,15 +433,15 @@ export function parkingFault(pose, layout) {
   if (over(layout.drive)) return 'drive';
   return null;
 }
-// A legal place to stand, for the browser checks.
+// Et lovligt sted at stå, til browsertjekkene.
 export function legalParkingZ(layout) {
   for (let z = PARKING.from - 2.2; z >= PARKING.to + 2.2; z -= .5) if (!parkingFault({ z }, layout)) return z;
   return null;
 }
 
-/* ---------- a cyclist ahead between the junctions, on a stop tour ---------- */
-// The cyclist rides near the kerb and gets off at a house before junction 2. Passing needs good side distance:
-// the question bank says "god afstand" and "ekstra sideafstand", so the game asks for a metre.
+/* En cyklist foran mellem krydsene på en stoptur */
+// Cyklisten kører tæt på kanten og stiger af ved et hus før kryds 2. At komme forbi kræver god sideafstand:
+// spørgsmålsbanken siger "god afstand" og "ekstra sideafstand", så spillet beder om en meter.
 export const BIKE = Object.freeze({ x: 2.6, speed: 4.5, half: .35, spawnAhead: 28, startAfter: 8, stopAt: -204, parkX: 4.1, clearance: 1, minRelative: 1, near: 20 });
 export const bikeTour = tour => tour.j2 === 'stop';
 export const newBike = () => ({ state: 'wait', z: 0, x: BIKE.x, v: 0 });
@@ -456,7 +456,7 @@ export function stepBike(bike, dt) {
   return bike;
 }
 const bikeOnRoad = bike => bike.state === 'riding' || bike.state === 'stopping';
-// Metres between the car's right side and the cyclist while the car is beside it, or null.
+// Meter mellem bilens højre side og cyklisten, mens bilen er ved siden af den, eller null.
 export function bikeSideGap(bike, pose) {
   if (!bikeOnRoad(bike)) return null;
   const corners = carCorners(pose), zs = corners.map(c => c.z);
@@ -465,6 +465,6 @@ export function bikeSideGap(bike, pose) {
 }
 export const bikeHit = (bike, pose) => bikeOnRoad(bike) && boxesOverlap(playerBox(pose), { x: bike.x, z: bike.z, heading: 0, hl: .9, hw: BIKE.half });
 export const passedBike = (bike, pose) => bike.state !== 'wait' && pose.z + 2.1 < bike.z - .9;
-// Moving out to give the cyclist room is a reason to be near the middle of the road.
-// Only until the car is past the cyclist: after that it belongs back in its lane.
+// At køre ud for at give cyklisten plads er en grund til at være nær midten af vejen.
+// Kun indtil bilen er forbi cyklisten: derefter hører den tilbage i sin vognbane.
 export const bikeNear = (bike, pose) => Boolean(bike) && bikeOnRoad(bike) && pose.z - bike.z < BIKE.near && pose.z - 2.1 > bike.z - 6;

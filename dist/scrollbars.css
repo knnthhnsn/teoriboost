@@ -1,4 +1,4 @@
-/* Desktop scrollbars. Touch and forced-colour modes use the browser defaults. */
+/* Desktop-scrollbars. Touch- og tvungne farvetilstande bruger browserens standard. */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
  :root { --tb-scroll-thumb:#1F2328; --tb-scroll-hover:#4A4127; --tb-scroll-active:#4A4127; }
  :root[data-theme="dark"], [data-scroll-theme="dark"], .scroll-dark {
@@ -24,7 +24,7 @@
  dialog.tb-paywall,
  #turn-player-host,
  #turn-player-host .turn-body-copy { scrollbar-gutter:stable; }
- /* Immersive games fill the viewport and have no page scrollbar gutter. */
+ /* Fordybende spil fylder viewporten og har ingen plads til en sidescrollbar. */
  html:has(body.drive-active),html:has(.judge--started),html:has(#frame) { scrollbar-gutter:auto; }
  @supports selector(::-webkit-scrollbar) {
   * { scrollbar-width:auto !important; scrollbar-color:auto !important; }

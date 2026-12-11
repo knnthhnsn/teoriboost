@@ -22,7 +22,7 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid #C2CCD6;border-
 @media(max-width:700px){.mobile-nav .nav-label{display:block}}
 .question-diagram{background:#F4F5F7;line-height:0;overflow:hidden}.question-diagram svg{display:block;width:100%;height:auto;aspect-ratio:640/360}.scene-panel:has(.question-diagram){min-height:0}.question-diagram[hidden]+canvas{min-height:330px}
 @media(max-width:700px){.question-diagram[hidden]+canvas{min-height:245px}.source-badges a{font-size:10px}.scene-panel .scene-caption{font-size:9px}.hero-foot{font-size:8px}}
-/* Learning text stays large enough to read; small type is reserved for decoration. */
+/* Lektionsteksten skal være stor nok til at kunne læses. Små skrifter er kun til dekoration. */
 .question-context,.statement-text,.feedback p,.facts li{font-size:16px;line-height:1.65}
 .answer-note{font-size:12px;letter-spacing:.025em}.choice-btn{min-width:48px;height:44px;font-size:12px}
 .source-badges a{font-size:12px;padding:6px 8px}.question-actions .small{font-size:12px}
@@ -33,12 +33,12 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid #C2CCD6;border-
 .top-actions .mode-toggle,.top-actions .icon-btn{min-height:44px}.top-actions .icon-btn{min-width:44px}
 @media(max-width:700px){.question-context,.statement-text,.feedback p,.facts li{font-size:16px}.statement{padding:12px;flex-wrap:wrap;align-items:flex-start;position:relative}.statement-index{position:absolute;left:11px;top:14px;font-size:10px}.statement-text{padding-left:22px;min-width:calc(100% - 25px)}.yes-no{margin:5px 0 0 22px}.yes-no .choice-btn{min-width:68px;width:68px;height:44px;font-size:12px}.verdict-dot{margin:12px 0 0 5px}.question-panel h2{font-size:35px}.question-actions .small{font-size:11px}.question-actions .btn{font-size:13px}.mode-toggle span:not(.mode-led){font-size:9px}.scene-panel .scene-caption{font-size:11px}.source-badges a{font-size:12px}.mobile-nav a{font-size:10px}.hero-actions .btn,.hero-actions .btn-ghost{font-size:13px}.hero-description{font-size:15px}.hero-foot{font-size:10px}.card-top,.card-tag,.card-bottom{font-size:10px}.eyebrow{font-size:11px}.article-head p,.learning-note p,.exam-content p{font-size:15px}.hero{min-height:530px}.hero-content{top:137px}.hero-actions{gap:11px}.hero-actions .btn{padding:12px 13px}}
 
-/* Keep the embedded lesson above the persistent mobile navigation. */
+/* Hold den indlejrede lektion over den faste mobilnavigation. */
 @media(max-width:950px){.drive-shell{height:min(680px,max(340px,calc(100dvh - 250px)));min-height:0}}
 
 @media(max-width:700px){.drive-head{margin-bottom:10px}#main .drive-head h1{font-size:25px;line-height:1.05}.drive-head .eyebrow{font-size:10px;letter-spacing:.08em}.drive-shell{height:min(680px,max(340px,calc(100dvh - 246px)))}}
 
-/* Disclosure controls use a text link instead of the browser arrow glyph. */
+/* Udfoldningsknapper bruger et tekstlink i stedet for browserens pilglyf. */
 summary{list-style:none;text-decoration:underline;text-underline-offset:4px}
 summary::marker{content:""}
 summary::-webkit-details-marker{display:none}

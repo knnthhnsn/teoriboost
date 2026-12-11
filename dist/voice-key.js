@@ -2,15 +2,15 @@ const FNV_OFFSET_64 = 0xcbf29ce484222325n;
 const FNV_PRIME_64 = 0x100000001b3n;
 const UINT64_MASK = 0xffffffffffffffffn;
 
-/** Normalise exactly as the voice pack generator does. */
+/** Normaliser præcis som stemmepakke-generatoren gør. */
 export function normalizeVoiceText(value) {
   if (typeof value !== 'string') return '';
   return value.normalize('NFC').trim().replace(/\s+/gu, ' ');
 }
 
 /**
- * Stable FNV-1a 64-bit key over JavaScript UTF-16 code units.
- * The v1 prefix makes future hashing changes explicit.
+ * Stabil FNV-1a 64-bit-nøgle over JavaScript-UTF-16-kodeenheder.
+ * v1-præfikset gør fremtidige hash-ændringer eksplicitte.
  */
 export function voiceKey(value) {
   const text = normalizeVoiceText(value);

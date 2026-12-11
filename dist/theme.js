@@ -1,5 +1,5 @@
-// Light / dark / follow the device. The choice lives on this device only.
-// index.html sets data-theme before the first paint; this module keeps it in step afterwards.
+// Lys / mørk / følg enheden. Valget gemmes kun på denne enhed.
+// index.html sætter data-theme før første visning; denne modul holder den opdateret bagefter.
 const KEY = 'teoriboost.theme';
 const CHOICES = ['system', 'light', 'dark'];
 const media = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
@@ -21,7 +21,7 @@ export function setThemePref(pref, store = globalThis.localStorage) {
   try { store.setItem(KEY, pref); } catch {}
   return applyTheme(pref);
 }
-/** Follows the device while the choice is "system". */
+/** Følger enheden, mens valget er "system". */
 export function watchSystemTheme() {
   const on = () => { if (themePref() === 'system') applyTheme('system'); };
   media?.addEventListener?.('change', on);

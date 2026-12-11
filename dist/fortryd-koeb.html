@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Fortryd køb · TeoriBoost</title>
+  <script type="module">import {applyTheme,watchSystemTheme} from './theme.js';applyTheme();watchSystemTheme();</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="redesign.css">
+  <link rel="stylesheet" href="dark-gen.css">
+  <link rel="stylesheet" href="dark.css">
+  <link rel="stylesheet" href="light.css">
+  <link rel="stylesheet" href="brand-markers.css">
+  <link rel="stylesheet" href="scrollbars.css">
+  <link rel="stylesheet" href="payment.css">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <script type="module" src="fortryd-koeb.js"></script>
+<link rel="stylesheet" href="brand-type.css"></head>
+<body class="payment-page withdrawal-page">
+  <a class="skip-link" href="#withdrawal-main">Gå til fortrydelse</a>
+  <header class="topbar payment-header">
+    <a class="brand" href="/" aria-label="TeoriBoost, hjem"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M9.8 46.8h6.8l16-29.6h-6.8zM20.6 46.8h6.8l16-29.6h-6.8zM31.4 46.8h6.8l16-29.6h-6.8z"/></svg></span><span>TeoriBoost<span class="brand-dot" aria-hidden="true">.</span></span></a>
+    <a class="payment-close" href="/betaling.html">Din adgang</a>
+  </header>
+  <main id="withdrawal-main" class="payment-layout withdrawal-layout">
+    <section class="payment-panel">
+      <p class="eyebrow payment-kicker">Din bestilling</p>
+      <h1>Fortryd køb</h1>
+      <p class="withdrawal-lead">Her kan du sende din fortrydelseserklæring for et køb hos TeoriBoost.</p>
+      <div data-withdrawal-login class="withdrawal-steps">
+        <p data-withdrawal-auth-status>Log ind med den konto, du brugte til købet.</p>
+        <button class="big-btn big-btn--ghost" type="button" data-withdrawal-google hidden>Fortsæt med Google</button>
+        <a href="/#profil" target="_blank" rel="noopener noreferrer">Brug et e-maillink fra din profil</a>
+      </div>
+      <form data-withdrawal-form class="withdrawal-steps" hidden>
+        <label for="withdrawal-name">Dit fulde navn</label>
+        <input id="withdrawal-name" name="name" autocomplete="name" maxlength="120" required>
+        <label for="withdrawal-order">Ordrenummer</label>
+        <input id="withdrawal-order" name="order" aria-describedby="withdrawal-order-help" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="36" required>
+        <small id="withdrawal-order-help">Du finder ordrenummeret i din ordrebekræftelse.</small>
+        <button class="big-btn payment-primary" type="submit">Kontrollér oplysninger</button>
+      </form>
+      <section data-withdrawal-review class="withdrawal-steps" aria-labelledby="withdrawal-review-title" hidden>
+        <h2 id="withdrawal-review-title" tabindex="-1">Kontrollér din erklæring</h2>
+        <dl class="withdrawal-details"><dt>Navn</dt><dd data-review-name></dd><dt>Ordrenummer</dt><dd data-review-order></dd><dt>Kvittering til</dt><dd data-review-email></dd></dl>
+        <p data-review-declaration></p>
+        <button class="big-btn payment-primary" type="button" data-withdrawal-confirm>Bekræft fortrydelse</button>
+        <button class="payment-link-button" type="button" data-withdrawal-edit>Ret oplysninger</button>
+      </section>
+      <section data-withdrawal-receipt class="withdrawal-steps" aria-labelledby="withdrawal-receipt-title" hidden>
+        <h2 id="withdrawal-receipt-title" tabindex="-1">Din erklæring er modtaget</h2>
+        <dl class="withdrawal-details"><dt>Navn</dt><dd data-receipt-name></dd><dt>Ordrenummer</dt><dd data-receipt-order></dd><dt>Kvittering til</dt><dd data-receipt-email></dd><dt>Indsendt</dt><dd><time data-receipt-time></time></dd></dl>
+        <p data-receipt-declaration></p>
+        <p data-receipt-delivery role="status"></p>
+        <button class="big-btn big-btn--ghost" type="button" data-withdrawal-retry hidden>Send kvittering igen</button>
+      </section>
+      <p class="payment-message" data-withdrawal-message role="status" aria-live="polite"></p>
+      <p class="payment-note">Kan du ikke logge ind eller finde ordren, kan du kontakte TeoriBoost. <a href="/handelsbetingelser.html#fortrydelse">Se kontaktoplysninger og standardformular</a>.</p>
+    </section>
+  </main>
+  <noscript><p class="payment-noscript">Slå JavaScript til for at bruge formularen, eller se <a href="/handelsbetingelser.html#fortrydelse">andre måder at fortryde dit køb</a>.</p></noscript>
+</body>
+</html>

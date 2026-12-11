@@ -1,6 +1,6 @@
-// Skilte: explains the Danish road signs per group and drills them. Data lives in signs-data.js.
+// Skilte: forklarer de danske vejskilte pr. gruppe og øver dem. Data ligger i signs-data.js.
 // Routes: #skilte (groups), #skilte:<group> (explanation), #skilte:<group>:ovelse (exercise), #skilte:bland:ovelse (all groups mixed).
-// Results stay on this device. Loaded lazily by app.js (see the SIGNS part there).
+// Resultaterne bliver på denne enhed. Indlæses dovent af app.js (se SIGNS-delen dér).
 import { GROUPS, GROUP_BY_ID, MAIN_GROUPS, SIGN_BY_CODE, SIGN_SOURCE, signFile } from './signs-data.js';
 import { ico } from './ui-icons.js';
 
@@ -9,7 +9,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const THUMB = { forbud: 'C 51', advarsel: 'A 22', vigepligt: 'B 13', paabud: 'D 12', oplysning: 'E 42', undertavler: 'U 3', lyssignaler: 'X 11', afmaerkning: 'S 11' };
 const SESSION_SIZE = 8, MIX_SIZE = 12;
 
-/** The stylesheet is injected here so index.html stays untouched. `ready` resolves when it has loaded. */
+/** Stilarket indsættes her, så index.html forbliver urørt. `ready` bliver opfyldt, når det er indlæst. */
 export const ready = new Promise(resolve => {
   const have = document.querySelector('link[data-signs-css]');
   if (have) return resolve();
@@ -26,7 +26,7 @@ const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0;
 const kindOf = code => SIGN_BY_CODE[code].kind || GROUP_BY_ID[SIGN_BY_CODE[code].group].kind;
 const img = (code, alt = '', cls = '') => `<img class="sk-img ${/^[QRS] /.test(code) ? 'is-road' : ''} ${cls}" src="${signFile(code)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
-/* ---------- screens ---------- */
+/* screens */
 
 function overview() {
   const saved = loadSigns();
@@ -81,7 +81,7 @@ export function renderSigns(hash = location.hash) {
   return mode === 'ovelse' ? exerciseShell(g.id) : groupPage(g);
 }
 
-/* ---------- questions ---------- */
+/* questions */
 
 const opt = (extra, correct) => ({ ...extra, correct });
 
@@ -100,7 +100,7 @@ function situationQuestion(item) {
     options: shuffle([opt({ code: item.answer }, true), ...item.others.map(c => opt({ code: c }, false))]) };
 }
 function factQuestion(f) {
-  // show the sign when the question names exactly one sign we have a picture of
+  // vis skiltet, når spørgsmålet nævner præcis ét skilt, vi har et billede af
   const named = [...new Set(f.q.match(/\b[A-Z]{1,2} \d+(?:,\d+)?\b/g) || [])];
   const media = named.length === 1 && SIGN_BY_CODE[named[0]] && !SIGN_BY_CODE[named[0]].wide ? named[0] : undefined;
   return { type: 'fact', prompt: f.q, explain: f.explain, media,
@@ -112,7 +112,7 @@ function sortQuestion(sign) {
     options: shuffle([opt({ label: kindOf(sign.code) }, true), ...kinds.map(k => opt({ label: k }, false))]) };
 }
 
-/** Signs the learner got wrong before come up a little more often. */
+/** Skilte eleven tog fejl af før, dukker op lidt oftere. */
 function weighted(signs, wrong) {
   return signs.map(s => [s, Math.random() + (wrong[s.code] || 0) * 0.35]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
@@ -142,7 +142,7 @@ export function buildSession(id, wrong = {}) {
   return shuffle(q).slice(0, SESSION_SIZE);
 }
 
-/* ---------- exercise controller ---------- */
+/* exercise controller */
 
 function optionHtml(o, i) {
   return o.code

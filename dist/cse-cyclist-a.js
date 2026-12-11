@@ -1,6 +1,6 @@
 // Generated-parts CSE cyclist, version 4. Front/shoulder 2.5D actor.
-// Each full-canvas part was registered before the independent rest reference
-// was frozen. Limbs and cranks use rigid rotations; shoes and pedals translate.
+// Hver fuldskærmsdel blev registreret før den uafhængige hvilereference
+// blev frosset. Led og krankarme bruger stive rotationer; sko og pedaler flyttes kun.
 const SIZE={width:329,height:566},TAU=Math.PI*2;
 export const METRES_PER_CYCLE=4*Math.PI*.34; // nominal 0.34 m tyre, 2 wheel turns/cycle
 const NAMES=['far_thigh_backing','far_shin_backing','far_thigh','far_shin','far_knee_cap','bike','bike_cover','wheel_ring','wheel_erase','far_crank_arm','far_pedal','far_shoe','near_crank_arm','near_pedal','near_thigh_backing','near_shin_backing','near_thigh','near_shin','near_knee_cap','near_shoe','approved_upper'];

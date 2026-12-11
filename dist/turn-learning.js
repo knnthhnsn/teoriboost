@@ -1,4 +1,4 @@
-// Append-only evidence for the source-bound exemplar. Completion is not mastery.
+// Kun tilføjelse af dokumentation for det kildebundne eksempel. Gennemført er ikke det samme som behersket.
 export const TURN_VERSION = 1;
 export const WEEK = 7 * 86400000;
 export const TURN_SOURCE = 'https://cdn.fstyr.dk/faerdselsstyrelsen/Media/639159124710541258/undervisningsplan-kategori-b-almindelig-bil-version-11-maj-2026_pdf290526.pdf';
@@ -7,7 +7,7 @@ export const TURN_LEGAL_SOURCE = 'https://www.retsinformation.dk/eli/lta/2026/11
 export const TURN_LEGAL_ANCHOR = 'Færdselsloven § 26, stk. 6, 2. og 5. pkt.; jf. § 17, stk. 1, og § 16, stk. 2';
 const types = new Set(['start','view','next','answer','retry','commit','draft','point']);
 const validId = v => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{2,119}$/.test(v);
-const choices = { risk:['cycle','exit','road'],decision:['wait','turn','horn'], repair:['wait','turn','horn'], transfer:['yield','green','signal'], contrast:['proceed','always-wait','skip-check'], 'recall-check':['repeat','once','signal'], recall:['repeat','once','signal'] }; /* 24 Nov 2026: recall is a choice like the other steps, no typed answer */
+const choices = { risk:['cycle','exit','road'],decision:['wait','turn','horn'], repair:['wait','turn','horn'], transfer:['yield','green','signal'], contrast:['proceed','always-wait','skip-check'], 'recall-check':['repeat','once','signal'], recall:['repeat','once','signal'] }; /* 24. nov. 2026: genkaldelse er et valg ligesom de andre trin, intet skrevet svar */
 export const TURN_VOICE = Object.freeze({
   observe:'Du vil dreje til højre. Bilen står stille. Tjek højre side, før du vælger, hvad du gør.',
   risk:'Hvad skal du blive ved med at tjekke, mens du gør dig klar til at dreje? Tænk på, hvor bilen skal hen, og hvem der kan komme i vejen for svinget.',
@@ -34,7 +34,7 @@ export function restoreTurnProfile(raw) {
     if (!validId(e?.id) || !validId(e.attemptId) || !types.has(e.type) || !Number.isFinite(e.at) || e.at < 0 || e.at > 8640000000000000 || typeof e.value !== 'string' || e.value.length > (['commit','draft'].includes(e.type)?600:50)) continue;
     const clean = {id:e.id,attemptId:e.attemptId,type:e.type,at:e.at,value:e.value,seq:Number.isSafeInteger(e.seq)&&e.seq>0?e.seq:0};
     if(Number.isFinite(e.latencyMs)&&e.latencyMs>=0&&e.latencyMs<=3600000)clean.latencyMs=Math.round(e.latencyMs);
-    // Same event ID is immutable; deterministic choice also handles corrupt conflicts.
+    // Samme hændelses-ID er uforanderlig; deterministisk valg håndterer også korrupte konflikter.
     const old = unique.get(e.id); if (!old || JSON.stringify(clean) < JSON.stringify(old)) unique.set(e.id,clean);
   }
   let sorted=[...unique.values()].sort((a,b)=>a.at-b.at || a.seq-b.seq || a.id.localeCompare(b.id));
@@ -84,8 +84,8 @@ function foldAttempt(events,start) {
 function compactAttempt(group,start) {
   const target=JSON.stringify(foldAttempt(group,start));
   const kept=[...group];
-  // Remove only events whose absence leaves the complete folded evidence identical.
-  // This coalesces repeated views, drafts and retry loops while retaining first answers.
+  // Fjern kun hændelser, hvis fravær efterlader det samlede, sammenfoldede bevismateriale uændret.
+  // Det samler gentagne visninger, udkast og forsøgsløkker og beholder de første svar.
   for(let i=0;i<kept.length;){
     if(kept[i]===start){i++;continue;}
     const candidate=[...kept.slice(0,i),...kept.slice(i+1)];
@@ -115,8 +115,8 @@ function pruneTurnEvents(sorted,limit) {
     const group=size+attempt.group.length<=limit?attempt.group:compact(attempt);
     if(size+group.length<=limit){retained.set(attempt.id,group);size+=group.length;}
   }
-  // The three required evidence attempts are semantically irreducible. Their compacted
-  // union is the only documented case allowed to exceed the storage limit.
+  // De tre påkrævede forsøg i bevismaterialet kan ikke reduceres betydningsmæssigt. Deres sammenpakkede
+  // sammenlægning er det eneste dokumenterede tilfælde, der må overskride lagergrænsen.
   return [...retained.values()].flat().sort((a,b)=>a.at-b.at||a.seq-b.seq||a.id.localeCompare(b.id));
 }
 export function turnAttempts(profile) {
